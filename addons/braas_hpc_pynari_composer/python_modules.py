@@ -179,6 +179,11 @@ class ClusterTarget:
     def default_venv(self):
         return pr.default_venv_path(self.project_dir, self.user_dir)
 
+    def pynari_dir(self):
+        """Install directory of pynari of this preset ('' when not known)"""
+        from . import pynari_install
+        return pynari_install.install_dir(self)
+
     def search_dirs(self):
         """Directories with braas-hpc-interactive-sw (see run_pynari_server_*.sh)"""
         dirs = []
@@ -204,8 +209,9 @@ def _addon_module(name):
     return None
 
 
-def cluster_target(context):
-    """ClusterTarget of the active BRaaS-HPC cluster preset; raises ValueError"""
+def cluster_target(context, index=None):
+    """ClusterTarget of a BRaaS-HPC cluster preset (index in the preferences of
+    BRaaS-HPC, default: the active one); raises ValueError"""
     from .base_nodes import _braas_hpc
     try:
         braas_hpc = _braas_hpc()
@@ -213,7 +219,9 @@ def cluster_target(context):
         raise ValueError("The BRaaS-HPC add-on is not enabled (it provides the SSH connection to the cluster)")
     try:
         prefs = braas_hpc.raas_pref.preferences()
-        preset = prefs.cluster_presets[context.scene.raas_cluster_presets_index]
+        if index is None:
+            index = context.scene.raas_cluster_presets_index
+        preset = prefs.cluster_presets[index]
     except (AttributeError, IndexError, KeyError):
         raise ValueError("No BRaaS-HPC cluster preset selected")
     cluster = preset.cluster_name.upper()
@@ -300,7 +308,8 @@ class PYNARICOMPOSER_PG_python_modules(bpy.types.PropertyGroup):
     env_script: StringProperty(  # type: ignore
         name="Environment Script",
         description="Remote script sourced before python is used (modules of the cluster, pynari). "
-                    "Empty: env.sh of braas-hpc-interactive-sw ($BRAAS_HPC_INTERACTIVE_SW, next to "
+                    "Empty: env.sh of pynari installed by the add-on (panel pynari on the Cluster), else of "
+                    "braas-hpc-interactive-sw ($BRAAS_HPC_INTERACTIVE_SW, next to "
                     "the braas-hpc-interactive scripts, in the project or home directory)",
         default="",
     )
@@ -342,7 +351,8 @@ class InstallPlan:
         self.venv = pr.check_remote_path(venv_path(tree, target=self.target))
         self.env_script = settings.env_script.strip()
         self.python = settings.python.strip() or "python3"
-        self.env_candidates = pr.env_script_candidates(self.env_script, self.target.search_dirs())
+        self.pynari_dir = self.target.pynari_dir()
+        self.env_candidates = pr.env_script_candidates(self.env_script, self.target.search_dirs(), self.pynari_dir)
 
     @property
     def install(self):
@@ -354,11 +364,12 @@ class InstallPlan:
 
     def install_command(self, recreate=False):
         return pr.build_install_command(self.venv, self.requirements, self.env_script,
-                                        self.target.search_dirs(), self.python, recreate=recreate)
+                                        self.target.search_dirs(), self.python, recreate=recreate,
+                                        install_dir=self.pynari_dir)
 
     def check_command(self):
         return pr.build_check_command(self.venv, self.requirements, self.env_script,
-                                      self.target.search_dirs(), self.python)
+                                      self.target.search_dirs(), self.python, install_dir=self.pynari_dir)
 
 
 def _plan_or_error(operator, context):

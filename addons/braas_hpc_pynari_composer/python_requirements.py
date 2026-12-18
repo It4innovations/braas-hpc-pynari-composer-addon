@@ -250,14 +250,17 @@ def default_venv_path(project_dir, user_dir=""):
     return "/".join(parts)
 
 
-def env_script_candidates(env_script="", search_dirs=()):
+def env_script_candidates(env_script="", search_dirs=(), install_dir=""):
     """Environment scripts sourced before python is used (the first that
-    exists): env_script, else env.sh of $BRAAS_HPC_INTERACTIVE_SW and of the
+    exists): env_script, else env.sh of install_dir (pynari installed by the
+    add-on, see pynari_install.py), of $BRAAS_HPC_INTERACTIVE_SW and of the
     directories braas-hpc-interactive-sw in search_dirs (like the
     run_pynari_server_*.sh scripts of braas-hpc-interactive)"""
     if env_script:
         return [check_remote_path(env_script, "environment script")]
     candidates = ["$BRAAS_HPC_INTERACTIVE_SW/env.sh"]
+    if install_dir:
+        candidates.insert(0, check_remote_path(install_dir, "install directory") + "/env.sh")
     for d in search_dirs:
         try:
             d = check_remote_path(d, "directory")
@@ -309,7 +312,7 @@ print("\\n".join(sorted(pins.values())))
 
 
 def build_install_command(venv_path, requirements, env_script="", search_dirs=(), python="python3",
-                          recreate=False, upgrade_pip=True, log_lines=40):
+                          recreate=False, upgrade_pip=True, log_lines=40, install_dir=""):
     """Remote command (one line) that installs the requirements into the venv:
 
     - sources the environment script (env_script_candidates()),
@@ -329,7 +332,7 @@ def build_install_command(venv_path, requirements, env_script="", search_dirs=()
     py = _python_word(python)
     qv = quote_path(venv)
     log = quote_path(venv + ".install.log")
-    candidates = env_script_candidates(env_script, search_dirs)
+    candidates = env_script_candidates(env_script, search_dirs, install_dir)
     pip_req = "printf '%s\\n' " + " ".join(shlex.quote(s) for s in install) + " > " + qv + "/requirements.txt" \
         if install else ": > " + qv + "/requirements.txt"
     venv_cmd = py + " -m venv --system-site-packages" + (" --clear" if recreate else "") + " " + qv
@@ -362,7 +365,7 @@ def build_install_command(venv_path, requirements, env_script="", search_dirs=()
     return "bash -c " + shlex.quote(script)
 
 
-def build_check_command(venv_path, requirements, env_script="", search_dirs=(), python="python3"):
+def build_check_command(venv_path, requirements, env_script="", search_dirs=(), python="python3", install_dir=""):
     """Remote command (one line, changes nothing) that checks the modules
     with the venv python (or python of the environment when there is no
     venv); prints the result and 'PYNARI_MODULES_STATUS=<code>'"""
@@ -372,7 +375,7 @@ def build_check_command(venv_path, requirements, env_script="", search_dirs=(), 
     qv = quote_path(venv)
     source = shlex.quote("exec(" + repr(check_source(venv, requirements)) + ")")
     inner = "; ".join([
-        _env_snippet(env_script_candidates(env_script, search_dirs), required=bool(env_script)),
+        _env_snippet(env_script_candidates(env_script, search_dirs, install_dir), required=bool(env_script)),
         "if [ -x " + qv + "/bin/python ]; then PY=" + qv + "/bin/python; else echo 'venv not found: " + venv
         + "'; PY=" + py + "; fi",
         "$PY -c " + source,

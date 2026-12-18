@@ -16,11 +16,12 @@
 #
 #####################################################################################################################
 
-"""Add-on preferences of the PYNARI Composer (remote access switch, MCP server).
+"""Add-on preferences of the PYNARI Composer (remote access switch, pynari
+installation on a cluster, MCP server).
 
 The add-on needs no Python package inside Blender: pynari and the other modules
 of the generated script are used where the script runs (see python_modules.py
-for the modules on the cluster)."""
+for the modules and pynari_install.py for pynari on the cluster)."""
 
 import bpy
 
@@ -29,6 +30,7 @@ import bpy
 ADDON_NAME = __package__ or 'braas_hpc_pynari_composer'
 
 from . import mcp_server  # MCP server settings (PYNARIMCPSettings, registered before the preferences)
+from . import pynari_install  # settings of the pynari installation (PYNARICOMPOSER_PG_install, registered before)
 
 class PYNARIComposerPreferences(bpy.types.AddonPreferences):
     bl_idname = ADDON_NAME
@@ -41,6 +43,8 @@ class PYNARIComposerPreferences(bpy.types.AddonPreferences):
 
     mcp: bpy.props.PointerProperty(type=mcp_server.PYNARIMCPSettings)  # type: ignore
 
+    pynari_install: bpy.props.PointerProperty(type=pynari_install.PYNARICOMPOSER_PG_install)  # type: ignore
+
     def draw(self, context):
         layout = self.layout
 
@@ -48,6 +52,11 @@ class PYNARIComposerPreferences(bpy.types.AddonPreferences):
         boxR = layout.box()
         boxR.label(text='Remote Access (Required BRaaS-HPC addon):')
         boxR.prop(self, "braas_hpc_pynari_composer_remote")
+
+        # pynari with Barney on a cluster
+        boxI = layout.box()
+        boxI.label(text='pynari on the Cluster (Required BRaaS-HPC addon):')
+        pynari_install.draw_settings(boxI, context, width=100)
 
         # MCP server (LLM control)
         mcp_server.draw_preferences(self, layout)

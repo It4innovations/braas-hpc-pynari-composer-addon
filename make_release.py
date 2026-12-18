@@ -18,7 +18,8 @@
 
 """Build the release zip of the add-on.
 
-Writes dist/braas-hpc-pynari-composer-v<version>.zip with the folder braas_hpc_pynari_composer/ (the add-on sources without caches),
+Writes dist/braas-hpc-pynari-composer-v<version>.zip with the folder braas_hpc_pynari_composer/ (the add-on sources without caches
+and scripts/, the build scripts for the clusters),
 which can be installed in Blender with Edit > Preferences > Add-ons > Install from Disk...
 The version is taken from bl_info["version"] in addons/braas_hpc_pynari_composer/__init__.py.
 
@@ -35,6 +36,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ADDON_NAME = "braas_hpc_pynari_composer"
 ZIP_NAME = "braas-hpc-pynari-composer"
 ADDON_DIR = os.path.join(ROOT, "addons", ADDON_NAME)
+SCRIPTS_DIR = os.path.join(ROOT, "scripts")  # in the zip: braas_hpc_pynari_composer/scripts (see pynari_build.py)
 
 
 def addon_version():
@@ -56,14 +58,15 @@ def main():
     zip_path = os.path.join(args.out, f"{ZIP_NAME}-v{addon_version()}.zip")
     count = 0
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for base, dirs, files in os.walk(ADDON_DIR):
-            dirs[:] = sorted(d for d in dirs if d != "__pycache__" and not d.startswith("."))
-            for name in sorted(files):
-                if name.endswith((".pyc", ".pyo")) or name.startswith("."):
-                    continue
-                path = os.path.join(base, name)
-                z.write(path, os.path.join(ADDON_NAME, os.path.relpath(path, ADDON_DIR)).replace(os.sep, "/"))
-                count += 1
+        for root, target in ((ADDON_DIR, ADDON_NAME), (SCRIPTS_DIR, os.path.join(ADDON_NAME, "scripts"))):
+            for base, dirs, files in os.walk(root):
+                dirs[:] = sorted(d for d in dirs if d != "__pycache__" and not d.startswith("."))
+                for name in sorted(files):
+                    if name.endswith((".pyc", ".pyo")) or name.startswith("."):
+                        continue
+                    path = os.path.join(base, name)
+                    z.write(path, os.path.join(target, os.path.relpath(path, root)).replace(os.sep, "/"))
+                    count += 1
     print(f"written {zip_path} ({count} files)")
 
 
