@@ -10,9 +10,10 @@
 # ------------------------------------------------------------------------------
 # generate.py - Generate gen_VTK*.py files from vtkdb.sqlite database
 # Install jinja2: pip3 install jinja2 --user
-# Run example: python3 generate/generate.py
-# Tested and run with blender-3.6/3.6/python/bin/python3.10
+# Run in this directory: python generate.py
+# Last run with Python 3.13 and VTK 9.7.2 (pip install vtk==9.7.2 jinja2)
 # ------------------------------------------------------------------------------
+import ast
 import sqlite3
 import os
 import os.path
@@ -75,7 +76,8 @@ def get_classes(group):
                 continue  # skip banned properties
 
             if items:
-                items = [x[1] for x in eval(items)]
+                # literal_eval: the database values are data, never code
+                items = [x[1] for x in ast.literal_eval(items)]
 
             if not ptype in TypeMap:
                 if debug_print:
@@ -90,16 +92,14 @@ def get_classes(group):
                 value = value.replace('""""', '""')
                 value = value.replace('"""', '""')
                 if value.startswith("\n") or value.startswith("\\n"):
-                    value = " "
+                    value = '""'  # (a bare " " would give "default= ", a syntax error)
                 # Workaround for VTK 9.1.0 default (^M) gives unicode problems
                 if pname == "UnicodeRecordDelimiters":
                     value = '""'
 
             if ptype == "BoolProperty" and value != "True" and value != "False":
-                if value[0] != 0:
-                    value = "True"
-                else:
-                    value = "False"
+                # The database stores the getter result as text ("0"/"1")
+                value = "False" if value.strip() in ("", "0") else "True"
 
             if pname == "ReadFromInputString":
                 value = "False"
@@ -116,10 +116,10 @@ def get_classes(group):
             if ptype == "FloatProperty":
                 value = str(clamp_float(value))
             if ptype == "IntVectorProperty":
-                list = eval(value)
+                list = ast.literal_eval(value)
                 value = str([clamp_int(x) for x in list])
             if ptype == "FloatVectorProperty":
-                list = eval(value)
+                list = ast.literal_eval(value)
                 value = str([clamp_float(x) for x in list])
 
             dic["props"].append(

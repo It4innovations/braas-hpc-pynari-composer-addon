@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: ImplicitFunc
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -244,7 +244,7 @@ class VTKImplicitSum(Node, PBVTK_Node):
     bl_idname = 'VTKImplicitSumType'
     bl_label  = 'vtkImplicitSum'
     
-    m_NormalizeByWeight: bpy.props.BoolProperty(name='NormalizeByWeight', default=True) #type: ignore
+    m_NormalizeByWeight: bpy.props.BoolProperty(name='NormalizeByWeight', default=False) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=1, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
@@ -445,7 +445,7 @@ class VTKSuperquadric(Node, PBVTK_Node):
     bl_idname = 'VTKSuperquadricType'
     bl_label  = 'vtkSuperquadric'
     
-    m_Toroidal: bpy.props.BoolProperty(name='Toroidal', default=True) #type: ignore
+    m_Toroidal: bpy.props.BoolProperty(name='Toroidal', default=False) #type: ignore
     m_PhiRoundness: bpy.props.FloatProperty(name='PhiRoundness', default=1.0) #type: ignore
     m_Size: bpy.props.FloatProperty(name='Size', default=0.5) #type: ignore
     m_ThetaRoundness: bpy.props.FloatProperty(name='ThetaRoundness', default=1.0) #type: ignore

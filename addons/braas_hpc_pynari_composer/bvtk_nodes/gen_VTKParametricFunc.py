@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: ParametricFunc
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -10,14 +10,14 @@ class VTKParametricBohemianDome(Node, PBVTK_Node):
     bl_idname = 'VTKParametricBohemianDomeType'
     bl_label  = 'vtkParametricBohemianDome'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
     m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_A: bpy.props.FloatProperty(name='A', default=0.5) #type: ignore
     m_B: bpy.props.FloatProperty(name='B', default=1.5) #type: ignore
     m_C: bpy.props.FloatProperty(name='C', default=1.0) #type: ignore
@@ -44,14 +44,14 @@ class VTKParametricBour(Node, PBVTK_Node):
     bl_idname = 'VTKParametricBourType'
     bl_label  = 'vtkParametricBour'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=1.0) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=12.566370614359172) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -75,14 +75,14 @@ class VTKParametricBoy(Node, PBVTK_Node):
     bl_idname = 'VTKParametricBoyType'
     bl_label  = 'vtkParametricBoy'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
     m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
     m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.141592653589793) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -107,14 +107,14 @@ class VTKParametricCatalanMinimal(Node, PBVTK_Node):
     bl_idname = 'VTKParametricCatalanMinimalType'
     bl_label  = 'vtkParametricCatalanMinimal'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=12.566370614359172) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=1.5) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -138,14 +138,14 @@ class VTKParametricConicSpiral(Node, PBVTK_Node):
     bl_idname = 'VTKParametricConicSpiralType'
     bl_label  = 'vtkParametricConicSpiral'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_A: bpy.props.FloatProperty(name='A', default=0.2) #type: ignore
     m_B: bpy.props.FloatProperty(name='B', default=1.0) #type: ignore
     m_C: bpy.props.FloatProperty(name='C', default=0.1) #type: ignore
@@ -173,14 +173,14 @@ class VTKParametricCrossCap(Node, PBVTK_Node):
     bl_idname = 'VTKParametricCrossCapType'
     bl_label  = 'vtkParametricCrossCap'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
     m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
     m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.141592653589793) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -204,14 +204,14 @@ class VTKParametricDini(Node, PBVTK_Node):
     bl_idname = 'VTKParametricDiniType'
     bl_label  = 'vtkParametricDini'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_A: bpy.props.FloatProperty(name='A', default=1.0) #type: ignore
     m_B: bpy.props.FloatProperty(name='B', default=0.2) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=12.566370614359172) #type: ignore
@@ -237,14 +237,14 @@ class VTKParametricEllipsoid(Node, PBVTK_Node):
     bl_idname = 'VTKParametricEllipsoidType'
     bl_label  = 'vtkParametricEllipsoid'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=6.283185307179586) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -271,14 +271,14 @@ class VTKParametricEnneper(Node, PBVTK_Node):
     bl_idname = 'VTKParametricEnneperType'
     bl_label  = 'vtkParametricEnneper'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=2.0) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=2.0) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -302,14 +302,14 @@ class VTKParametricFigure8Klein(Node, PBVTK_Node):
     bl_idname = 'VTKParametricFigure8KleinType'
     bl_label  = 'vtkParametricFigure8Klein'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
     m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.141592653589793) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -334,14 +334,14 @@ class VTKParametricHenneberg(Node, PBVTK_Node):
     bl_idname = 'VTKParametricHennebergType'
     bl_label  = 'vtkParametricHenneberg'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=1.0) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=1.5707963267948966) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -365,14 +365,14 @@ class VTKParametricKlein(Node, PBVTK_Node):
     bl_idname = 'VTKParametricKleinType'
     bl_label  = 'vtkParametricKlein'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.141592653589793) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=6.283185307179586) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -396,14 +396,14 @@ class VTKParametricKuen(Node, PBVTK_Node):
     bl_idname = 'VTKParametricKuenType'
     bl_label  = 'vtkParametricKuen'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_DeltaV0: bpy.props.FloatProperty(name='DeltaV0', default=0.05) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=4.5) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
@@ -428,14 +428,14 @@ class VTKParametricMobius(Node, PBVTK_Node):
     bl_idname = 'VTKParametricMobiusType'
     bl_label  = 'vtkParametricMobius'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
     m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=6.283185307179586) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=1.0) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -460,14 +460,14 @@ class VTKParametricPluckerConoid(Node, PBVTK_Node):
     bl_idname = 'VTKParametricPluckerConoidType'
     bl_label  = 'vtkParametricPluckerConoid'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_N: bpy.props.IntProperty(name='N', default=2) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.0) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=6.283185307179586) #type: ignore
@@ -492,14 +492,14 @@ class VTKParametricPseudosphere(Node, PBVTK_Node):
     bl_idname = 'VTKParametricPseudosphereType'
     bl_label  = 'vtkParametricPseudosphere'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=5.0) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -524,14 +524,14 @@ class VTKParametricRandomHills(Node, PBVTK_Node):
     bl_label  = 'vtkParametricRandomHills'
     
     m_AllowRandomGeneration: bpy.props.BoolProperty(name='AllowRandomGeneration', default=True) #type: ignore
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
-    m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
+    m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=False) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_NumberOfHills: bpy.props.IntProperty(name='NumberOfHills', default=30) #type: ignore
     m_RandomSeed: bpy.props.IntProperty(name='RandomSeed', default=1) #type: ignore
     m_AmplitudeScaleFactor: bpy.props.FloatProperty(name='AmplitudeScaleFactor', default=0.3333333333333333) #type: ignore
@@ -563,14 +563,14 @@ class VTKParametricRoman(Node, PBVTK_Node):
     bl_idname = 'VTKParametricRomanType'
     bl_label  = 'vtkParametricRoman'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
     m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.141592653589793) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=3.141592653589793) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -596,15 +596,15 @@ class VTKParametricSpline(Node, PBVTK_Node):
     bl_label  = 'vtkParametricSpline'
     
     m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
-    m_Closed: bpy.props.BoolProperty(name='Closed', default=True) #type: ignore
+    m_Closed: bpy.props.BoolProperty(name='Closed', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
     m_ParameterizeByLength: bpy.props.BoolProperty(name='ParameterizeByLength', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_LeftConstraint: bpy.props.IntProperty(name='LeftConstraint', default=1) #type: ignore
     m_RightConstraint: bpy.props.IntProperty(name='RightConstraint', default=1) #type: ignore
     m_LeftValue: bpy.props.FloatProperty(name='LeftValue', default=0.0) #type: ignore
@@ -632,14 +632,14 @@ class VTKParametricSuperEllipsoid(Node, PBVTK_Node):
     bl_idname = 'VTKParametricSuperEllipsoidType'
     bl_label  = 'vtkParametricSuperEllipsoid'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
-    m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
+    m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=False) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=3.141592653589793) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=1.5707963267948966) #type: ignore
     m_MaximumW: bpy.props.FloatProperty(name='MaximumW', default=1.0) #type: ignore
@@ -668,14 +668,14 @@ class VTKParametricSuperToroid(Node, PBVTK_Node):
     bl_idname = 'VTKParametricSuperToroidType'
     bl_label  = 'vtkParametricSuperToroid'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
-    m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
-    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
-    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
+    m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=False) #type: ignore
+    m_JoinU: bpy.props.BoolProperty(name='JoinU', default=False) #type: ignore
+    m_JoinV: bpy.props.BoolProperty(name='JoinV', default=False) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_CrossSectionRadius: bpy.props.FloatProperty(name='CrossSectionRadius', default=0.5) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=6.283185307179586) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=6.283185307179586) #type: ignore
@@ -706,14 +706,14 @@ class VTKParametricTorus(Node, PBVTK_Node):
     bl_idname = 'VTKParametricTorusType'
     bl_label  = 'vtkParametricTorus'
     
-    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=True) #type: ignore
+    m_ClockwiseOrdering: bpy.props.BoolProperty(name='ClockwiseOrdering', default=False) #type: ignore
     m_DerivativesAvailable: bpy.props.BoolProperty(name='DerivativesAvailable', default=True) #type: ignore
     m_JoinU: bpy.props.BoolProperty(name='JoinU', default=True) #type: ignore
     m_JoinV: bpy.props.BoolProperty(name='JoinV', default=True) #type: ignore
-    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=True) #type: ignore
-    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=True) #type: ignore
-    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=True) #type: ignore
-    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=True) #type: ignore
+    m_JoinW: bpy.props.BoolProperty(name='JoinW', default=False) #type: ignore
+    m_TwistU: bpy.props.BoolProperty(name='TwistU', default=False) #type: ignore
+    m_TwistV: bpy.props.BoolProperty(name='TwistV', default=False) #type: ignore
+    m_TwistW: bpy.props.BoolProperty(name='TwistW', default=False) #type: ignore
     m_CrossSectionRadius: bpy.props.FloatProperty(name='CrossSectionRadius', default=0.5) #type: ignore
     m_MaximumU: bpy.props.FloatProperty(name='MaximumU', default=6.283185307179586) #type: ignore
     m_MaximumV: bpy.props.FloatProperty(name='MaximumV', default=6.283185307179586) #type: ignore

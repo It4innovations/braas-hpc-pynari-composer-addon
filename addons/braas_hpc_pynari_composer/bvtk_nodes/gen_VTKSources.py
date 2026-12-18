@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: Source
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -80,7 +80,7 @@ class VTKAxes(Node, PBVTK_Node):
     bl_label  = 'vtkAxes'
     
     m_ComputeNormals: bpy.props.BoolProperty(name='ComputeNormals', default=True) #type: ignore
-    m_Symmetric: bpy.props.BoolProperty(name='Symmetric', default=True) #type: ignore
+    m_Symmetric: bpy.props.BoolProperty(name='Symmetric', default=False) #type: ignore
     m_ScaleFactor: bpy.props.FloatProperty(name='ScaleFactor', default=1.0) #type: ignore
     m_Origin: bpy.props.FloatVectorProperty(name='Origin', default=[0.0, 0.0, 0.0], size=3) #type: ignore
     
@@ -258,8 +258,8 @@ class VTKCursor2D(Node, PBVTK_Node):
     m_Axes: bpy.props.BoolProperty(name='Axes', default=True) #type: ignore
     m_Outline: bpy.props.BoolProperty(name='Outline', default=True) #type: ignore
     m_Point: bpy.props.BoolProperty(name='Point', default=True) #type: ignore
-    m_TranslationMode: bpy.props.BoolProperty(name='TranslationMode', default=True) #type: ignore
-    m_Wrap: bpy.props.BoolProperty(name='Wrap', default=True) #type: ignore
+    m_TranslationMode: bpy.props.BoolProperty(name='TranslationMode', default=False) #type: ignore
+    m_Wrap: bpy.props.BoolProperty(name='Wrap', default=False) #type: ignore
     m_Radius: bpy.props.FloatProperty(name='Radius', default=2.0) #type: ignore
     m_ModelBounds: bpy.props.FloatVectorProperty(name='ModelBounds', default=[-10.0, 10.0, -10.0, 10.0, 0.0, 0.0], size=6) #type: ignore
     
@@ -281,8 +281,8 @@ class VTKCursor3D(Node, PBVTK_Node):
     
     m_Axes: bpy.props.BoolProperty(name='Axes', default=True) #type: ignore
     m_Outline: bpy.props.BoolProperty(name='Outline', default=True) #type: ignore
-    m_TranslationMode: bpy.props.BoolProperty(name='TranslationMode', default=True) #type: ignore
-    m_Wrap: bpy.props.BoolProperty(name='Wrap', default=True) #type: ignore
+    m_TranslationMode: bpy.props.BoolProperty(name='TranslationMode', default=False) #type: ignore
+    m_Wrap: bpy.props.BoolProperty(name='Wrap', default=False) #type: ignore
     m_XShadows: bpy.props.BoolProperty(name='XShadows', default=True) #type: ignore
     m_YShadows: bpy.props.BoolProperty(name='YShadows', default=True) #type: ignore
     m_ZShadows: bpy.props.BoolProperty(name='ZShadows', default=True) #type: ignore
@@ -305,8 +305,8 @@ class VTKCylinderSource(Node, PBVTK_Node):
     bl_label  = 'vtkCylinderSource'
     
     m_Capping: bpy.props.BoolProperty(name='Capping', default=True) #type: ignore
-    m_CapsuleCap: bpy.props.BoolProperty(name='CapsuleCap', default=True) #type: ignore
-    m_LatLongTessellation: bpy.props.BoolProperty(name='LatLongTessellation', default=True) #type: ignore
+    m_CapsuleCap: bpy.props.BoolProperty(name='CapsuleCap', default=False) #type: ignore
+    m_LatLongTessellation: bpy.props.BoolProperty(name='LatLongTessellation', default=False) #type: ignore
     m_Resolution: bpy.props.IntProperty(name='Resolution', default=6) #type: ignore
     m_Height: bpy.props.FloatProperty(name='Height', default=1.0) #type: ignore
     m_Radius: bpy.props.FloatProperty(name='Radius', default=0.5) #type: ignore
@@ -439,7 +439,7 @@ class VTKEllipticalButtonSource(Node, PBVTK_Node):
     bl_label  = 'vtkEllipticalButtonSource'
     e_TextureStyle_items=[ (x,x,x) for x in ['FitImage', 'Proportional']]
     
-    m_TwoSided: bpy.props.BoolProperty(name='TwoSided', default=True) #type: ignore
+    m_TwoSided: bpy.props.BoolProperty(name='TwoSided', default=False) #type: ignore
     m_CircumferentialResolution: bpy.props.IntProperty(name='CircumferentialResolution', default=4) #type: ignore
     m_ShoulderResolution: bpy.props.IntProperty(name='ShoulderResolution', default=2) #type: ignore
     m_TextureResolution: bpy.props.IntProperty(name='TextureResolution', default=2) #type: ignore
@@ -506,8 +506,8 @@ class VTKGlyphSource2D(Node, PBVTK_Node):
     bl_label  = 'vtkGlyphSource2D'
     e_GlyphType_items=[ (x,x,x) for x in ['None', 'Vertex', 'Dash', 'Cross', 'ThickCross', 'Triangle', 'Square', 'Circle', 'Diamond', 'Arrow', 'ThickArrow', 'HookedArrow', 'EdgeArrow']]
     
-    m_Cross: bpy.props.BoolProperty(name='Cross', default=True) #type: ignore
-    m_Dash: bpy.props.BoolProperty(name='Dash', default=True) #type: ignore
+    m_Cross: bpy.props.BoolProperty(name='Cross', default=False) #type: ignore
+    m_Dash: bpy.props.BoolProperty(name='Dash', default=False) #type: ignore
     m_DoublePointed: bpy.props.BoolProperty(name='DoublePointed', default=False) #type: ignore
     m_Filled: bpy.props.BoolProperty(name='Filled', default=True) #type: ignore
     m_PointInwards: bpy.props.BoolProperty(name='PointInwards', default=False) #type: ignore
@@ -537,7 +537,7 @@ class VTKGoldenBallSource(Node, PBVTK_Node):
     bl_label  = 'vtkGoldenBallSource'
     
     m_GenerateNormals: bpy.props.BoolProperty(name='GenerateNormals', default=True) #type: ignore
-    m_IncludeCenterPoint: bpy.props.BoolProperty(name='IncludeCenterPoint', default=True) #type: ignore
+    m_IncludeCenterPoint: bpy.props.BoolProperty(name='IncludeCenterPoint', default=False) #type: ignore
     m_Resolution: bpy.props.IntProperty(name='Resolution', default=20) #type: ignore
     m_Radius: bpy.props.FloatProperty(name='Radius', default=0.5) #type: ignore
     m_Center: bpy.props.FloatVectorProperty(name='Center', default=[0.0, 0.0, 0.0], size=3) #type: ignore
@@ -845,13 +845,42 @@ add_class( VTKLineSource )
 TYPENAMES.append('VTKLineSourceType' )
 
 #--------------------------------------------------------------
+class VTKLissajousPointCloud(Node, PBVTK_Node):
+
+    bl_idname = 'VTKLissajousPointCloudType'
+    bl_label  = 'vtkLissajousPointCloud'
+    
+    m_AddBackgroundPoints: bpy.props.BoolProperty(name='AddBackgroundPoints', default=False) #type: ignore
+    m_DeterministicNoise: bpy.props.BoolProperty(name='DeterministicNoise', default=False) #type: ignore
+    m_GenerateParameterScalar: bpy.props.BoolProperty(name='GenerateParameterScalar', default=False) #type: ignore
+    m_GenerateRegionScalar: bpy.props.BoolProperty(name='GenerateRegionScalar', default=False) #type: ignore
+    m_BackgroundLabel: bpy.props.IntProperty(name='BackgroundLabel', default=-1) #type: ignore
+    m_DeterministicSeed: bpy.props.IntProperty(name='DeterministicSeed', default=245874415) #type: ignore
+    m_NumberOfPoints: bpy.props.IntProperty(name='NumberOfPoints', default=128) #type: ignore
+    m_Radius: bpy.props.FloatProperty(name='Radius', default=0.0) #type: ignore
+    m_Amplitude: bpy.props.FloatVectorProperty(name='Amplitude', default=[1.0, 1.0, 1.0], size=3) #type: ignore
+    m_Frequency: bpy.props.FloatVectorProperty(name='Frequency', default=[1.0, 2.0, 3.0], size=3) #type: ignore
+    m_Noise: bpy.props.FloatVectorProperty(name='Noise', default=[0.05, 0.05, 0.05], size=3) #type: ignore
+    m_Phase: bpy.props.FloatVectorProperty(name='Phase', default=[1.5707963267948966, 0.0, 0.39269908169872414], size=3) #type: ignore
+    
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+
+    def m_properties( self ):
+        return ['m_AddBackgroundPoints','m_DeterministicNoise','m_GenerateParameterScalar','m_GenerateRegionScalar','m_BackgroundLabel','m_DeterministicSeed','m_NumberOfPoints','m_Radius','m_Amplitude','m_Frequency','m_Noise','m_Phase',]
+    def m_connections( self ):
+        return ([], ['VTK Output'], [], []) 
+    
+add_class( VTKLissajousPointCloud )        
+TYPENAMES.append('VTKLissajousPointCloudType' )
+
+#--------------------------------------------------------------
 class VTKOutlineCornerSource(Node, PBVTK_Node):
 
     bl_idname = 'VTKOutlineCornerSourceType'
     bl_label  = 'vtkOutlineCornerSource'
     e_BoxType_items=[ (x,x,x) for x in ['AxisAligned', 'Oriented']]
     
-    m_GenerateFaces: bpy.props.BoolProperty(name='GenerateFaces', default=True) #type: ignore
+    m_GenerateFaces: bpy.props.BoolProperty(name='GenerateFaces', default=False) #type: ignore
     m_CornerFactor: bpy.props.FloatProperty(name='CornerFactor', default=0.2) #type: ignore
     e_BoxType: bpy.props.EnumProperty(name='BoxType', default="AxisAligned", items=e_BoxType_items) #type: ignore
     m_Bounds: bpy.props.FloatVectorProperty(name='Bounds', default=[-1.0, 1.0, -1.0, 1.0, -1.0, 1.0], size=6) #type: ignore
@@ -873,7 +902,7 @@ class VTKOutlineSource(Node, PBVTK_Node):
     bl_label  = 'vtkOutlineSource'
     e_BoxType_items=[ (x,x,x) for x in ['AxisAligned', 'Oriented']]
     
-    m_GenerateFaces: bpy.props.BoolProperty(name='GenerateFaces', default=True) #type: ignore
+    m_GenerateFaces: bpy.props.BoolProperty(name='GenerateFaces', default=False) #type: ignore
     e_BoxType: bpy.props.EnumProperty(name='BoxType', default="AxisAligned", items=e_BoxType_items) #type: ignore
     m_Bounds: bpy.props.FloatVectorProperty(name='Bounds', default=[-1.0, 1.0, -1.0, 1.0, -1.0, 1.0], size=6) #type: ignore
     
@@ -894,7 +923,7 @@ class VTKPSphereSource(Node, PBVTK_Node):
     bl_label  = 'vtkPSphereSource'
     
     m_GenerateNormals: bpy.props.BoolProperty(name='GenerateNormals', default=True) #type: ignore
-    m_LatLongTessellation: bpy.props.BoolProperty(name='LatLongTessellation', default=True) #type: ignore
+    m_LatLongTessellation: bpy.props.BoolProperty(name='LatLongTessellation', default=False) #type: ignore
     m_PhiResolution: bpy.props.IntProperty(name='PhiResolution', default=8) #type: ignore
     m_ThetaResolution: bpy.props.IntProperty(name='ThetaResolution', default=8) #type: ignore
     m_EndPhi: bpy.props.FloatProperty(name='EndPhi', default=180.0) #type: ignore
@@ -922,7 +951,7 @@ class VTKParametricFunctionSource(Node, PBVTK_Node):
     e_ScalarMode_items=[ (x,x,x) for x in ['None', 'U', 'V', 'U0', 'V0', 'U0V0', 'Modulus', 'Phase', 'Quadrant', 'X', 'Y', 'Z', 'Distance', 'FunctionDefined']]
     
     m_GenerateNormals: bpy.props.BoolProperty(name='GenerateNormals', default=True) #type: ignore
-    m_GenerateTextureCoordinates: bpy.props.BoolProperty(name='GenerateTextureCoordinates', default=True) #type: ignore
+    m_GenerateTextureCoordinates: bpy.props.BoolProperty(name='GenerateTextureCoordinates', default=False) #type: ignore
     m_UResolution: bpy.props.IntProperty(name='UResolution', default=50) #type: ignore
     m_VResolution: bpy.props.IntProperty(name='VResolution', default=50) #type: ignore
     m_WResolution: bpy.props.IntProperty(name='WResolution', default=50) #type: ignore
@@ -1065,7 +1094,7 @@ class VTKPointSource(Node, PBVTK_Node):
     e_Distribution_items=[ (x,x,x) for x in ['Shell', 'Uniform', 'Exponential']]
     
     m_NumberOfPoints: bpy.props.IntProperty(name='NumberOfPoints', default=10) #type: ignore
-    m_Lambda: bpy.props.FloatProperty(name='Lambda', default=1.079035498837e-311) #type: ignore
+    m_Lambda: bpy.props.FloatProperty(name='Lambda', default=1.0462704994023e-311) #type: ignore
     m_Radius: bpy.props.FloatProperty(name='Radius', default=0.5) #type: ignore
     e_Distribution: bpy.props.EnumProperty(name='Distribution', default="Uniform", items=e_Distribution_items) #type: ignore
     m_Center: bpy.props.FloatVectorProperty(name='Center', default=[0.0, 0.0, 0.0], size=3) #type: ignore
@@ -1086,7 +1115,7 @@ class VTKPolyLineSource(Node, PBVTK_Node):
     bl_idname = 'VTKPolyLineSourceType'
     bl_label  = 'vtkPolyLineSource'
     
-    m_Closed: bpy.props.BoolProperty(name='Closed', default=True) #type: ignore
+    m_Closed: bpy.props.BoolProperty(name='Closed', default=False) #type: ignore
     m_NumberOfPoints: bpy.props.IntProperty(name='NumberOfPoints', default=0) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -1213,7 +1242,7 @@ class VTKRectangularButtonSource(Node, PBVTK_Node):
     bl_label  = 'vtkRectangularButtonSource'
     e_TextureStyle_items=[ (x,x,x) for x in ['FitImage', 'Proportional']]
     
-    m_TwoSided: bpy.props.BoolProperty(name='TwoSided', default=True) #type: ignore
+    m_TwoSided: bpy.props.BoolProperty(name='TwoSided', default=False) #type: ignore
     m_BoxRatio: bpy.props.FloatProperty(name='BoxRatio', default=1.1) #type: ignore
     m_Depth: bpy.props.FloatProperty(name='Depth', default=0.05) #type: ignore
     m_Height: bpy.props.FloatProperty(name='Height', default=0.5) #type: ignore
@@ -1324,7 +1353,7 @@ class VTKSampleFunction(Node, PBVTK_Node):
     bl_label  = 'vtkSampleFunction'
     e_OutputScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Long', 'UnsignedLong', 'Float', 'Double']]
     
-    m_Capping: bpy.props.BoolProperty(name='Capping', default=True) #type: ignore
+    m_Capping: bpy.props.BoolProperty(name='Capping', default=False) #type: ignore
     m_ComputeNormals: bpy.props.BoolProperty(name='ComputeNormals', default=True) #type: ignore
     m_NormalArrayName: bpy.props.StringProperty(name='NormalArrayName', default="normals") #type: ignore
     m_ScalarArrayName: bpy.props.StringProperty(name='ScalarArrayName', default="scalars") #type: ignore
@@ -1448,7 +1477,7 @@ class VTKSphereSource(Node, PBVTK_Node):
     bl_label  = 'vtkSphereSource'
     
     m_GenerateNormals: bpy.props.BoolProperty(name='GenerateNormals', default=True) #type: ignore
-    m_LatLongTessellation: bpy.props.BoolProperty(name='LatLongTessellation', default=True) #type: ignore
+    m_LatLongTessellation: bpy.props.BoolProperty(name='LatLongTessellation', default=False) #type: ignore
     m_PhiResolution: bpy.props.IntProperty(name='PhiResolution', default=8) #type: ignore
     m_ThetaResolution: bpy.props.IntProperty(name='ThetaResolution', default=8) #type: ignore
     m_EndPhi: bpy.props.FloatProperty(name='EndPhi', default=180.0) #type: ignore
@@ -1474,7 +1503,7 @@ class VTKSuperquadricSource(Node, PBVTK_Node):
     bl_idname = 'VTKSuperquadricSourceType'
     bl_label  = 'vtkSuperquadricSource'
     
-    m_Toroidal: bpy.props.BoolProperty(name='Toroidal', default=True) #type: ignore
+    m_Toroidal: bpy.props.BoolProperty(name='Toroidal', default=False) #type: ignore
     m_AxisOfSymmetry: bpy.props.IntProperty(name='AxisOfSymmetry', default=1) #type: ignore
     m_PhiResolution: bpy.props.IntProperty(name='PhiResolution', default=16) #type: ignore
     m_ThetaResolution: bpy.props.IntProperty(name='ThetaResolution', default=16) #type: ignore
@@ -1502,9 +1531,9 @@ class VTKTemporalFractal(Node, PBVTK_Node):
     bl_label  = 'vtkTemporalFractal'
     
     m_AdaptiveSubdivision: bpy.props.BoolProperty(name='AdaptiveSubdivision', default=True) #type: ignore
-    m_DiscreteTimeSteps: bpy.props.BoolProperty(name='DiscreteTimeSteps', default=True) #type: ignore
-    m_GenerateRectilinearGrids: bpy.props.BoolProperty(name='GenerateRectilinearGrids', default=True) #type: ignore
-    m_GhostLevels: bpy.props.BoolProperty(name='GhostLevels', default=True) #type: ignore
+    m_DiscreteTimeSteps: bpy.props.BoolProperty(name='DiscreteTimeSteps', default=False) #type: ignore
+    m_GenerateRectilinearGrids: bpy.props.BoolProperty(name='GenerateRectilinearGrids', default=False) #type: ignore
+    m_GhostLevels: bpy.props.BoolProperty(name='GhostLevels', default=False) #type: ignore
     m_TwoDimensional: bpy.props.BoolProperty(name='TwoDimensional', default=True) #type: ignore
     m_Asymmetric: bpy.props.IntProperty(name='Asymmetric', default=1) #type: ignore
     m_Dimensions: bpy.props.IntProperty(name='Dimensions', default=10) #type: ignore
@@ -1527,8 +1556,8 @@ class VTKTessellatedBoxSource(Node, PBVTK_Node):
     bl_idname = 'VTKTessellatedBoxSourceType'
     bl_label  = 'vtkTessellatedBoxSource'
     
-    m_DuplicateSharedPoints: bpy.props.BoolProperty(name='DuplicateSharedPoints', default=True) #type: ignore
-    m_Quads: bpy.props.BoolProperty(name='Quads', default=True) #type: ignore
+    m_DuplicateSharedPoints: bpy.props.BoolProperty(name='DuplicateSharedPoints', default=False) #type: ignore
+    m_Quads: bpy.props.BoolProperty(name='Quads', default=False) #type: ignore
     m_Level: bpy.props.IntProperty(name='Level', default=0) #type: ignore
     m_Bounds: bpy.props.FloatVectorProperty(name='Bounds', default=[-0.5, 0.5, -0.5, 0.5, -0.5, 0.5], size=6) #type: ignore
     
@@ -1591,8 +1620,8 @@ class VTKTimeSourceExample(Node, PBVTK_Node):
     bl_idname = 'VTKTimeSourceExampleType'
     bl_label  = 'vtkTimeSourceExample'
     
-    m_Analytic: bpy.props.BoolProperty(name='Analytic', default=True) #type: ignore
-    m_Growing: bpy.props.BoolProperty(name='Growing', default=True) #type: ignore
+    m_Analytic: bpy.props.BoolProperty(name='Analytic', default=False) #type: ignore
+    m_Growing: bpy.props.BoolProperty(name='Growing', default=False) #type: ignore
     m_XAmplitude: bpy.props.FloatProperty(name='XAmplitude', default=0.0) #type: ignore
     m_YAmplitude: bpy.props.FloatProperty(name='YAmplitude', default=0.0) #type: ignore
     

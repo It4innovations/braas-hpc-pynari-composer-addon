@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: Transform
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -109,8 +109,8 @@ class VTKIterativeClosestPointTransform(Node, PBVTK_Node):
     bl_label  = 'vtkIterativeClosestPointTransform'
     e_MeanDistanceMode_items=[ (x,x,x) for x in ['RMS', 'AbsoluteValue']]
     
-    m_CheckMeanDistance: bpy.props.BoolProperty(name='CheckMeanDistance', default=True) #type: ignore
-    m_StartByMatchingCentroids: bpy.props.BoolProperty(name='StartByMatchingCentroids', default=True) #type: ignore
+    m_CheckMeanDistance: bpy.props.BoolProperty(name='CheckMeanDistance', default=False) #type: ignore
+    m_StartByMatchingCentroids: bpy.props.BoolProperty(name='StartByMatchingCentroids', default=False) #type: ignore
     m_MaximumNumberOfIterations: bpy.props.IntProperty(name='MaximumNumberOfIterations', default=50) #type: ignore
     m_MaximumNumberOfLandmarks: bpy.props.IntProperty(name='MaximumNumberOfLandmarks', default=200) #type: ignore
     m_MaximumMeanDistance: bpy.props.FloatProperty(name='MaximumMeanDistance', default=0.01) #type: ignore

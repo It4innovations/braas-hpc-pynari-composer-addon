@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: Reader
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -10,7 +10,7 @@ class VTKAMREnzoParticlesReader(Node, PBVTK_Node):
     bl_idname = 'VTKAMREnzoParticlesReaderType'
     bl_label  = 'vtkAMREnzoParticlesReader'
     
-    m_FilterLocation: bpy.props.BoolProperty(name='FilterLocation', default=True) #type: ignore
+    m_FilterLocation: bpy.props.BoolProperty(name='FilterLocation', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_Frequency: bpy.props.IntProperty(name='Frequency', default=1) #type: ignore
     m_ParticleType: bpy.props.IntProperty(name='ParticleType', default=-1) #type: ignore
@@ -32,7 +32,7 @@ class VTKAMREnzoReader(Node, PBVTK_Node):
     bl_label  = 'vtkAMREnzoReader'
     
     m_ConvertToCGS: bpy.props.BoolProperty(name='ConvertToCGS', default=True) #type: ignore
-    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=True) #type: ignore
+    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=3, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -51,7 +51,7 @@ class VTKAMRFlashParticlesReader(Node, PBVTK_Node):
     bl_idname = 'VTKAMRFlashParticlesReaderType'
     bl_label  = 'vtkAMRFlashParticlesReader'
     
-    m_FilterLocation: bpy.props.BoolProperty(name='FilterLocation', default=True) #type: ignore
+    m_FilterLocation: bpy.props.BoolProperty(name='FilterLocation', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_Frequency: bpy.props.IntProperty(name='Frequency', default=1) #type: ignore
     
@@ -71,7 +71,7 @@ class VTKAMRFlashReader(Node, PBVTK_Node):
     bl_idname = 'VTKAMRFlashReaderType'
     bl_label  = 'vtkAMRFlashReader'
     
-    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=True) #type: ignore
+    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -90,7 +90,7 @@ class VTKAMRVelodyneReader(Node, PBVTK_Node):
     bl_idname = 'VTKAMRVelodyneReaderType'
     bl_label  = 'vtkAMRVelodyneReader'
     
-    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=True) #type: ignore
+    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -109,7 +109,7 @@ class VTKAMReXGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKAMReXGridReaderType'
     bl_label  = 'vtkAMReXGridReader'
     
-    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=True) #type: ignore
+    m_EnableCaching: bpy.props.BoolProperty(name='EnableCaching', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -148,7 +148,7 @@ class VTKAVSucdReader(Node, PBVTK_Node):
     bl_label  = 'vtkAVSucdReader'
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
-    m_BinaryFile: bpy.props.BoolProperty(name='BinaryFile', default=True) #type: ignore
+    m_BinaryFile: bpy.props.BoolProperty(name='BinaryFile', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="BigEndian", items=e_ByteOrder_items) #type: ignore
     
@@ -230,11 +230,11 @@ class VTKBMPReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_Allow8BitBMP: bpy.props.BoolProperty(name='Allow8BitBMP', default=True) #type: ignore
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_Allow8BitBMP: bpy.props.BoolProperty(name='Allow8BitBMP', default=False) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ScalarArrayName: bpy.props.StringProperty(name='ScalarArrayName', default="ImageFile") #type: ignore
     m_DataMask: bpy.props.IntProperty(name='DataMask', default=1000000000) #type: ignore
@@ -255,7 +255,7 @@ class VTKBMPReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_Allow8BitBMP','m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_ScalarArrayName','m_DataMask','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataVOI','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['Transform'], []) 
+        return ([], ['VTK Output'], ['Stream', 'Transform'], []) 
     
 add_class( VTKBMPReader )        
 TYPENAMES.append('VTKBMPReaderType' )
@@ -310,13 +310,14 @@ class VTKBiomTableReader(Node, PBVTK_Node):
     bl_idname = 'VTKBiomTableReaderType'
     bl_label  = 'vtkBiomTableReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -327,12 +328,12 @@ class VTKBiomTableReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKBiomTableReader )        
 TYPENAMES.append('VTKBiomTableReaderType' )
@@ -363,9 +364,10 @@ class VTKCGNSReader(Node, PBVTK_Node):
     
     m_CacheConnectivity: bpy.props.BoolProperty(name='CacheConnectivity', default=False) #type: ignore
     m_CacheMesh: bpy.props.BoolProperty(name='CacheMesh', default=False) #type: ignore
-    m_CreateEachSolutionAsBlock: bpy.props.BoolProperty(name='CreateEachSolutionAsBlock', default=True) #type: ignore
+    m_CreateEachSolutionAsBlock: bpy.props.BoolProperty(name='CreateEachSolutionAsBlock', default=False) #type: ignore
     m_DistributeBlocks: bpy.props.BoolProperty(name='DistributeBlocks', default=True) #type: ignore
     m_DoublePrecisionMesh: bpy.props.BoolProperty(name='DoublePrecisionMesh', default=True) #type: ignore
+    m_FlipFaceNormals: bpy.props.BoolProperty(name='FlipFaceNormals', default=False) #type: ignore
     m_IgnoreFlowSolutionPointers: bpy.props.BoolProperty(name='IgnoreFlowSolutionPointers', default=False) #type: ignore
     m_LoadBndPatch: bpy.props.BoolProperty(name='LoadBndPatch', default=False) #type: ignore
     m_LoadMesh: bpy.props.BoolProperty(name='LoadMesh', default=True) #type: ignore
@@ -376,10 +378,10 @@ class VTKCGNSReader(Node, PBVTK_Node):
     m_DataLocation: bpy.props.IntProperty(name='DataLocation', default=0) #type: ignore
     m_UnsteadySolutionStartTimestep: bpy.props.IntProperty(name='UnsteadySolutionStartTimestep', default=0) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_CacheConnectivity','m_CacheMesh','m_CreateEachSolutionAsBlock','m_DistributeBlocks','m_DoublePrecisionMesh','m_IgnoreFlowSolutionPointers','m_LoadBndPatch','m_LoadMesh','m_LoadSurfacePatch','m_Use3DVector','m_UseUnsteadyPattern','m_FileName','m_DataLocation','m_UnsteadySolutionStartTimestep',]
+        return ['m_CacheConnectivity','m_CacheMesh','m_CreateEachSolutionAsBlock','m_DistributeBlocks','m_DoublePrecisionMesh','m_FlipFaceNormals','m_IgnoreFlowSolutionPointers','m_LoadBndPatch','m_LoadMesh','m_LoadSurfacePatch','m_Use3DVector','m_UseUnsteadyPattern','m_FileName','m_DataLocation','m_UnsteadySolutionStartTimestep',]
     def m_connections( self ):
         return ([], ['VTK Output'], [], []) 
     
@@ -538,10 +540,10 @@ class VTKChacoReader(Node, PBVTK_Node):
     bl_idname = 'VTKChacoReaderType'
     bl_label  = 'vtkChacoReader'
     
-    m_GenerateEdgeWeightArrays: bpy.props.BoolProperty(name='GenerateEdgeWeightArrays', default=True) #type: ignore
+    m_GenerateEdgeWeightArrays: bpy.props.BoolProperty(name='GenerateEdgeWeightArrays', default=False) #type: ignore
     m_GenerateGlobalElementIdArray: bpy.props.BoolProperty(name='GenerateGlobalElementIdArray', default=True) #type: ignore
     m_GenerateGlobalNodeIdArray: bpy.props.BoolProperty(name='GenerateGlobalNodeIdArray', default=True) #type: ignore
-    m_GenerateVertexWeightArrays: bpy.props.BoolProperty(name='GenerateVertexWeightArrays', default=True) #type: ignore
+    m_GenerateVertexWeightArrays: bpy.props.BoolProperty(name='GenerateVertexWeightArrays', default=False) #type: ignore
     m_BaseName: bpy.props.StringProperty(name='BaseName', default="") #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -560,7 +562,7 @@ class VTKCityGMLReader(Node, PBVTK_Node):
     bl_idname = 'VTKCityGMLReaderType'
     bl_label  = 'vtkCityGMLReader'
     
-    m_UseTransparencyAsOpacity: bpy.props.BoolProperty(name='UseTransparencyAsOpacity', default=True) #type: ignore
+    m_UseTransparencyAsOpacity: bpy.props.BoolProperty(name='UseTransparencyAsOpacity', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_BeginBuildingIndex: bpy.props.IntProperty(name='BeginBuildingIndex', default=0) #type: ignore
     m_EndBuildingIndex: bpy.props.IntProperty(name='EndBuildingIndex', default=1000000000) #type: ignore
@@ -572,7 +574,7 @@ class VTKCityGMLReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_UseTransparencyAsOpacity','m_FileName','m_BeginBuildingIndex','m_EndBuildingIndex','m_LOD','m_NumberOfBuildings',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKCityGMLReader )        
 TYPENAMES.append('VTKCityGMLReaderType' )
@@ -601,13 +603,14 @@ class VTKCompositeDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKCompositeDataReaderType'
     bl_label  = 'vtkCompositeDataReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -618,12 +621,12 @@ class VTKCompositeDataReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKCompositeDataReader )        
 TYPENAMES.append('VTKCompositeDataReaderType' )
@@ -656,11 +659,11 @@ class VTKDICOMImageReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_DirectoryName: bpy.props.StringProperty(name='DirectoryName', default="", subtype='DIR_PATH') #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -678,7 +681,7 @@ class VTKDICOMImageReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_DirectoryName','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKDICOMImageReader )        
 TYPENAMES.append('VTKDICOMImageReaderType' )
@@ -709,13 +712,14 @@ class VTKDataObjectReader(Node, PBVTK_Node):
     bl_idname = 'VTKDataObjectReaderType'
     bl_label  = 'vtkDataObjectReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -726,12 +730,12 @@ class VTKDataObjectReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKDataObjectReader )        
 TYPENAMES.append('VTKDataObjectReaderType' )
@@ -742,13 +746,14 @@ class VTKDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKDataReaderType'
     bl_label  = 'vtkDataReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -759,12 +764,12 @@ class VTKDataReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKDataReader )        
 TYPENAMES.append('VTKDataReaderType' )
@@ -775,13 +780,14 @@ class VTKDataSetReader(Node, PBVTK_Node):
     bl_idname = 'VTKDataSetReaderType'
     bl_label  = 'vtkDataSetReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -792,12 +798,12 @@ class VTKDataSetReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKDataSetReader )        
 TYPENAMES.append('VTKDataSetReaderType' )
@@ -870,7 +876,7 @@ class VTKEnSight6BinaryReader(Node, PBVTK_Node):
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
     m_ApplyTetrahedralize: bpy.props.BoolProperty(name='ApplyTetrahedralize', default=False) #type: ignore
-    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=True) #type: ignore
+    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=False) #type: ignore
     m_ReadAllVariables: bpy.props.BoolProperty(name='ReadAllVariables', default=True) #type: ignore
     m_CaseFileName: bpy.props.StringProperty(name='CaseFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FilePath: bpy.props.StringProperty(name='FilePath', default="") #type: ignore
@@ -895,7 +901,7 @@ class VTKEnSight6Reader(Node, PBVTK_Node):
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
     m_ApplyTetrahedralize: bpy.props.BoolProperty(name='ApplyTetrahedralize', default=False) #type: ignore
-    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=True) #type: ignore
+    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=False) #type: ignore
     m_ReadAllVariables: bpy.props.BoolProperty(name='ReadAllVariables', default=True) #type: ignore
     m_CaseFileName: bpy.props.StringProperty(name='CaseFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FilePath: bpy.props.StringProperty(name='FilePath', default="") #type: ignore
@@ -920,7 +926,7 @@ class VTKEnSightGoldBinaryReader(Node, PBVTK_Node):
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
     m_ApplyTetrahedralize: bpy.props.BoolProperty(name='ApplyTetrahedralize', default=False) #type: ignore
-    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=True) #type: ignore
+    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=False) #type: ignore
     m_ReadAllVariables: bpy.props.BoolProperty(name='ReadAllVariables', default=True) #type: ignore
     m_CaseFileName: bpy.props.StringProperty(name='CaseFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FilePath: bpy.props.StringProperty(name='FilePath', default="") #type: ignore
@@ -966,7 +972,7 @@ class VTKEnSightGoldReader(Node, PBVTK_Node):
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
     m_ApplyTetrahedralize: bpy.props.BoolProperty(name='ApplyTetrahedralize', default=False) #type: ignore
-    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=True) #type: ignore
+    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=False) #type: ignore
     m_ReadAllVariables: bpy.props.BoolProperty(name='ReadAllVariables', default=True) #type: ignore
     m_CaseFileName: bpy.props.StringProperty(name='CaseFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FilePath: bpy.props.StringProperty(name='FilePath', default="") #type: ignore
@@ -991,7 +997,7 @@ class VTKEnSightMasterServerReader(Node, PBVTK_Node):
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
     m_ApplyTetrahedralize: bpy.props.BoolProperty(name='ApplyTetrahedralize', default=False) #type: ignore
-    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=True) #type: ignore
+    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=False) #type: ignore
     m_ReadAllVariables: bpy.props.BoolProperty(name='ReadAllVariables', default=True) #type: ignore
     m_CaseFileName: bpy.props.StringProperty(name='CaseFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FilePath: bpy.props.StringProperty(name='FilePath', default="") #type: ignore
@@ -1035,13 +1041,13 @@ class VTKExodusIIReader(Node, PBVTK_Node):
     
     m_AnimateModeShapes: bpy.props.BoolProperty(name='AnimateModeShapes', default=True) #type: ignore
     m_ApplyDisplacements: bpy.props.BoolProperty(name='ApplyDisplacements', default=True) #type: ignore
-    m_GenerateFileIdArray: bpy.props.BoolProperty(name='GenerateFileIdArray', default=True) #type: ignore
-    m_GenerateGlobalElementIdArray: bpy.props.BoolProperty(name='GenerateGlobalElementIdArray', default=True) #type: ignore
-    m_GenerateGlobalNodeIdArray: bpy.props.BoolProperty(name='GenerateGlobalNodeIdArray', default=True) #type: ignore
-    m_GenerateImplicitElementIdArray: bpy.props.BoolProperty(name='GenerateImplicitElementIdArray', default=True) #type: ignore
-    m_GenerateImplicitNodeIdArray: bpy.props.BoolProperty(name='GenerateImplicitNodeIdArray', default=True) #type: ignore
+    m_GenerateFileIdArray: bpy.props.BoolProperty(name='GenerateFileIdArray', default=False) #type: ignore
+    m_GenerateGlobalElementIdArray: bpy.props.BoolProperty(name='GenerateGlobalElementIdArray', default=False) #type: ignore
+    m_GenerateGlobalNodeIdArray: bpy.props.BoolProperty(name='GenerateGlobalNodeIdArray', default=False) #type: ignore
+    m_GenerateImplicitElementIdArray: bpy.props.BoolProperty(name='GenerateImplicitElementIdArray', default=False) #type: ignore
+    m_GenerateImplicitNodeIdArray: bpy.props.BoolProperty(name='GenerateImplicitNodeIdArray', default=False) #type: ignore
     m_GenerateObjectIdCellArray: bpy.props.BoolProperty(name='GenerateObjectIdCellArray', default=True) #type: ignore
-    m_HasModeShapes: bpy.props.BoolProperty(name='HasModeShapes', default=True) #type: ignore
+    m_HasModeShapes: bpy.props.BoolProperty(name='HasModeShapes', default=False) #type: ignore
     m_IgnoreFileTime: bpy.props.BoolProperty(name='IgnoreFileTime', default=False) #type: ignore
     m_SqueezePoints: bpy.props.BoolProperty(name='SqueezePoints', default=True) #type: ignore
     m_UseLegacyBlockNames: bpy.props.BoolProperty(name='UseLegacyBlockNames', default=False) #type: ignore
@@ -1089,12 +1095,14 @@ class VTKFLUENTCFFReader(Node, PBVTK_Node):
     bl_idname = 'VTKFLUENTCFFReaderType'
     bl_label  = 'vtkFLUENTCFFReader'
     
+    m_ReadFaces: bpy.props.BoolProperty(name='ReadFaces', default=False) #type: ignore
+    m_RenameArrays: bpy.props.BoolProperty(name='RenameArrays', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=1, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=3, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_FileName',]
+        return ['m_ReadFaces','m_RenameArrays','m_FileName',]
     def m_connections( self ):
         return ([], ['VTK Output'], [], []) 
     
@@ -1187,11 +1195,11 @@ class VTKGESignaReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_Date: bpy.props.StringProperty(name='Date', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ImageNumber: bpy.props.StringProperty(name='ImageNumber', default="") #type: ignore
     m_Modality: bpy.props.StringProperty(name='Modality', default="") #type: ignore
@@ -1215,7 +1223,7 @@ class VTKGESignaReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_Date','m_FileName','m_FilePattern','m_FilePrefix','m_ImageNumber','m_Modality','m_PatientID','m_PatientName','m_Series','m_Study','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKGESignaReader )        
 TYPENAMES.append('VTKGESignaReaderType' )
@@ -1286,13 +1294,14 @@ class VTKGenericDataObjectReader(Node, PBVTK_Node):
     bl_idname = 'VTKGenericDataObjectReaderType'
     bl_label  = 'vtkGenericDataObjectReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1303,12 +1312,12 @@ class VTKGenericDataObjectReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKGenericDataObjectReader )        
 TYPENAMES.append('VTKGenericDataObjectReaderType' )
@@ -1321,7 +1330,7 @@ class VTKGenericEnSightReader(Node, PBVTK_Node):
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
     m_ApplyTetrahedralize: bpy.props.BoolProperty(name='ApplyTetrahedralize', default=False) #type: ignore
-    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=True) #type: ignore
+    m_ParticleCoordinatesByIndex: bpy.props.BoolProperty(name='ParticleCoordinatesByIndex', default=False) #type: ignore
     m_ReadAllVariables: bpy.props.BoolProperty(name='ReadAllVariables', default=True) #type: ignore
     m_CaseFileName: bpy.props.StringProperty(name='CaseFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FilePath: bpy.props.StringProperty(name='FilePath', default="") #type: ignore
@@ -1367,13 +1376,14 @@ class VTKGraphReader(Node, PBVTK_Node):
     bl_idname = 'VTKGraphReaderType'
     bl_label  = 'vtkGraphReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1384,12 +1394,12 @@ class VTKGraphReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKGraphReader )        
 TYPENAMES.append('VTKGraphReaderType' )
@@ -1401,8 +1411,8 @@ class VTKH5PartReader(Node, PBVTK_Node):
     bl_label  = 'vtkH5PartReader'
     
     m_CombineVectorComponents: bpy.props.BoolProperty(name='CombineVectorComponents', default=True) #type: ignore
-    m_GenerateVertexCells: bpy.props.BoolProperty(name='GenerateVertexCells', default=True) #type: ignore
-    m_MaskOutOfTimeRangeOutput: bpy.props.BoolProperty(name='MaskOutOfTimeRangeOutput', default=True) #type: ignore
+    m_GenerateVertexCells: bpy.props.BoolProperty(name='GenerateVertexCells', default=False) #type: ignore
+    m_MaskOutOfTimeRangeOutput: bpy.props.BoolProperty(name='MaskOutOfTimeRangeOutput', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_Xarray: bpy.props.StringProperty(name='Xarray', default="") #type: ignore
     m_Yarray: bpy.props.StringProperty(name='Yarray', default="") #type: ignore
@@ -1443,18 +1453,18 @@ class VTKHDFReader(Node, PBVTK_Node):
     bl_idname = 'VTKHDFReaderType'
     bl_label  = 'vtkHDFReader'
     
-    m_MergeParts: bpy.props.BoolProperty(name='MergeParts', default=False) #type: ignore
-    m_UseCache: bpy.props.BoolProperty(name='UseCache', default=False) #type: ignore
+    m_UseCache: bpy.props.BoolProperty(name='UseCache', default=True) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_MaximumLevelsToReadByDefaultForAMR: bpy.props.IntProperty(name='MaximumLevelsToReadByDefaultForAMR', default=0) #type: ignore
+    m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=1) #type: ignore
     m_Step: bpy.props.IntProperty(name='Step', default=0) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_MergeParts','m_UseCache','m_FileName','m_MaximumLevelsToReadByDefaultForAMR','m_Step',]
+        return ['m_UseCache','m_FileName','m_MaximumLevelsToReadByDefaultForAMR','m_PieceDistribution','m_Step',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKHDFReader )        
 TYPENAMES.append('VTKHDFReaderType' )
@@ -1467,10 +1477,10 @@ class VTKHDRReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ScalarArrayName: bpy.props.StringProperty(name='ScalarArrayName', default="ImageFile") #type: ignore
     m_DataMask: bpy.props.IntProperty(name='DataMask', default=1000000000) #type: ignore
@@ -1491,7 +1501,7 @@ class VTKHDRReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_ScalarArrayName','m_DataMask','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataVOI','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['Transform'], []) 
+        return ([], ['VTK Output'], ['Stream', 'Transform'], []) 
     
 add_class( VTKHDRReader )        
 TYPENAMES.append('VTKHDRReaderType' )
@@ -1506,7 +1516,9 @@ class VTKIOSSReader(Node, PBVTK_Node):
     m_Caching: bpy.props.BoolProperty(name='Caching', default=False) #type: ignore
     m_ElementAndSideIds: bpy.props.BoolProperty(name='ElementAndSideIds', default=True) #type: ignore
     m_GenerateFileId: bpy.props.BoolProperty(name='GenerateFileId', default=False) #type: ignore
+    m_GroupAlphabeticVectorFieldComponents: bpy.props.BoolProperty(name='GroupAlphabeticVectorFieldComponents', default=True) #type: ignore
     m_GroupNumericVectorFieldComponents: bpy.props.BoolProperty(name='GroupNumericVectorFieldComponents', default=False) #type: ignore
+    m_IncludeGhostNodes: bpy.props.BoolProperty(name='IncludeGhostNodes', default=True) #type: ignore
     m_MergeExodusEntityBlocks: bpy.props.BoolProperty(name='MergeExodusEntityBlocks', default=False) #type: ignore
     m_ReadAllFilesToDetermineStructure: bpy.props.BoolProperty(name='ReadAllFilesToDetermineStructure', default=False) #type: ignore
     m_ReadGlobalFields: bpy.props.BoolProperty(name='ReadGlobalFields', default=True) #type: ignore
@@ -1514,6 +1526,7 @@ class VTKIOSSReader(Node, PBVTK_Node):
     m_ReadQAAndInformationRecords: bpy.props.BoolProperty(name='ReadQAAndInformationRecords', default=True) #type: ignore
     m_RemoveUnusedPoints: bpy.props.BoolProperty(name='RemoveUnusedPoints', default=True) #type: ignore
     m_ScanForRelatedFiles: bpy.props.BoolProperty(name='ScanForRelatedFiles', default=True) #type: ignore
+    m_CatalystConduitChannelName: bpy.props.StringProperty(name='CatalystConduitChannelName', default="") #type: ignore
     m_DatabaseTypeOverride: bpy.props.StringProperty(name='DatabaseTypeOverride', default="") #type: ignore
     m_FieldSuffixSeparator: bpy.props.StringProperty(name='FieldSuffixSeparator', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="0", subtype='FILE_PATH') #type: ignore
@@ -1522,10 +1535,10 @@ class VTKIOSSReader(Node, PBVTK_Node):
     m_DisplacementMagnitude: bpy.props.FloatProperty(name='DisplacementMagnitude', default=1.0) #type: ignore
     m_FileRange: bpy.props.IntVectorProperty(name='FileRange', default=[0, -1], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=19, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=22, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ApplyDisplacements','m_Caching','m_ElementAndSideIds','m_GenerateFileId','m_GroupNumericVectorFieldComponents','m_MergeExodusEntityBlocks','m_ReadAllFilesToDetermineStructure','m_ReadGlobalFields','m_ReadIds','m_ReadQAAndInformationRecords','m_RemoveUnusedPoints','m_ScanForRelatedFiles','m_DatabaseTypeOverride','m_FieldSuffixSeparator','m_FileName','m_Selector','m_FileStride','m_DisplacementMagnitude','m_FileRange',]
+        return ['m_ApplyDisplacements','m_Caching','m_ElementAndSideIds','m_GenerateFileId','m_GroupAlphabeticVectorFieldComponents','m_GroupNumericVectorFieldComponents','m_IncludeGhostNodes','m_MergeExodusEntityBlocks','m_ReadAllFilesToDetermineStructure','m_ReadGlobalFields','m_ReadIds','m_ReadQAAndInformationRecords','m_RemoveUnusedPoints','m_ScanForRelatedFiles','m_CatalystConduitChannelName','m_DatabaseTypeOverride','m_FieldSuffixSeparator','m_FileName','m_Selector','m_FileStride','m_DisplacementMagnitude','m_FileRange',]
     def m_connections( self ):
         return ([], ['VTK Output'], [], []) 
     
@@ -1560,10 +1573,10 @@ class VTKImageReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ScalarArrayName: bpy.props.StringProperty(name='ScalarArrayName', default="ImageFile") #type: ignore
     m_DataMask: bpy.props.IntProperty(name='DataMask', default=1000000000) #type: ignore
@@ -1584,7 +1597,7 @@ class VTKImageReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_ScalarArrayName','m_DataMask','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataVOI','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['Transform'], []) 
+        return ([], ['VTK Output'], ['Stream', 'Transform'], []) 
     
 add_class( VTKImageReader )        
 TYPENAMES.append('VTKImageReaderType' )
@@ -1597,10 +1610,10 @@ class VTKImageReader2(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -1618,7 +1631,7 @@ class VTKImageReader2(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKImageReader2 )        
 TYPENAMES.append('VTKImageReader2Type' )
@@ -1631,10 +1644,10 @@ class VTKJPEGReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -1652,7 +1665,7 @@ class VTKJPEGReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKJPEGReader )        
 TYPENAMES.append('VTKJPEGReaderType' )
@@ -1683,7 +1696,7 @@ class VTKLSDynaReader(Node, PBVTK_Node):
     bl_label  = 'vtkLSDynaReader'
     
     m_DeformedMesh: bpy.props.BoolProperty(name='DeformedMesh', default=True) #type: ignore
-    m_DeletedCellsAsGhostArray: bpy.props.BoolProperty(name='DeletedCellsAsGhostArray', default=True) #type: ignore
+    m_DeletedCellsAsGhostArray: bpy.props.BoolProperty(name='DeletedCellsAsGhostArray', default=False) #type: ignore
     m_RemoveDeletedCells: bpy.props.BoolProperty(name='RemoveDeletedCells', default=True) #type: ignore
     m_DatabaseDirectory: bpy.props.StringProperty(name='DatabaseDirectory', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="/d3plot", subtype='FILE_PATH') #type: ignore
@@ -1707,13 +1720,14 @@ class VTKLegacyCellGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKLegacyCellGridReaderType'
     bl_label  = 'vtkLegacyCellGridReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1724,15 +1738,49 @@ class VTKLegacyCellGridReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKLegacyCellGridReader )        
 TYPENAMES.append('VTKLegacyCellGridReaderType' )
+
+#--------------------------------------------------------------
+class VTKLegacyStatisticalModelReader(Node, PBVTK_Node):
+
+    bl_idname = 'VTKLegacyStatisticalModelReaderType'
+    bl_label  = 'vtkLegacyStatisticalModelReader'
+    
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
+    m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
+    m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
+    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
+    m_LookupTableName: bpy.props.StringProperty(name='LookupTableName', default="") #type: ignore
+    m_NormalsName: bpy.props.StringProperty(name='NormalsName', default="") #type: ignore
+    m_ScalarsName: bpy.props.StringProperty(name='ScalarsName', default="") #type: ignore
+    m_TCoordsName: bpy.props.StringProperty(name='TCoordsName', default="") #type: ignore
+    m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
+    m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
+    
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+
+    def m_properties( self ):
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+    def m_connections( self ):
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
+    
+add_class( VTKLegacyStatisticalModelReader )        
+TYPENAMES.append('VTKLegacyStatisticalModelReaderType' )
 
 #--------------------------------------------------------------
 class VTKMCubesReader(Node, PBVTK_Node):
@@ -1741,9 +1789,9 @@ class VTKMCubesReader(Node, PBVTK_Node):
     bl_label  = 'vtkMCubesReader'
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
-    m_FlipNormals: bpy.props.BoolProperty(name='FlipNormals', default=True) #type: ignore
+    m_FlipNormals: bpy.props.BoolProperty(name='FlipNormals', default=False) #type: ignore
     m_Normals: bpy.props.BoolProperty(name='Normals', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_LimitsFileName: bpy.props.StringProperty(name='LimitsFileName', default="", subtype='FILE_PATH') #type: ignore
     m_HeaderSize: bpy.props.IntProperty(name='HeaderSize', default=0) #type: ignore
@@ -1787,11 +1835,11 @@ class VTKMINCImageReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_RescaleRealValues: bpy.props.BoolProperty(name='RescaleRealValues', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_RescaleRealValues: bpy.props.BoolProperty(name='RescaleRealValues', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -1810,7 +1858,7 @@ class VTKMINCImageReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_RescaleRealValues','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','m_TimeStep','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKMINCImageReader )        
 TYPENAMES.append('VTKMINCImageReaderType' )
@@ -1880,15 +1928,16 @@ class VTKMPASReader(Node, PBVTK_Node):
     m_ProjectLatLon: bpy.props.BoolProperty(name='ProjectLatLon', default=False) #type: ignore
     m_ShowMultilayerView: bpy.props.BoolProperty(name='ShowMultilayerView', default=False) #type: ignore
     m_UseDimensionedArrayNames: bpy.props.BoolProperty(name='UseDimensionedArrayNames', default=False) #type: ignore
+    m_UsePrimaryGrid: bpy.props.BoolProperty(name='UsePrimaryGrid', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_VerticalDimension: bpy.props.StringProperty(name='VerticalDimension', default="nVertLevels") #type: ignore
     m_LayerThickness: bpy.props.IntProperty(name='LayerThickness', default=10000) #type: ignore
     m_VerticalLevel: bpy.props.IntProperty(name='VerticalLevel', default=-1) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=9, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=10, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_IsAtmosphere','m_IsZeroCentered','m_ProjectLatLon','m_ShowMultilayerView','m_UseDimensionedArrayNames','m_FileName','m_VerticalDimension','m_LayerThickness','m_VerticalLevel',]
+        return ['m_IsAtmosphere','m_IsZeroCentered','m_ProjectLatLon','m_ShowMultilayerView','m_UseDimensionedArrayNames','m_UsePrimaryGrid','m_FileName','m_VerticalDimension','m_LayerThickness','m_VerticalLevel',]
     def m_connections( self ):
         return ([], ['VTK Output'], [], []) 
     
@@ -1921,11 +1970,11 @@ class VTKMedicalImageReader2(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_Date: bpy.props.StringProperty(name='Date', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ImageNumber: bpy.props.StringProperty(name='ImageNumber', default="") #type: ignore
     m_Modality: bpy.props.StringProperty(name='Modality', default="") #type: ignore
@@ -1949,7 +1998,7 @@ class VTKMedicalImageReader2(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_Date','m_FileName','m_FilePattern','m_FilePrefix','m_ImageNumber','m_Modality','m_PatientID','m_PatientName','m_Series','m_Study','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKMedicalImageReader2 )        
 TYPENAMES.append('VTKMedicalImageReader2Type' )
@@ -1963,9 +2012,9 @@ class VTKMetaImageReader(Node, PBVTK_Node):
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
     m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -1983,7 +2032,7 @@ class VTKMetaImageReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKMetaImageReader )        
 TYPENAMES.append('VTKMetaImageReaderType' )
@@ -2014,15 +2063,15 @@ class VTKMultiBlockPLOT3DReader(Node, PBVTK_Node):
     bl_label  = 'vtkMultiBlockPLOT3DReader'
     e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
-    m_AutoDetectFormat: bpy.props.BoolProperty(name='AutoDetectFormat', default=True) #type: ignore
+    m_AutoDetectFormat: bpy.props.BoolProperty(name='AutoDetectFormat', default=False) #type: ignore
     m_BinaryFile: bpy.props.BoolProperty(name='BinaryFile', default=True) #type: ignore
-    m_DoublePrecision: bpy.props.BoolProperty(name='DoublePrecision', default=True) #type: ignore
-    m_ForceRead: bpy.props.BoolProperty(name='ForceRead', default=True) #type: ignore
-    m_HasByteCount: bpy.props.BoolProperty(name='HasByteCount', default=True) #type: ignore
-    m_IBlanking: bpy.props.BoolProperty(name='IBlanking', default=True) #type: ignore
-    m_MultiGrid: bpy.props.BoolProperty(name='MultiGrid', default=True) #type: ignore
+    m_DoublePrecision: bpy.props.BoolProperty(name='DoublePrecision', default=False) #type: ignore
+    m_ForceRead: bpy.props.BoolProperty(name='ForceRead', default=False) #type: ignore
+    m_HasByteCount: bpy.props.BoolProperty(name='HasByteCount', default=False) #type: ignore
+    m_IBlanking: bpy.props.BoolProperty(name='IBlanking', default=False) #type: ignore
+    m_MultiGrid: bpy.props.BoolProperty(name='MultiGrid', default=False) #type: ignore
     m_PreserveIntermediateFunctions: bpy.props.BoolProperty(name='PreserveIntermediateFunctions', default=True) #type: ignore
-    m_TwoDimensionalGeometry: bpy.props.BoolProperty(name='TwoDimensionalGeometry', default=True) #type: ignore
+    m_TwoDimensionalGeometry: bpy.props.BoolProperty(name='TwoDimensionalGeometry', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_FunctionFileName: bpy.props.StringProperty(name='FunctionFileName', default="", subtype='FILE_PATH') #type: ignore
     m_QFileName: bpy.props.StringProperty(name='QFileName', default="", subtype='FILE_PATH') #type: ignore
@@ -2049,13 +2098,14 @@ class VTKMultiNewickTreeReader(Node, PBVTK_Node):
     bl_idname = 'VTKMultiNewickTreeReaderType'
     bl_label  = 'vtkMultiNewickTreeReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -2066,12 +2116,12 @@ class VTKMultiNewickTreeReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKMultiNewickTreeReader )        
 TYPENAMES.append('VTKMultiNewickTreeReaderType' )
@@ -2084,12 +2134,12 @@ class VTKNIFTIImageReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
     m_PlanarRGB: bpy.props.BoolProperty(name='PlanarRGB', default=False) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_TimeAsVector: bpy.props.BoolProperty(name='TimeAsVector', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -2107,7 +2157,7 @@ class VTKNIFTIImageReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_PlanarRGB','m_SwapBytes','m_TimeAsVector','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKNIFTIImageReader )        
 TYPENAMES.append('VTKNIFTIImageReaderType' )
@@ -2118,8 +2168,8 @@ class VTKNek5000Reader(Node, PBVTK_Node):
     bl_idname = 'VTKNek5000ReaderType'
     bl_label  = 'vtkNek5000Reader'
     
-    m_CleanGrid: bpy.props.BoolProperty(name='CleanGrid', default=True) #type: ignore
-    m_SpectralElementIds: bpy.props.BoolProperty(name='SpectralElementIds', default=True) #type: ignore
+    m_CleanGrid: bpy.props.BoolProperty(name='CleanGrid', default=False) #type: ignore
+    m_SpectralElementIds: bpy.props.BoolProperty(name='SpectralElementIds', default=False) #type: ignore
     m_DataFileName: bpy.props.StringProperty(name='DataFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
@@ -2141,7 +2191,7 @@ class VTKNetCDFCFReader(Node, PBVTK_Node):
     bl_label  = 'vtkNetCDFCFReader'
     e_OutputType_items=[ (x,x,x) for x in ['Automatic', 'Structured', 'Rectilinear', 'Unstructured', 'Image']]
     
-    m_ReplaceFillValueWithNan: bpy.props.BoolProperty(name='ReplaceFillValueWithNan', default=True) #type: ignore
+    m_ReplaceFillValueWithNan: bpy.props.BoolProperty(name='ReplaceFillValueWithNan', default=False) #type: ignore
     m_SphericalCoordinates: bpy.props.BoolProperty(name='SphericalCoordinates', default=True) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_LatitudeDimensionName: bpy.props.StringProperty(name='LatitudeDimensionName', default="") #type: ignore
@@ -2187,7 +2237,7 @@ class VTKNetCDFReader(Node, PBVTK_Node):
     bl_idname = 'VTKNetCDFReaderType'
     bl_label  = 'vtkNetCDFReader'
     
-    m_ReplaceFillValueWithNan: bpy.props.BoolProperty(name='ReplaceFillValueWithNan', default=True) #type: ignore
+    m_ReplaceFillValueWithNan: bpy.props.BoolProperty(name='ReplaceFillValueWithNan', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -2225,13 +2275,14 @@ class VTKNewickTreeReader(Node, PBVTK_Node):
     bl_idname = 'VTKNewickTreeReaderType'
     bl_label  = 'vtkNewickTreeReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -2242,12 +2293,12 @@ class VTKNewickTreeReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKNewickTreeReader )        
 TYPENAMES.append('VTKNewickTreeReaderType' )
@@ -2260,10 +2311,10 @@ class VTKNrrdReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ScalarArrayName: bpy.props.StringProperty(name='ScalarArrayName', default="ImageFile") #type: ignore
     m_DataMask: bpy.props.IntProperty(name='DataMask', default=1000000000) #type: ignore
@@ -2284,7 +2335,7 @@ class VTKNrrdReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_ScalarArrayName','m_DataMask','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataVOI','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['Transform'], []) 
+        return ([], ['VTK Output'], ['Stream', 'Transform'], []) 
     
 add_class( VTKNrrdReader )        
 TYPENAMES.append('VTKNrrdReaderType' )
@@ -2333,13 +2384,13 @@ class VTKOMETIFFReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
     m_IgnoreColorMap: bpy.props.BoolProperty(name='IgnoreColorMap', default=False) #type: ignore
     m_OriginSpecifiedFlag: bpy.props.BoolProperty(name='OriginSpecifiedFlag', default=False) #type: ignore
     m_SpacingSpecifiedFlag: bpy.props.BoolProperty(name='SpacingSpecifiedFlag', default=False) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -2358,7 +2409,7 @@ class VTKOMETIFFReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_IgnoreColorMap','m_OriginSpecifiedFlag','m_SpacingSpecifiedFlag','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','m_OrientationType','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKOMETIFFReader )        
 TYPENAMES.append('VTKOMETIFFReaderType' )
@@ -2389,16 +2440,16 @@ class VTKOpenFOAMReader(Node, PBVTK_Node):
     bl_idname = 'VTKOpenFOAMReaderType'
     bl_label  = 'vtkOpenFOAMReader'
     
-    m_AddDimensionsToArrayNames: bpy.props.BoolProperty(name='AddDimensionsToArrayNames', default=True) #type: ignore
+    m_AddDimensionsToArrayNames: bpy.props.BoolProperty(name='AddDimensionsToArrayNames', default=False) #type: ignore
     m_CacheMesh: bpy.props.BoolProperty(name='CacheMesh', default=True) #type: ignore
     m_CopyDataToCellZones: bpy.props.BoolProperty(name='CopyDataToCellZones', default=True) #type: ignore
     m_CreateCellToPoint: bpy.props.BoolProperty(name='CreateCellToPoint', default=True) #type: ignore
     m_IgnoreRestartFiles: bpy.props.BoolProperty(name='IgnoreRestartFiles', default=True) #type: ignore
-    m_ListTimeStepsByControlDict: bpy.props.BoolProperty(name='ListTimeStepsByControlDict', default=True) #type: ignore
+    m_ListTimeStepsByControlDict: bpy.props.BoolProperty(name='ListTimeStepsByControlDict', default=False) #type: ignore
     m_PositionsIsIn13Format: bpy.props.BoolProperty(name='PositionsIsIn13Format', default=True) #type: ignore
-    m_ReadZones: bpy.props.BoolProperty(name='ReadZones', default=True) #type: ignore
+    m_ReadZones: bpy.props.BoolProperty(name='ReadZones', default=False) #type: ignore
     m_SequentialProcessing: bpy.props.BoolProperty(name='SequentialProcessing', default=False) #type: ignore
-    m_SizeAverageCellToPoint: bpy.props.BoolProperty(name='SizeAverageCellToPoint', default=True) #type: ignore
+    m_SizeAverageCellToPoint: bpy.props.BoolProperty(name='SizeAverageCellToPoint', default=False) #type: ignore
     m_SkipZeroTime: bpy.props.BoolProperty(name='SkipZeroTime', default=False) #type: ignore
     m_Use64BitFloats: bpy.props.BoolProperty(name='Use64BitFloats', default=True) #type: ignore
     m_Use64BitLabels: bpy.props.BoolProperty(name='Use64BitLabels', default=False) #type: ignore
@@ -2421,10 +2472,10 @@ class VTKPChacoReader(Node, PBVTK_Node):
     bl_idname = 'VTKPChacoReaderType'
     bl_label  = 'vtkPChacoReader'
     
-    m_GenerateEdgeWeightArrays: bpy.props.BoolProperty(name='GenerateEdgeWeightArrays', default=True) #type: ignore
+    m_GenerateEdgeWeightArrays: bpy.props.BoolProperty(name='GenerateEdgeWeightArrays', default=False) #type: ignore
     m_GenerateGlobalElementIdArray: bpy.props.BoolProperty(name='GenerateGlobalElementIdArray', default=True) #type: ignore
     m_GenerateGlobalNodeIdArray: bpy.props.BoolProperty(name='GenerateGlobalNodeIdArray', default=True) #type: ignore
-    m_GenerateVertexWeightArrays: bpy.props.BoolProperty(name='GenerateVertexWeightArrays', default=True) #type: ignore
+    m_GenerateVertexWeightArrays: bpy.props.BoolProperty(name='GenerateVertexWeightArrays', default=False) #type: ignore
     m_BaseName: bpy.props.StringProperty(name='BaseName', default="") #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -2483,13 +2534,13 @@ class VTKPExodusIIReader(Node, PBVTK_Node):
     
     m_AnimateModeShapes: bpy.props.BoolProperty(name='AnimateModeShapes', default=True) #type: ignore
     m_ApplyDisplacements: bpy.props.BoolProperty(name='ApplyDisplacements', default=True) #type: ignore
-    m_GenerateFileIdArray: bpy.props.BoolProperty(name='GenerateFileIdArray', default=True) #type: ignore
-    m_GenerateGlobalElementIdArray: bpy.props.BoolProperty(name='GenerateGlobalElementIdArray', default=True) #type: ignore
-    m_GenerateGlobalNodeIdArray: bpy.props.BoolProperty(name='GenerateGlobalNodeIdArray', default=True) #type: ignore
-    m_GenerateImplicitElementIdArray: bpy.props.BoolProperty(name='GenerateImplicitElementIdArray', default=True) #type: ignore
-    m_GenerateImplicitNodeIdArray: bpy.props.BoolProperty(name='GenerateImplicitNodeIdArray', default=True) #type: ignore
+    m_GenerateFileIdArray: bpy.props.BoolProperty(name='GenerateFileIdArray', default=False) #type: ignore
+    m_GenerateGlobalElementIdArray: bpy.props.BoolProperty(name='GenerateGlobalElementIdArray', default=False) #type: ignore
+    m_GenerateGlobalNodeIdArray: bpy.props.BoolProperty(name='GenerateGlobalNodeIdArray', default=False) #type: ignore
+    m_GenerateImplicitElementIdArray: bpy.props.BoolProperty(name='GenerateImplicitElementIdArray', default=False) #type: ignore
+    m_GenerateImplicitNodeIdArray: bpy.props.BoolProperty(name='GenerateImplicitNodeIdArray', default=False) #type: ignore
     m_GenerateObjectIdCellArray: bpy.props.BoolProperty(name='GenerateObjectIdCellArray', default=True) #type: ignore
-    m_HasModeShapes: bpy.props.BoolProperty(name='HasModeShapes', default=True) #type: ignore
+    m_HasModeShapes: bpy.props.BoolProperty(name='HasModeShapes', default=False) #type: ignore
     m_IgnoreFileTime: bpy.props.BoolProperty(name='IgnoreFileTime', default=False) #type: ignore
     m_SqueezePoints: bpy.props.BoolProperty(name='SqueezePoints', default=True) #type: ignore
     m_UseLegacyBlockNames: bpy.props.BoolProperty(name='UseLegacyBlockNames', default=False) #type: ignore
@@ -2546,7 +2597,7 @@ class VTKPLSDynaReader(Node, PBVTK_Node):
     bl_label  = 'vtkPLSDynaReader'
     
     m_DeformedMesh: bpy.props.BoolProperty(name='DeformedMesh', default=True) #type: ignore
-    m_DeletedCellsAsGhostArray: bpy.props.BoolProperty(name='DeletedCellsAsGhostArray', default=True) #type: ignore
+    m_DeletedCellsAsGhostArray: bpy.props.BoolProperty(name='DeletedCellsAsGhostArray', default=False) #type: ignore
     m_RemoveDeletedCells: bpy.props.BoolProperty(name='RemoveDeletedCells', default=True) #type: ignore
     m_DatabaseDirectory: bpy.props.StringProperty(name='DatabaseDirectory', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="/d3plot", subtype='FILE_PATH') #type: ignore
@@ -2594,11 +2645,11 @@ class VTKPNGReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
     m_ReadSpacingFromFile: bpy.props.BoolProperty(name='ReadSpacingFromFile', default=False) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -2616,7 +2667,7 @@ class VTKPNGReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_ReadSpacingFromFile','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKPNGReader )        
 TYPENAMES.append('VTKPNGReaderType' )
@@ -2629,10 +2680,10 @@ class VTKPNMReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_ScalarArrayName: bpy.props.StringProperty(name='ScalarArrayName', default="ImageFile") #type: ignore
     m_DataMask: bpy.props.IntProperty(name='DataMask', default=1000000000) #type: ignore
@@ -2653,7 +2704,7 @@ class VTKPNMReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_ScalarArrayName','m_DataMask','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataVOI','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['Transform'], []) 
+        return ([], ['VTK Output'], ['Stream', 'Transform'], []) 
     
 add_class( VTKPNMReader )        
 TYPENAMES.append('VTKPNMReaderType' )
@@ -2664,17 +2715,17 @@ class VTKPOpenFOAMReader(Node, PBVTK_Node):
     bl_idname = 'VTKPOpenFOAMReaderType'
     bl_label  = 'vtkPOpenFOAMReader'
     
-    m_AddDimensionsToArrayNames: bpy.props.BoolProperty(name='AddDimensionsToArrayNames', default=True) #type: ignore
+    m_AddDimensionsToArrayNames: bpy.props.BoolProperty(name='AddDimensionsToArrayNames', default=False) #type: ignore
     m_CacheMesh: bpy.props.BoolProperty(name='CacheMesh', default=True) #type: ignore
     m_CopyDataToCellZones: bpy.props.BoolProperty(name='CopyDataToCellZones', default=True) #type: ignore
     m_CreateCellToPoint: bpy.props.BoolProperty(name='CreateCellToPoint', default=True) #type: ignore
     m_IgnoreRestartFiles: bpy.props.BoolProperty(name='IgnoreRestartFiles', default=True) #type: ignore
-    m_ListTimeStepsByControlDict: bpy.props.BoolProperty(name='ListTimeStepsByControlDict', default=True) #type: ignore
+    m_ListTimeStepsByControlDict: bpy.props.BoolProperty(name='ListTimeStepsByControlDict', default=False) #type: ignore
     m_PositionsIsIn13Format: bpy.props.BoolProperty(name='PositionsIsIn13Format', default=True) #type: ignore
     m_ReadAllFilesToDetermineStructure: bpy.props.BoolProperty(name='ReadAllFilesToDetermineStructure', default=True) #type: ignore
-    m_ReadZones: bpy.props.BoolProperty(name='ReadZones', default=True) #type: ignore
+    m_ReadZones: bpy.props.BoolProperty(name='ReadZones', default=False) #type: ignore
     m_SequentialProcessing: bpy.props.BoolProperty(name='SequentialProcessing', default=False) #type: ignore
-    m_SizeAverageCellToPoint: bpy.props.BoolProperty(name='SizeAverageCellToPoint', default=True) #type: ignore
+    m_SizeAverageCellToPoint: bpy.props.BoolProperty(name='SizeAverageCellToPoint', default=False) #type: ignore
     m_SkipZeroTime: bpy.props.BoolProperty(name='SkipZeroTime', default=False) #type: ignore
     m_Use64BitFloats: bpy.props.BoolProperty(name='Use64BitFloats', default=True) #type: ignore
     m_Use64BitLabels: bpy.props.BoolProperty(name='Use64BitLabels', default=False) #type: ignore
@@ -2711,7 +2762,7 @@ class VTKPTSReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_CreateCells','m_IncludeColorAndLuminance','m_LimitReadToBounds','m_LimitToMaxNumberOfPoints','m_OutputDataTypeIsDouble','m_FileName','m_MaxNumberOfPoints','m_ReadBounds',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKPTSReader )        
 TYPENAMES.append('VTKPTSReaderType' )
@@ -2725,7 +2776,7 @@ class VTKParticleReader(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['Unknown', 'Text', 'Binary']]
     
     m_HasScalar: bpy.props.BoolProperty(name='HasScalar', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     e_DataByteOrder: bpy.props.EnumProperty(name='DataByteOrder', default="LittleEndian", items=e_DataByteOrder_items) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="Unknown", items=e_FileType_items) #type: ignore
@@ -2746,18 +2797,19 @@ class VTKPhyloXMLTreeReader(Node, PBVTK_Node):
     bl_idname = 'VTKPhyloXMLTreeReaderType'
     bl_label  = 'vtkPhyloXMLTreeReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKPhyloXMLTreeReader )        
 TYPENAMES.append('VTKPhyloXMLTreeReaderType' )
@@ -2786,13 +2838,14 @@ class VTKPolyDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKPolyDataReaderType'
     bl_label  = 'vtkPolyDataReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -2803,12 +2856,12 @@ class VTKPolyDataReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKPolyDataReader )        
 TYPENAMES.append('VTKPolyDataReaderType' )
@@ -2858,18 +2911,19 @@ class VTKRTXMLPolyDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKRTXMLPolyDataReaderType'
     bl_label  = 'vtkRTXMLPolyDataReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKRTXMLPolyDataReader )        
 TYPENAMES.append('VTKRTXMLPolyDataReaderType' )
@@ -2880,13 +2934,14 @@ class VTKRectilinearGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKRectilinearGridReaderType'
     bl_label  = 'vtkRectilinearGridReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -2897,12 +2952,12 @@ class VTKRectilinearGridReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKRectilinearGridReader )        
 TYPENAMES.append('VTKRectilinearGridReaderType' )
@@ -2952,7 +3007,7 @@ class VTKSLACReader(Node, PBVTK_Node):
     bl_label  = 'vtkSLACReader'
     
     m_ReadExternalSurface: bpy.props.BoolProperty(name='ReadExternalSurface', default=True) #type: ignore
-    m_ReadInternalVolume: bpy.props.BoolProperty(name='ReadInternalVolume', default=True) #type: ignore
+    m_ReadInternalVolume: bpy.props.BoolProperty(name='ReadInternalVolume', default=False) #type: ignore
     m_ReadMidpoints: bpy.props.BoolProperty(name='ReadMidpoints', default=True) #type: ignore
     m_MeshFileName: bpy.props.StringProperty(name='MeshFileName', default="", subtype='FILE_PATH') #type: ignore
     
@@ -2974,10 +3029,10 @@ class VTKSLCReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -2995,7 +3050,7 @@ class VTKSLCReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKSLCReader )        
 TYPENAMES.append('VTKSLCReaderType' )
@@ -3024,13 +3079,14 @@ class VTKSTLReader(Node, PBVTK_Node):
     bl_label  = 'vtkSTLReader'
     
     m_Merging: bpy.props.BoolProperty(name='Merging', default=True) #type: ignore
-    m_ScalarTags: bpy.props.BoolProperty(name='ScalarTags', default=True) #type: ignore
+    m_RelaxedConformance: bpy.props.BoolProperty(name='RelaxedConformance', default=True) #type: ignore
+    m_ScalarTags: bpy.props.BoolProperty(name='ScalarTags', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=3, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=4, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_Merging','m_ScalarTags','m_FileName',]
+        return ['m_Merging','m_RelaxedConformance','m_ScalarTags','m_FileName',]
     def m_connections( self ):
         return ([], ['VTK Output'], ['Stream'], []) 
     
@@ -3086,13 +3142,14 @@ class VTKStructuredGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKStructuredGridReaderType'
     bl_label  = 'vtkStructuredGridReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3103,12 +3160,12 @@ class VTKStructuredGridReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKStructuredGridReader )        
 TYPENAMES.append('VTKStructuredGridReaderType' )
@@ -3119,13 +3176,14 @@ class VTKStructuredPointsReader(Node, PBVTK_Node):
     bl_idname = 'VTKStructuredPointsReaderType'
     bl_label  = 'vtkStructuredPointsReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3136,12 +3194,12 @@ class VTKStructuredPointsReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKStructuredPointsReader )        
 TYPENAMES.append('VTKStructuredPointsReaderType' )
@@ -3154,10 +3212,10 @@ class VTKTGAReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -3175,7 +3233,7 @@ class VTKTGAReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKTGAReader )        
 TYPENAMES.append('VTKTGAReaderType' )
@@ -3188,13 +3246,13 @@ class VTKTIFFReader(Node, PBVTK_Node):
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     e_DataScalarType_items=[ (x,x,x) for x in ['Char', 'UnsignedChar', 'Short', 'UnsignedShort', 'Int', 'UnsignedInt', 'Float', 'Double', 'SignedChar']]
     
-    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=True) #type: ignore
+    m_FileLowerLeft: bpy.props.BoolProperty(name='FileLowerLeft', default=False) #type: ignore
     m_IgnoreColorMap: bpy.props.BoolProperty(name='IgnoreColorMap', default=False) #type: ignore
     m_OriginSpecifiedFlag: bpy.props.BoolProperty(name='OriginSpecifiedFlag', default=False) #type: ignore
     m_SpacingSpecifiedFlag: bpy.props.BoolProperty(name='SpacingSpecifiedFlag', default=False) #type: ignore
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_FileNameSliceOffset: bpy.props.IntProperty(name='FileNameSliceOffset', default=0) #type: ignore
@@ -3213,7 +3271,7 @@ class VTKTIFFReader(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_FileLowerLeft','m_IgnoreColorMap','m_OriginSpecifiedFlag','m_SpacingSpecifiedFlag','m_SwapBytes','m_FileName','m_FilePattern','m_FilePrefix','m_FileDimensionality','m_FileNameSliceOffset','m_FileNameSliceSpacing','m_HeaderSize','m_MemoryBufferLength','m_NumberOfScalarComponents','m_OrientationType','e_DataByteOrder','e_DataScalarType','m_DataOrigin','m_DataSpacing',]
     def m_connections( self ):
-        return ([], ['VTK Output'], [], []) 
+        return ([], ['VTK Output'], ['Stream'], []) 
     
 add_class( VTKTIFFReader )        
 TYPENAMES.append('VTKTIFFReaderType' )
@@ -3242,13 +3300,14 @@ class VTKTableReader(Node, PBVTK_Node):
     bl_idname = 'VTKTableReaderType'
     bl_label  = 'vtkTableReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3259,12 +3318,12 @@ class VTKTableReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKTableReader )        
 TYPENAMES.append('VTKTableReaderType' )
@@ -3362,13 +3421,14 @@ class VTKTreeReader(Node, PBVTK_Node):
     bl_idname = 'VTKTreeReaderType'
     bl_label  = 'vtkTreeReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3379,12 +3439,12 @@ class VTKTreeReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKTreeReader )        
 TYPENAMES.append('VTKTreeReaderType' )
@@ -3413,13 +3473,14 @@ class VTKUnstructuredGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKUnstructuredGridReaderType'
     bl_label  = 'vtkUnstructuredGridReader'
     
-    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=True) #type: ignore
-    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=True) #type: ignore
-    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=True) #type: ignore
-    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=True) #type: ignore
-    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=True) #type: ignore
-    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=True) #type: ignore
-    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=True) #type: ignore
+    m_ReadAllColorScalars: bpy.props.BoolProperty(name='ReadAllColorScalars', default=False) #type: ignore
+    m_ReadAllFields: bpy.props.BoolProperty(name='ReadAllFields', default=False) #type: ignore
+    m_ReadAllNormals: bpy.props.BoolProperty(name='ReadAllNormals', default=False) #type: ignore
+    m_ReadAllScalars: bpy.props.BoolProperty(name='ReadAllScalars', default=False) #type: ignore
+    m_ReadAllTCoords: bpy.props.BoolProperty(name='ReadAllTCoords', default=False) #type: ignore
+    m_ReadAllTensors: bpy.props.BoolProperty(name='ReadAllTensors', default=False) #type: ignore
+    m_ReadAllVectors: bpy.props.BoolProperty(name='ReadAllVectors', default=False) #type: ignore
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3430,12 +3491,12 @@ class VTKUnstructuredGridReader(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
+        return ['m_ReadAllColorScalars','m_ReadAllFields','m_ReadAllNormals','m_ReadAllScalars','m_ReadAllTCoords','m_ReadAllTensors','m_ReadAllVectors','m_ReadFromInputStream','m_ReadFromInputString','m_FieldDataName','m_FileName','m_LookupTableName','m_NormalsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['InputArray'], []) 
+        return ([], ['VTK Output'], ['InputArray', 'Stream'], []) 
     
 add_class( VTKUnstructuredGridReader )        
 TYPENAMES.append('VTKUnstructuredGridReaderType' )
@@ -3520,8 +3581,8 @@ class VTKVolume16Reader(Node, PBVTK_Node):
     bl_label  = 'vtkVolume16Reader'
     e_DataByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
     
-    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=True) #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_SwapBytes: bpy.props.BoolProperty(name='SwapBytes', default=False) #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_DataMask: bpy.props.IntProperty(name='DataMask', default=0) #type: ignore
     m_HeaderSize: bpy.props.IntProperty(name='HeaderSize', default=0) #type: ignore
@@ -3548,7 +3609,7 @@ class VTKWindBladeReader(Node, PBVTK_Node):
     bl_label  = 'vtkWindBladeReader'
     
     m_Filename: bpy.props.StringProperty(name='Filename', default="") #type: ignore
-    m_SubExtent: bpy.props.IntVectorProperty(name='SubExtent', default=[1, 0, 8, 508, 0, 0], size=6) #type: ignore
+    m_SubExtent: bpy.props.IntVectorProperty(name='SubExtent', default=[206722016, 493, 206666736, 493, 206722256, 493], size=6) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
@@ -3584,68 +3645,22 @@ class VTKXMLGenericDataObjectReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLGenericDataObjectReaderType'
     bl_label  = 'vtkXMLGenericDataObjectReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
-    m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
-    
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
-
-    def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
-    def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
-    
-add_class( VTKXMLGenericDataObjectReader )        
-TYPENAMES.append('VTKXMLGenericDataObjectReaderType' )
-
-#--------------------------------------------------------------
-class VTKXMLHierarchicalBoxDataReader(Node, PBVTK_Node):
-
-    bl_idname = 'VTKXMLHierarchicalBoxDataReaderType'
-    bl_label  = 'vtkXMLHierarchicalBoxDataReader'
-    
-    m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
-    m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
-    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_MaximumLevelsToReadByDefault: bpy.props.IntProperty(name='MaximumLevelsToReadByDefault', default=1) #type: ignore
-    m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=0) #type: ignore
-    m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
-    m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
-    
-    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
-
-    def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_MaximumLevelsToReadByDefault','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
-    def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
-    
-add_class( VTKXMLHierarchicalBoxDataReader )        
-TYPENAMES.append('VTKXMLHierarchicalBoxDataReaderType' )
-
-#--------------------------------------------------------------
-class VTKXMLHierarchicalDataReader(Node, PBVTK_Node):
-
-    bl_idname = 'VTKXMLHierarchicalDataReaderType'
-    bl_label  = 'vtkXMLHierarchicalDataReader'
-    
-    m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
-    m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
-    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=0) #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
-add_class( VTKXMLHierarchicalDataReader )        
-TYPENAMES.append('VTKXMLHierarchicalDataReaderType' )
+add_class( VTKXMLGenericDataObjectReader )        
+TYPENAMES.append('VTKXMLGenericDataObjectReaderType' )
 
 #--------------------------------------------------------------
 class VTKXMLHyperTreeGridReader(Node, PBVTK_Node):
@@ -3653,6 +3668,7 @@ class VTKXMLHyperTreeGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLHyperTreeGridReaderType'
     bl_label  = 'vtkXMLHyperTreeGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3660,12 +3676,12 @@ class VTKXMLHyperTreeGridReader(Node, PBVTK_Node):
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_FixedLevel','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_FixedLevel','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLHyperTreeGridReader )        
 TYPENAMES.append('VTKXMLHyperTreeGridReaderType' )
@@ -3676,6 +3692,7 @@ class VTKXMLImageDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLImageDataReaderType'
     bl_label  = 'vtkXMLImageDataReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_WholeSlices: bpy.props.BoolProperty(name='WholeSlices', default=True) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
@@ -3683,12 +3700,12 @@ class VTKXMLImageDataReader(Node, PBVTK_Node):
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_WholeSlices','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_WholeSlices','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLImageDataReader )        
 TYPENAMES.append('VTKXMLImageDataReaderType' )
@@ -3699,45 +3716,24 @@ class VTKXMLMultiBlockDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLMultiBlockDataReaderType'
     bl_label  = 'vtkXMLMultiBlockDataReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
+    m_Selector: bpy.props.StringProperty(name='Selector', default="0") #type: ignore
     m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=0) #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=8, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_Selector','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLMultiBlockDataReader )        
 TYPENAMES.append('VTKXMLMultiBlockDataReaderType' )
-
-#--------------------------------------------------------------
-class VTKXMLMultiGroupDataReader(Node, PBVTK_Node):
-
-    bl_idname = 'VTKXMLMultiGroupDataReaderType'
-    bl_label  = 'vtkXMLMultiGroupDataReader'
-    
-    m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
-    m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
-    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=0) #type: ignore
-    m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
-    m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
-    
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
-
-    def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
-    def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
-    
-add_class( VTKXMLMultiGroupDataReader )        
-TYPENAMES.append('VTKXMLMultiGroupDataReaderType' )
 
 #--------------------------------------------------------------
 class VTKXMLPHyperTreeGridReader(Node, PBVTK_Node):
@@ -3745,18 +3741,19 @@ class VTKXMLPHyperTreeGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPHyperTreeGridReaderType'
     bl_label  = 'vtkXMLPHyperTreeGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPHyperTreeGridReader )        
 TYPENAMES.append('VTKXMLPHyperTreeGridReaderType' )
@@ -3767,18 +3764,19 @@ class VTKXMLPImageDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPImageDataReaderType'
     bl_label  = 'vtkXMLPImageDataReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPImageDataReader )        
 TYPENAMES.append('VTKXMLPImageDataReaderType' )
@@ -3789,18 +3787,19 @@ class VTKXMLPPolyDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPPolyDataReaderType'
     bl_label  = 'vtkXMLPPolyDataReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPPolyDataReader )        
 TYPENAMES.append('VTKXMLPPolyDataReaderType' )
@@ -3811,18 +3810,19 @@ class VTKXMLPRectilinearGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPRectilinearGridReaderType'
     bl_label  = 'vtkXMLPRectilinearGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPRectilinearGridReader )        
 TYPENAMES.append('VTKXMLPRectilinearGridReaderType' )
@@ -3833,18 +3833,19 @@ class VTKXMLPStructuredGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPStructuredGridReaderType'
     bl_label  = 'vtkXMLPStructuredGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPStructuredGridReader )        
 TYPENAMES.append('VTKXMLPStructuredGridReaderType' )
@@ -3855,18 +3856,19 @@ class VTKXMLPTableReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPTableReaderType'
     bl_label  = 'vtkXMLPTableReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPTableReader )        
 TYPENAMES.append('VTKXMLPTableReaderType' )
@@ -3877,18 +3879,19 @@ class VTKXMLPUnstructuredGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPUnstructuredGridReaderType'
     bl_label  = 'vtkXMLPUnstructuredGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPUnstructuredGridReader )        
 TYPENAMES.append('VTKXMLPUnstructuredGridReaderType' )
@@ -3899,19 +3902,21 @@ class VTKXMLPartitionedDataSetCollectionReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPartitionedDataSetCollectionReaderType'
     bl_label  = 'vtkXMLPartitionedDataSetCollectionReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
+    m_Selector: bpy.props.StringProperty(name='Selector', default="0") #type: ignore
     m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=0) #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=8, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_Selector','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPartitionedDataSetCollectionReader )        
 TYPENAMES.append('VTKXMLPartitionedDataSetCollectionReaderType' )
@@ -3922,6 +3927,7 @@ class VTKXMLPartitionedDataSetReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPartitionedDataSetReaderType'
     bl_label  = 'vtkXMLPartitionedDataSetReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -3929,12 +3935,12 @@ class VTKXMLPartitionedDataSetReader(Node, PBVTK_Node):
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPartitionedDataSetReader )        
 TYPENAMES.append('VTKXMLPartitionedDataSetReaderType' )
@@ -3945,18 +3951,19 @@ class VTKXMLPolyDataReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLPolyDataReaderType'
     bl_label  = 'vtkXMLPolyDataReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLPolyDataReader )        
 TYPENAMES.append('VTKXMLPolyDataReaderType' )
@@ -3967,8 +3974,32 @@ class VTKXMLRectilinearGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLRectilinearGridReaderType'
     bl_label  = 'vtkXMLRectilinearGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_WholeSlices: bpy.props.BoolProperty(name='WholeSlices', default=True) #type: ignore
+    m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
+    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
+    m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
+    m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
+    
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+
+    def m_properties( self ):
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_WholeSlices','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+    def m_connections( self ):
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
+    
+add_class( VTKXMLRectilinearGridReader )        
+TYPENAMES.append('VTKXMLRectilinearGridReaderType' )
+
+#--------------------------------------------------------------
+class VTKXMLStatisticalModelReader(Node, PBVTK_Node):
+
+    bl_idname = 'VTKXMLStatisticalModelReaderType'
+    bl_label  = 'vtkXMLStatisticalModelReader'
+    
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
+    m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
@@ -3977,12 +4008,12 @@ class VTKXMLRectilinearGridReader(Node, PBVTK_Node):
     b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_WholeSlices','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
-add_class( VTKXMLRectilinearGridReader )        
-TYPENAMES.append('VTKXMLRectilinearGridReaderType' )
+add_class( VTKXMLStatisticalModelReader )        
+TYPENAMES.append('VTKXMLStatisticalModelReaderType' )
 
 #--------------------------------------------------------------
 class VTKXMLStructuredGridReader(Node, PBVTK_Node):
@@ -3990,6 +4021,7 @@ class VTKXMLStructuredGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLStructuredGridReaderType'
     bl_label  = 'vtkXMLStructuredGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_WholeSlices: bpy.props.BoolProperty(name='WholeSlices', default=True) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
@@ -3997,12 +4029,12 @@ class VTKXMLStructuredGridReader(Node, PBVTK_Node):
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_WholeSlices','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_WholeSlices','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLStructuredGridReader )        
 TYPENAMES.append('VTKXMLStructuredGridReaderType' )
@@ -4013,18 +4045,19 @@ class VTKXMLTableReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLTableReaderType'
     bl_label  = 'vtkXMLTableReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLTableReader )        
 TYPENAMES.append('VTKXMLTableReaderType' )
@@ -4061,20 +4094,22 @@ class VTKXMLUniformGridAMRReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLUniformGridAMRReaderType'
     bl_label  = 'vtkXMLUniformGridAMRReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_MaximumLevelsToReadByDefault: bpy.props.IntProperty(name='MaximumLevelsToReadByDefault', default=1) #type: ignore
+    m_Selector: bpy.props.StringProperty(name='Selector', default="0") #type: ignore
+    m_MaximumLevelsToReadByDefault: bpy.props.IntProperty(name='MaximumLevelsToReadByDefault', default=0) #type: ignore
     m_PieceDistribution: bpy.props.IntProperty(name='PieceDistribution', default=0) #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=9, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_MaximumLevelsToReadByDefault','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_Selector','m_MaximumLevelsToReadByDefault','m_PieceDistribution','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLUniformGridAMRReader )        
 TYPENAMES.append('VTKXMLUniformGridAMRReaderType' )
@@ -4085,18 +4120,19 @@ class VTKXMLUnstructuredGridReader(Node, PBVTK_Node):
     bl_idname = 'VTKXMLUnstructuredGridReaderType'
     bl_label  = 'vtkXMLUnstructuredGridReader'
     
+    m_ReadFromInputStream: bpy.props.BoolProperty(name='ReadFromInputStream', default=False) #type: ignore
     m_ReadFromInputString: bpy.props.BoolProperty(name='ReadFromInputString', default=False) #type: ignore
     m_ActiveTimeDataArrayName: bpy.props.StringProperty(name='ActiveTimeDataArrayName', default="TimeValue") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TimeStep: bpy.props.IntProperty(name='TimeStep', default=0) #type: ignore
     m_TimeStepRange: bpy.props.IntVectorProperty(name='TimeStepRange', default=[0, 0], size=2) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
+        return ['m_ReadFromInputStream','m_ReadFromInputString','m_ActiveTimeDataArrayName','m_FileName','m_TimeStep','m_TimeStepRange',]
     def m_connections( self ):
-        return ([], ['VTK Output'], ['ReaderErrorObserver'], []) 
+        return ([], ['VTK Output'], ['ReaderErrorObserver', 'Stream'], []) 
     
 add_class( VTKXMLUnstructuredGridReader )        
 TYPENAMES.append('VTKXMLUnstructuredGridReaderType' )

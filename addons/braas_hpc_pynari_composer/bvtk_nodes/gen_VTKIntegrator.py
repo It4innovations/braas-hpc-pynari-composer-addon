@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: Integrator
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []

@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: Writer
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -10,7 +10,7 @@ class VTKArrayDataWriter(Node, PBVTK_Node):
     bl_idname = 'VTKArrayDataWriterType'
     bl_label  = 'vtkArrayDataWriter'
     
-    m_Binary: bpy.props.BoolProperty(name='Binary', default=True) #type: ignore
+    m_Binary: bpy.props.BoolProperty(name='Binary', default=False) #type: ignore
     m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
@@ -30,7 +30,7 @@ class VTKArrayWriter(Node, PBVTK_Node):
     bl_idname = 'VTKArrayWriterType'
     bl_label  = 'vtkArrayWriter'
     
-    m_Binary: bpy.props.BoolProperty(name='Binary', default=True) #type: ignore
+    m_Binary: bpy.props.BoolProperty(name='Binary', default=False) #type: ignore
     m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     
@@ -50,9 +50,9 @@ class VTKBMPWriter(Node, PBVTK_Node):
     bl_idname = 'VTKBMPWriterType'
     bl_label  = 'vtkBMPWriter'
     
-    m_WriteToMemory: bpy.props.BoolProperty(name='WriteToMemory', default=True) #type: ignore
+    m_WriteToMemory: bpy.props.BoolProperty(name='WriteToMemory', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     
@@ -164,7 +164,7 @@ class VTKCompositeDataWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -178,12 +178,13 @@ class VTKCompositeDataWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -198,7 +199,7 @@ class VTKDIMACSGraphWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -212,12 +213,13 @@ class VTKDIMACSGraphWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -231,7 +233,7 @@ class VTKDataObjectWriter(Node, PBVTK_Node):
     bl_label  = 'vtkDataObjectWriter'
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_Header: bpy.props.StringProperty(name='Header', default="vtk output") #type: ignore
@@ -255,7 +257,7 @@ class VTKDataSetWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -269,12 +271,13 @@ class VTKDataSetWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -289,7 +292,7 @@ class VTKDataWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -303,12 +306,13 @@ class VTKDataWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -320,17 +324,20 @@ class VTKDelimitedTextWriter(Node, PBVTK_Node):
 
     bl_idname = 'VTKDelimitedTextWriterType'
     bl_label  = 'vtkDelimitedTextWriter'
+    e_Notation_items=[ (x,x,x) for x in ['Standard', 'Scientific', 'Fixed']]
     
     m_UseStringDelimiter: bpy.props.BoolProperty(name='UseStringDelimiter', default=True) #type: ignore
     m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_FieldDelimiter: bpy.props.StringProperty(name='FieldDelimiter', default=",") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_StringDelimiter: bpy.props.StringProperty(name='StringDelimiter', default="") #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=6) #type: ignore
+    e_Notation: bpy.props.EnumProperty(name='Notation', default="Standard", items=e_Notation_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_UseStringDelimiter','m_WriteToOutputString','m_FieldDelimiter','m_FileName','m_StringDelimiter',]
+        return ['m_UseStringDelimiter','m_WriteToOutputString','m_FieldDelimiter','m_FileName','m_StringDelimiter','m_Precision','e_Notation',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -371,10 +378,10 @@ class VTKExodusIIWriter(Node, PBVTK_Node):
     bl_label  = 'vtkExodusIIWriter'
     
     m_IgnoreMetaDataWarning: bpy.props.BoolProperty(name='IgnoreMetaDataWarning', default=False) #type: ignore
-    m_WriteAllTimeSteps: bpy.props.BoolProperty(name='WriteAllTimeSteps', default=True) #type: ignore
-    m_WriteOutBlockIdArray: bpy.props.BoolProperty(name='WriteOutBlockIdArray', default=True) #type: ignore
-    m_WriteOutGlobalElementIdArray: bpy.props.BoolProperty(name='WriteOutGlobalElementIdArray', default=True) #type: ignore
-    m_WriteOutGlobalNodeIdArray: bpy.props.BoolProperty(name='WriteOutGlobalNodeIdArray', default=True) #type: ignore
+    m_WriteAllTimeSteps: bpy.props.BoolProperty(name='WriteAllTimeSteps', default=False) #type: ignore
+    m_WriteOutBlockIdArray: bpy.props.BoolProperty(name='WriteOutBlockIdArray', default=False) #type: ignore
+    m_WriteOutGlobalElementIdArray: bpy.props.BoolProperty(name='WriteOutGlobalElementIdArray', default=False) #type: ignore
+    m_WriteOutGlobalNodeIdArray: bpy.props.BoolProperty(name='WriteOutGlobalNodeIdArray', default=False) #type: ignore
     m_BlockIdArrayName: bpy.props.StringProperty(name='BlockIdArrayName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
@@ -443,7 +450,7 @@ class VTKGenericDataObjectWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -457,12 +464,13 @@ class VTKGenericDataObjectWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -497,7 +505,7 @@ class VTKGraphWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -511,12 +519,13 @@ class VTKGraphWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -626,7 +635,7 @@ class VTKImageWriter(Node, PBVTK_Node):
     bl_label  = 'vtkImageWriter'
     
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     
@@ -647,9 +656,9 @@ class VTKJPEGWriter(Node, PBVTK_Node):
     bl_label  = 'vtkJPEGWriter'
     
     m_Progressive: bpy.props.BoolProperty(name='Progressive', default=True) #type: ignore
-    m_WriteToMemory: bpy.props.BoolProperty(name='WriteToMemory', default=True) #type: ignore
+    m_WriteToMemory: bpy.props.BoolProperty(name='WriteToMemory', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_Quality: bpy.props.IntProperty(name='Quality', default=95) #type: ignore
@@ -729,7 +738,7 @@ class VTKLegacyCellGridWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -743,17 +752,53 @@ class VTKLegacyCellGridWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
 add_class( VTKLegacyCellGridWriter )        
 TYPENAMES.append('VTKLegacyCellGridWriterType' )
+
+#--------------------------------------------------------------
+class VTKLegacyStatisticalModelWriter(Node, PBVTK_Node):
+
+    bl_idname = 'VTKLegacyStatisticalModelWriterType'
+    bl_label  = 'vtkLegacyStatisticalModelWriter'
+    e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
+    
+    m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
+    m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
+    m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
+    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
+    m_GlobalIdsName: bpy.props.StringProperty(name='GlobalIdsName', default="") #type: ignore
+    m_Header: bpy.props.StringProperty(name='Header', default="vtk output") #type: ignore
+    m_LookupTableName: bpy.props.StringProperty(name='LookupTableName', default="lookup_table") #type: ignore
+    m_NormalsName: bpy.props.StringProperty(name='NormalsName', default="") #type: ignore
+    m_PedigreeIdsName: bpy.props.StringProperty(name='PedigreeIdsName', default="") #type: ignore
+    m_ScalarsName: bpy.props.StringProperty(name='ScalarsName', default="") #type: ignore
+    m_TCoordsName: bpy.props.StringProperty(name='TCoordsName', default="") #type: ignore
+    m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
+    m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
+    m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
+    e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
+    
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+
+    def m_properties( self ):
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
+    def m_connections( self ):
+        return (['VTK Input'], [], [], []) 
+    
+add_class( VTKLegacyStatisticalModelWriter )        
+TYPENAMES.append('VTKLegacyStatisticalModelWriterType' )
 
 #--------------------------------------------------------------
 class VTKMCubesWriter(Node, PBVTK_Node):
@@ -782,7 +827,7 @@ class VTKMINCImageWriter(Node, PBVTK_Node):
     
     m_StrictValidation: bpy.props.BoolProperty(name='StrictValidation', default=True) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_HistoryAddition: bpy.props.StringProperty(name='HistoryAddition', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
@@ -865,7 +910,7 @@ class VTKMetaImageWriter(Node, PBVTK_Node):
     
     m_Compression: bpy.props.BoolProperty(name='Compression', default=True) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_RAWFileName: bpy.props.StringProperty(name='RAWFileName', default="", subtype='FILE_PATH') #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
@@ -887,9 +932,9 @@ class VTKNIFTIImageWriter(Node, PBVTK_Node):
     bl_label  = 'vtkNIFTIImageWriter'
     
     m_PlanarRGB: bpy.props.BoolProperty(name='PlanarRGB', default=False) #type: ignore
-    m_Description: bpy.props.StringProperty(name='Description', default="VTK9.5.2") #type: ignore
+    m_Description: bpy.props.StringProperty(name='Description', default="VTK9.7.2") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=3) #type: ignore
     m_NIFTIVersion: bpy.props.IntProperty(name='NIFTIVersion', default=0) #type: ignore
@@ -939,7 +984,7 @@ class VTKNewickTreeWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_EdgeWeightArrayName: bpy.props.StringProperty(name='EdgeWeightArrayName', default="weight") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
@@ -955,12 +1000,13 @@ class VTKNewickTreeWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=19, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_EdgeWeightArrayName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NodeNameArrayName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_EdgeWeightArrayName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NodeNameArrayName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -973,13 +1019,16 @@ class VTKOBJWriter(Node, PBVTK_Node):
     bl_idname = 'VTKOBJWriterType'
     bl_label  = 'vtkOBJWriter'
     
+    m_UseRelativeTexturePath: bpy.props.BoolProperty(name='UseRelativeTexturePath', default=False) #type: ignore
+    m_WriteColorArray: bpy.props.BoolProperty(name='WriteColorArray', default=False) #type: ignore
+    m_ColorArrayName: bpy.props.StringProperty(name='ColorArrayName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_TextureFileName: bpy.props.StringProperty(name='TextureFileName', default="", subtype='FILE_PATH') #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=5, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_FileName','m_TextureFileName',]
+        return ['m_UseRelativeTexturePath','m_WriteColorArray','m_ColorArrayName','m_FileName','m_TextureFileName',]
     def m_connections( self ):
         return (['VTK Input 0', 'VTK Input 1'], [], [], []) 
     
@@ -992,7 +1041,7 @@ class VTKOggTheoraWriter(Node, PBVTK_Node):
     bl_idname = 'VTKOggTheoraWriterType'
     bl_label  = 'vtkOggTheoraWriter'
     
-    m_Subsampling: bpy.props.BoolProperty(name='Subsampling', default=True) #type: ignore
+    m_Subsampling: bpy.props.BoolProperty(name='Subsampling', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_Quality: bpy.props.IntProperty(name='Quality', default=2) #type: ignore
     m_Rate: bpy.props.IntProperty(name='Rate', default=25) #type: ignore
@@ -1016,11 +1065,11 @@ class VTKPDataSetWriter(Node, PBVTK_Node):
     
     m_UseRelativeFileNames: bpy.props.BoolProperty(name='UseRelativeFileNames', default=True) #type: ignore
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d.vtk") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}.vtk") #type: ignore
     m_GlobalIdsName: bpy.props.StringProperty(name='GlobalIdsName', default="") #type: ignore
     m_Header: bpy.props.StringProperty(name='Header', default="vtk output") #type: ignore
     m_LookupTableName: bpy.props.StringProperty(name='LookupTableName', default="lookup_table") #type: ignore
@@ -1034,13 +1083,14 @@ class VTKPDataSetWriter(Node, PBVTK_Node):
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=22, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=23, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_UseRelativeFileNames','m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_FilePattern','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_EndPiece','m_FileVersion','m_GhostLevel','m_NumberOfPieces','m_StartPiece','e_FileType',]
+        return ['m_UseRelativeFileNames','m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_FilePattern','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_EndPiece','m_FileVersion','m_GhostLevel','m_NumberOfPieces','m_Precision','m_StartPiece','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1054,10 +1104,10 @@ class VTKPExodusIIWriter(Node, PBVTK_Node):
     bl_label  = 'vtkPExodusIIWriter'
     
     m_IgnoreMetaDataWarning: bpy.props.BoolProperty(name='IgnoreMetaDataWarning', default=False) #type: ignore
-    m_WriteAllTimeSteps: bpy.props.BoolProperty(name='WriteAllTimeSteps', default=True) #type: ignore
-    m_WriteOutBlockIdArray: bpy.props.BoolProperty(name='WriteOutBlockIdArray', default=True) #type: ignore
-    m_WriteOutGlobalElementIdArray: bpy.props.BoolProperty(name='WriteOutGlobalElementIdArray', default=True) #type: ignore
-    m_WriteOutGlobalNodeIdArray: bpy.props.BoolProperty(name='WriteOutGlobalNodeIdArray', default=True) #type: ignore
+    m_WriteAllTimeSteps: bpy.props.BoolProperty(name='WriteAllTimeSteps', default=False) #type: ignore
+    m_WriteOutBlockIdArray: bpy.props.BoolProperty(name='WriteOutBlockIdArray', default=False) #type: ignore
+    m_WriteOutGlobalElementIdArray: bpy.props.BoolProperty(name='WriteOutGlobalElementIdArray', default=False) #type: ignore
+    m_WriteOutGlobalNodeIdArray: bpy.props.BoolProperty(name='WriteOutGlobalNodeIdArray', default=False) #type: ignore
     m_BlockIdArrayName: bpy.props.StringProperty(name='BlockIdArrayName', default="") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
@@ -1080,7 +1130,7 @@ class VTKPImageWriter(Node, PBVTK_Node):
     bl_label  = 'vtkPImageWriter'
     
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     m_MemoryLimit: bpy.props.IntProperty(name='MemoryLimit', default=1048576) #type: ignore
@@ -1103,7 +1153,7 @@ class VTKPLYWriter(Node, PBVTK_Node):
     e_ColorMode_items=[ (x,x,x) for x in ['Default', 'UniformCellColor', 'UniformPointColor', 'UniformColor', 'Off']]
     e_DataByteOrder_items=[ (x,x,x) for x in ['LittleEndian', 'BigEndian']]
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
-    e_TextureCoordinatesName_items=[ (x,x,x) for x in ['UV', 'TextureUV']]
+    e_TextureCoordinatesName_items=[ (x,x,x) for x in ['UV', 'TextureUV', 'ST']]
     
     m_EnableAlpha: bpy.props.BoolProperty(name='EnableAlpha', default=False) #type: ignore
     m_WriteObjectInformation: bpy.props.BoolProperty(name='WriteObjectInformation', default=True) #type: ignore
@@ -1134,9 +1184,9 @@ class VTKPNGWriter(Node, PBVTK_Node):
     bl_idname = 'VTKPNGWriterType'
     bl_label  = 'vtkPNGWriter'
     
-    m_WriteToMemory: bpy.props.BoolProperty(name='WriteToMemory', default=True) #type: ignore
+    m_WriteToMemory: bpy.props.BoolProperty(name='WriteToMemory', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
@@ -1158,7 +1208,7 @@ class VTKPNMWriter(Node, PBVTK_Node):
     bl_label  = 'vtkPNMWriter'
     
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     
@@ -1191,15 +1241,16 @@ class VTKPhyloXMLTreeWriter(Node, PBVTK_Node):
     m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_EdgeWeightArrayName','m_FileName','m_NodeNameArrayName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_EdgeWeightArrayName','m_FileName','m_NodeNameArrayName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','m_Precision','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1214,7 +1265,7 @@ class VTKPolyDataWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1228,12 +1279,13 @@ class VTKPolyDataWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1247,7 +1299,7 @@ class VTKPostScriptWriter(Node, PBVTK_Node):
     bl_label  = 'vtkPostScriptWriter'
     
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     
@@ -1270,7 +1322,7 @@ class VTKRectilinearGridWriter(Node, PBVTK_Node):
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
     m_WriteExtent: bpy.props.BoolProperty(name='WriteExtent', default=False) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1284,12 +1336,13 @@ class VTKRectilinearGridWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteExtent','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteExtent','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1325,7 +1378,7 @@ class VTKSimplePointsWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1340,12 +1393,13 @@ class VTKSimplePointsWriter(Node, PBVTK_Node):
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_DecimalPrecision: bpy.props.IntProperty(name='DecimalPrecision', default=6) #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_DecimalPrecision','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_DecimalPrecision','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1361,7 +1415,7 @@ class VTKStructuredGridWriter(Node, PBVTK_Node):
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
     m_WriteExtent: bpy.props.BoolProperty(name='WriteExtent', default=False) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1375,12 +1429,13 @@ class VTKStructuredGridWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteExtent','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteExtent','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1396,7 +1451,7 @@ class VTKStructuredPointsWriter(Node, PBVTK_Node):
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
     m_WriteExtent: bpy.props.BoolProperty(name='WriteExtent', default=False) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1410,12 +1465,13 @@ class VTKStructuredPointsWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteExtent','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteExtent','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1430,7 +1486,7 @@ class VTKTIFFWriter(Node, PBVTK_Node):
     e_Compression_items=[ (x,x,x) for x in ['NoCompression', 'PackBits', 'JPEG', 'Deflate', 'LZW']]
     
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="%s.%d") #type: ignore
+    m_FilePattern: bpy.props.StringProperty(name='FilePattern', default="{:s}.{:d}") #type: ignore
     m_FilePrefix: bpy.props.StringProperty(name='FilePrefix', default="") #type: ignore
     m_FileDimensionality: bpy.props.IntProperty(name='FileDimensionality', default=2) #type: ignore
     e_Compression: bpy.props.EnumProperty(name='Compression', default="PackBits", items=e_Compression_items) #type: ignore
@@ -1470,7 +1526,7 @@ class VTKTableWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1484,12 +1540,13 @@ class VTKTableWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1504,7 +1561,7 @@ class VTKTreeWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1518,12 +1575,13 @@ class VTKTreeWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1538,7 +1596,7 @@ class VTKUnstructuredGridWriter(Node, PBVTK_Node):
     e_FileType_items=[ (x,x,x) for x in ['ASCII', 'Binary']]
     
     m_WriteArrayMetaData: bpy.props.BoolProperty(name='WriteArrayMetaData', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
     m_EdgeFlagsName: bpy.props.StringProperty(name='EdgeFlagsName', default="") #type: ignore
     m_FieldDataName: bpy.props.StringProperty(name='FieldDataName', default="FieldData") #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1552,12 +1610,13 @@ class VTKUnstructuredGridWriter(Node, PBVTK_Node):
     m_TensorsName: bpy.props.StringProperty(name='TensorsName', default="") #type: ignore
     m_VectorsName: bpy.props.StringProperty(name='VectorsName', default="") #type: ignore
     m_FileVersion: bpy.props.IntProperty(name='FileVersion', default=51) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_FileType: bpy.props.EnumProperty(name='FileType', default="ASCII", items=e_FileType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','e_FileType',]
+        return ['m_WriteArrayMetaData','m_WriteToOutputString','m_EdgeFlagsName','m_FieldDataName','m_FileName','m_GlobalIdsName','m_Header','m_LookupTableName','m_NormalsName','m_PedigreeIdsName','m_ScalarsName','m_TCoordsName','m_TensorsName','m_VectorsName','m_FileVersion','m_Precision','e_FileType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1581,15 +1640,16 @@ class VTKXMLDataObjectWriter(Node, PBVTK_Node):
     m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','m_Precision','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1613,15 +1673,16 @@ class VTKXMLDataSetWriter(Node, PBVTK_Node):
     m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','m_Precision','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1645,54 +1706,21 @@ class VTKXMLDataWriterHelper(Node, PBVTK_Node):
     m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','m_Precision','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], ['Writer'], []) 
     
 add_class( VTKXMLDataWriterHelper )        
 TYPENAMES.append('VTKXMLDataWriterHelperType' )
-
-#--------------------------------------------------------------
-class VTKXMLHierarchicalBoxDataWriter(Node, PBVTK_Node):
-
-    bl_idname = 'VTKXMLHierarchicalBoxDataWriterType'
-    bl_label  = 'vtkXMLHierarchicalBoxDataWriter'
-    e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
-    e_DataMode_items=[ (x,x,x) for x in ['Ascii', 'Binary', 'Appended']]
-    e_HeaderType_items=[ (x,x,x) for x in ['UInt32', 'UInt64']]
-    e_IdType_items=[ (x,x,x) for x in ['Int32', 'Int64']]
-    
-    m_EncodeAppendedData: bpy.props.BoolProperty(name='EncodeAppendedData', default=True) #type: ignore
-    m_WriteTimeValue: bpy.props.BoolProperty(name='WriteTimeValue', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
-    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
-    m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
-    m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
-    m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
-    m_WriteMetaFile: bpy.props.IntProperty(name='WriteMetaFile', default=1) #type: ignore
-    e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
-    e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
-    e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
-    e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
-    
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
-
-    def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
-    def m_connections( self ):
-        return (['VTK Input'], [], [], []) 
-    
-add_class( VTKXMLHierarchicalBoxDataWriter )        
-TYPENAMES.append('VTKXMLHierarchicalBoxDataWriterType' )
 
 #--------------------------------------------------------------
 class VTKXMLHyperTreeGridWriter(Node, PBVTK_Node):
@@ -1711,15 +1739,16 @@ class VTKXMLHyperTreeGridWriter(Node, PBVTK_Node):
     m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','m_Precision','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1745,6 +1774,7 @@ class VTKXMLImageDataWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WritePiece: bpy.props.IntProperty(name='WritePiece', default=-1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
@@ -1752,10 +1782,10 @@ class VTKXMLImageDataWriter(Node, PBVTK_Node):
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     m_WriteExtent: bpy.props.IntVectorProperty(name='WriteExtent', default=[0, -1, 0, -1, 0, -1], size=6) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType','m_WriteExtent',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType','m_WriteExtent',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1780,16 +1810,17 @@ class VTKXMLMultiBlockDataWriter(Node, PBVTK_Node):
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WriteMetaFile: bpy.props.IntProperty(name='WriteMetaFile', default=1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_Precision','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1818,55 +1849,22 @@ class VTKXMLPDataSetWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
 add_class( VTKXMLPDataSetWriter )        
 TYPENAMES.append('VTKXMLPDataSetWriterType' )
-
-#--------------------------------------------------------------
-class VTKXMLPHierarchicalBoxDataWriter(Node, PBVTK_Node):
-
-    bl_idname = 'VTKXMLPHierarchicalBoxDataWriterType'
-    bl_label  = 'vtkXMLPHierarchicalBoxDataWriter'
-    e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
-    e_DataMode_items=[ (x,x,x) for x in ['Ascii', 'Binary', 'Appended']]
-    e_HeaderType_items=[ (x,x,x) for x in ['UInt32', 'UInt64']]
-    e_IdType_items=[ (x,x,x) for x in ['Int32', 'Int64']]
-    
-    m_EncodeAppendedData: bpy.props.BoolProperty(name='EncodeAppendedData', default=True) #type: ignore
-    m_WriteTimeValue: bpy.props.BoolProperty(name='WriteTimeValue', default=True) #type: ignore
-    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
-    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
-    m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
-    m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
-    m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
-    m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
-    m_WriteMetaFile: bpy.props.IntProperty(name='WriteMetaFile', default=1) #type: ignore
-    e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
-    e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
-    e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
-    e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
-    
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
-
-    def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
-    def m_connections( self ):
-        return (['VTK Input'], [], [], []) 
-    
-add_class( VTKXMLPHierarchicalBoxDataWriter )        
-TYPENAMES.append('VTKXMLPHierarchicalBoxDataWriterType' )
 
 #--------------------------------------------------------------
 class VTKXMLPHyperTreeGridWriter(Node, PBVTK_Node):
@@ -1890,16 +1888,17 @@ class VTKXMLPHyperTreeGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1928,16 +1927,17 @@ class VTKXMLPImageDataWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -1963,6 +1963,7 @@ class VTKXMLPMultiBlockDataWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     m_WriteMetaFile: bpy.props.IntProperty(name='WriteMetaFile', default=1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
@@ -1970,10 +1971,10 @@ class VTKXMLPMultiBlockDataWriter(Node, PBVTK_Node):
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2002,16 +2003,17 @@ class VTKXMLPPolyDataWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2040,16 +2042,17 @@ class VTKXMLPRectilinearGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2078,16 +2081,17 @@ class VTKXMLPStructuredGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2116,16 +2120,17 @@ class VTKXMLPTableWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2150,16 +2155,17 @@ class VTKXMLPUniformGridAMRWriter(Node, PBVTK_Node):
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WriteMetaFile: bpy.props.IntProperty(name='WriteMetaFile', default=1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_Precision','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2188,16 +2194,17 @@ class VTKXMLPUnstructuredGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_StartPiece: bpy.props.IntProperty(name='StartPiece', default=0) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=17, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=18, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_UseSubdirectory','m_WriteSummaryFile','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_EndPiece','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_StartPiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2287,16 +2294,17 @@ class VTKXMLPolyDataWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WritePiece: bpy.props.IntProperty(name='WritePiece', default=-1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2322,6 +2330,7 @@ class VTKXMLRectilinearGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WritePiece: bpy.props.IntProperty(name='WritePiece', default=-1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
@@ -2329,15 +2338,48 @@ class VTKXMLRectilinearGridWriter(Node, PBVTK_Node):
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     m_WriteExtent: bpy.props.IntVectorProperty(name='WriteExtent', default=[0, -1, 0, -1, 0, -1], size=6) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType','m_WriteExtent',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType','m_WriteExtent',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
 add_class( VTKXMLRectilinearGridWriter )        
 TYPENAMES.append('VTKXMLRectilinearGridWriterType' )
+
+#--------------------------------------------------------------
+class VTKXMLStatisticalModelWriter(Node, PBVTK_Node):
+
+    bl_idname = 'VTKXMLStatisticalModelWriterType'
+    bl_label  = 'vtkXMLStatisticalModelWriter'
+    e_ByteOrder_items=[ (x,x,x) for x in ['BigEndian', 'LittleEndian']]
+    e_DataMode_items=[ (x,x,x) for x in ['Ascii', 'Binary', 'Appended']]
+    e_HeaderType_items=[ (x,x,x) for x in ['UInt32', 'UInt64']]
+    e_IdType_items=[ (x,x,x) for x in ['Int32', 'Int64']]
+    
+    m_EncodeAppendedData: bpy.props.BoolProperty(name='EncodeAppendedData', default=True) #type: ignore
+    m_WriteTimeValue: bpy.props.BoolProperty(name='WriteTimeValue', default=True) #type: ignore
+    m_WriteToOutputString: bpy.props.BoolProperty(name='WriteToOutputString', default=False) #type: ignore
+    m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
+    m_BlockSize: bpy.props.IntProperty(name='BlockSize', default=32768) #type: ignore
+    m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
+    m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
+    e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
+    e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Ascii", items=e_DataMode_items) #type: ignore
+    e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
+    e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
+    
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+
+    def m_properties( self ):
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfTimeSteps','m_Precision','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+    def m_connections( self ):
+        return (['VTK Input'], [], [], []) 
+    
+add_class( VTKXMLStatisticalModelWriter )        
+TYPENAMES.append('VTKXMLStatisticalModelWriterType' )
 
 #--------------------------------------------------------------
 class VTKXMLStructuredGridWriter(Node, PBVTK_Node):
@@ -2358,6 +2400,7 @@ class VTKXMLStructuredGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WritePiece: bpy.props.IntProperty(name='WritePiece', default=-1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
@@ -2365,10 +2408,10 @@ class VTKXMLStructuredGridWriter(Node, PBVTK_Node):
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     m_WriteExtent: bpy.props.IntVectorProperty(name='WriteExtent', default=[0, -1, 0, -1, 0, -1], size=6) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=16, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType','m_WriteExtent',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType','m_WriteExtent',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2393,16 +2436,17 @@ class VTKXMLTableWriter(Node, PBVTK_Node):
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WritePiece: bpy.props.IntProperty(name='WritePiece', default=-1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2427,16 +2471,17 @@ class VTKXMLUniformGridAMRWriter(Node, PBVTK_Node):
     m_CompressionLevel: bpy.props.IntProperty(name='CompressionLevel', default=5) #type: ignore
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WriteMetaFile: bpy.props.IntProperty(name='WriteMetaFile', default=1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=13, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfTimeSteps','m_Precision','m_WriteMetaFile','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2462,16 +2507,17 @@ class VTKXMLUnstructuredGridWriter(Node, PBVTK_Node):
     m_GhostLevel: bpy.props.IntProperty(name='GhostLevel', default=0) #type: ignore
     m_NumberOfPieces: bpy.props.IntProperty(name='NumberOfPieces', default=1) #type: ignore
     m_NumberOfTimeSteps: bpy.props.IntProperty(name='NumberOfTimeSteps', default=1) #type: ignore
+    m_Precision: bpy.props.IntProperty(name='Precision', default=11) #type: ignore
     m_WritePiece: bpy.props.IntProperty(name='WritePiece', default=-1) #type: ignore
     e_ByteOrder: bpy.props.EnumProperty(name='ByteOrder', default="LittleEndian", items=e_ByteOrder_items) #type: ignore
     e_DataMode: bpy.props.EnumProperty(name='DataMode', default="Appended", items=e_DataMode_items) #type: ignore
     e_HeaderType: bpy.props.EnumProperty(name='HeaderType', default="UInt32", items=e_HeaderType_items) #type: ignore
     e_IdType: bpy.props.EnumProperty(name='IdType', default="Int64", items=e_IdType_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=15, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
+        return ['m_EncodeAppendedData','m_WriteTimeValue','m_WriteToOutputString','m_FileName','m_BlockSize','m_CompressionLevel','m_GhostLevel','m_NumberOfPieces','m_NumberOfTimeSteps','m_Precision','m_WritePiece','e_ByteOrder','e_DataMode','e_HeaderType','e_IdType',]
     def m_connections( self ):
         return (['VTK Input'], [], [], []) 
     
@@ -2485,7 +2531,7 @@ class VTKXdmfWriter(Node, PBVTK_Node):
     bl_label  = 'vtkXdmfWriter'
     
     m_MeshStaticOverTime: bpy.props.BoolProperty(name='MeshStaticOverTime', default=False) #type: ignore
-    m_WriteAllTimeSteps: bpy.props.BoolProperty(name='WriteAllTimeSteps', default=True) #type: ignore
+    m_WriteAllTimeSteps: bpy.props.BoolProperty(name='WriteAllTimeSteps', default=False) #type: ignore
     m_FileName: bpy.props.StringProperty(name='FileName', default="", subtype='FILE_PATH') #type: ignore
     m_HeavyDataFileName: bpy.props.StringProperty(name='HeavyDataFileName', default="", subtype='FILE_PATH') #type: ignore
     m_HeavyDataGroupName: bpy.props.StringProperty(name='HeavyDataGroupName', default="") #type: ignore

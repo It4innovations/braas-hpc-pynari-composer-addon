@@ -1,5 +1,5 @@
 # Generated definitions for VTK class group: Filter2
-# VTK version: 9.5.2
+# VTK version: 9.7.2
 
 from .core import *    
 TYPENAMES = []
@@ -87,13 +87,13 @@ class VTKBinCellDataFilter(Node, PBVTK_Node):
     bl_label  = 'vtkBinCellDataFilter'
     
     m_ComputeTolerance: bpy.props.BoolProperty(name='ComputeTolerance', default=False) #type: ignore
-    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=True) #type: ignore
+    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=False) #type: ignore
     m_StoreNumberOfNonzeroBins: bpy.props.BoolProperty(name='StoreNumberOfNonzeroBins', default=True) #type: ignore
     m_NumberOfNonzeroBinsArrayName: bpy.props.StringProperty(name='NumberOfNonzeroBinsArrayName', default="NumberOfNonzeroBins") #type: ignore
     m_ArrayComponent: bpy.props.IntProperty(name='ArrayComponent', default=0) #type: ignore
     m_CellOverlapMethod: bpy.props.IntProperty(name='CellOverlapMethod', default=0) #type: ignore
     m_NumberOfBins: bpy.props.IntProperty(name='NumberOfBins', default=2) #type: ignore
-    m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1.0) #type: ignore
+    m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=0.0) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=8, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
@@ -166,24 +166,25 @@ class VTKCompositeDataProbeFilter(Node, PBVTK_Node):
     bl_idname = 'VTKCompositeDataProbeFilterType'
     bl_label  = 'vtkCompositeDataProbeFilter'
     
-    m_CategoricalData: bpy.props.BoolProperty(name='CategoricalData', default=True) #type: ignore
+    m_CategoricalData: bpy.props.BoolProperty(name='CategoricalData', default=False) #type: ignore
     m_ComputeTolerance: bpy.props.BoolProperty(name='ComputeTolerance', default=True) #type: ignore
-    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=True) #type: ignore
+    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=False) #type: ignore
     m_PassFieldArrays: bpy.props.BoolProperty(name='PassFieldArrays', default=True) #type: ignore
     m_PassPartialArrays: bpy.props.BoolProperty(name='PassPartialArrays', default=False) #type: ignore
-    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=True) #type: ignore
+    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=False) #type: ignore
     m_SnapToCellWithClosestPoint: bpy.props.BoolProperty(name='SnapToCellWithClosestPoint', default=False) #type: ignore
-    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=True) #type: ignore
+    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=False) #type: ignore
     m_UseImplicitArrays: bpy.props.BoolProperty(name='UseImplicitArrays', default=False) #type: ignore
     m_ValidPointMaskArrayName: bpy.props.StringProperty(name='ValidPointMaskArrayName', default="vtkValidPointMask") #type: ignore
+    m_SnappingRadius: bpy.props.FloatProperty(name='SnappingRadius', default=1e+30) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1.0) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_CategoricalData','m_ComputeTolerance','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_SpatialMatch','m_UseImplicitArrays','m_ValidPointMaskArrayName','m_Tolerance',]
+        return ['m_CategoricalData','m_ComputeTolerance','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_SpatialMatch','m_UseImplicitArrays','m_ValidPointMaskArrayName','m_SnappingRadius','m_Tolerance',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocatorPrototype', 'FindCellStrategy'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'CellLocatorPrototype', 'FindCellStrategy'], []) 
     
 add_class( VTKCompositeDataProbeFilter )        
 TYPENAMES.append('VTKCompositeDataProbeFilterType' )
@@ -237,7 +238,7 @@ class VTKDeformPointSet(Node, PBVTK_Node):
     bl_idname = 'VTKDeformPointSetType'
     bl_label  = 'vtkDeformPointSet'
     
-    m_InitializeWeights: bpy.props.BoolProperty(name='InitializeWeights', default=True) #type: ignore
+    m_InitializeWeights: bpy.props.BoolProperty(name='InitializeWeights', default=False) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=1, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
@@ -255,17 +256,18 @@ class VTKDelaunay2D(Node, PBVTK_Node):
     bl_idname = 'VTKDelaunay2DType'
     bl_label  = 'vtkDelaunay2D'
     
-    m_BoundingTriangulation: bpy.props.BoolProperty(name='BoundingTriangulation', default=True) #type: ignore
-    m_RandomPointInsertion: bpy.props.BoolProperty(name='RandomPointInsertion', default=True) #type: ignore
+    m_BoundingTriangulation: bpy.props.BoolProperty(name='BoundingTriangulation', default=False) #type: ignore
+    m_RandomPointInsertion: bpy.props.BoolProperty(name='RandomPointInsertion', default=False) #type: ignore
+    m_UseHilbertSorter: bpy.props.BoolProperty(name='UseHilbertSorter', default=False) #type: ignore
     m_ProjectionPlaneMode: bpy.props.IntProperty(name='ProjectionPlaneMode', default=0) #type: ignore
     m_Alpha: bpy.props.FloatProperty(name='Alpha', default=0.0) #type: ignore
     m_Offset: bpy.props.FloatProperty(name='Offset', default=1.0) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1e-05) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=6, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=7, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_BoundingTriangulation','m_RandomPointInsertion','m_ProjectionPlaneMode','m_Alpha','m_Offset','m_Tolerance',]
+        return ['m_BoundingTriangulation','m_RandomPointInsertion','m_UseHilbertSorter','m_ProjectionPlaneMode','m_Alpha','m_Offset','m_Tolerance',]
     def m_connections( self ):
         return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['Transform'], []) 
     
@@ -369,9 +371,9 @@ class VTKExtractSelectedFrustum(Node, PBVTK_Node):
     bl_idname = 'VTKExtractSelectedFrustumType'
     bl_label  = 'vtkExtractSelectedFrustum'
     
-    m_InsideOut: bpy.props.BoolProperty(name='InsideOut', default=True) #type: ignore
-    m_PreserveTopology: bpy.props.BoolProperty(name='PreserveTopology', default=True) #type: ignore
-    m_ShowBounds: bpy.props.BoolProperty(name='ShowBounds', default=True) #type: ignore
+    m_InsideOut: bpy.props.BoolProperty(name='InsideOut', default=False) #type: ignore
+    m_PreserveTopology: bpy.props.BoolProperty(name='PreserveTopology', default=False) #type: ignore
+    m_ShowBounds: bpy.props.BoolProperty(name='ShowBounds', default=False) #type: ignore
     m_ContainingCells: bpy.props.IntProperty(name='ContainingCells', default=0) #type: ignore
     m_FieldType: bpy.props.IntProperty(name='FieldType', default=0) #type: ignore
     
@@ -474,8 +476,8 @@ class VTKGenericGlyph3DFilter(Node, PBVTK_Node):
     e_ScaleMode_items=[ (x,x,x) for x in ['ScaleByScalar', 'ScaleByVector', 'ScaleByVectorComponents', 'DataScalingOff']]
     e_VectorMode_items=[ (x,x,x) for x in ['UseVector', 'UseNormal', 'VectorRotationOff']]
     
-    m_Clamping: bpy.props.BoolProperty(name='Clamping', default=True) #type: ignore
-    m_GeneratePointIds: bpy.props.BoolProperty(name='GeneratePointIds', default=True) #type: ignore
+    m_Clamping: bpy.props.BoolProperty(name='Clamping', default=False) #type: ignore
+    m_GeneratePointIds: bpy.props.BoolProperty(name='GeneratePointIds', default=False) #type: ignore
     m_Orient: bpy.props.BoolProperty(name='Orient', default=True) #type: ignore
     m_Scaling: bpy.props.BoolProperty(name='Scaling', default=True) #type: ignore
     m_PointIdsName: bpy.props.StringProperty(name='PointIdsName', default="InputPointIds") #type: ignore
@@ -559,8 +561,8 @@ class VTKGeometryFilter(Node, PBVTK_Node):
     m_ExtentClipping: bpy.props.BoolProperty(name='ExtentClipping', default=False) #type: ignore
     m_FastMode: bpy.props.BoolProperty(name='FastMode', default=False) #type: ignore
     m_Merging: bpy.props.BoolProperty(name='Merging', default=True) #type: ignore
-    m_PassThroughCellIds: bpy.props.BoolProperty(name='PassThroughCellIds', default=True) #type: ignore
-    m_PassThroughPointIds: bpy.props.BoolProperty(name='PassThroughPointIds', default=True) #type: ignore
+    m_PassThroughCellIds: bpy.props.BoolProperty(name='PassThroughCellIds', default=False) #type: ignore
+    m_PassThroughPointIds: bpy.props.BoolProperty(name='PassThroughPointIds', default=False) #type: ignore
     m_PointClipping: bpy.props.BoolProperty(name='PointClipping', default=False) #type: ignore
     m_RemoveGhostInterfaces: bpy.props.BoolProperty(name='RemoveGhostInterfaces', default=True) #type: ignore
     m_OriginalCellIdsName: bpy.props.StringProperty(name='OriginalCellIdsName', default="vtkOriginalCellIds") #type: ignore
@@ -594,9 +596,9 @@ class VTKGlyph2D(Node, PBVTK_Node):
     e_ScaleMode_items=[ (x,x,x) for x in ['ScaleByScalar', 'ScaleByVector', 'ScaleByVectorComponents', 'DataScalingOff']]
     e_VectorMode_items=[ (x,x,x) for x in ['UseVector', 'UseNormal', 'VectorRotationOff', 'FollowCameraDirection']]
     
-    m_Clamping: bpy.props.BoolProperty(name='Clamping', default=True) #type: ignore
-    m_FillCellData: bpy.props.BoolProperty(name='FillCellData', default=True) #type: ignore
-    m_GeneratePointIds: bpy.props.BoolProperty(name='GeneratePointIds', default=True) #type: ignore
+    m_Clamping: bpy.props.BoolProperty(name='Clamping', default=False) #type: ignore
+    m_FillCellData: bpy.props.BoolProperty(name='FillCellData', default=False) #type: ignore
+    m_GeneratePointIds: bpy.props.BoolProperty(name='GeneratePointIds', default=False) #type: ignore
     m_Orient: bpy.props.BoolProperty(name='Orient', default=True) #type: ignore
     m_Scaling: bpy.props.BoolProperty(name='Scaling', default=True) #type: ignore
     m_PointIdsName: bpy.props.StringProperty(name='PointIdsName', default="InputPointIds") #type: ignore
@@ -627,9 +629,9 @@ class VTKGlyph3D(Node, PBVTK_Node):
     e_ScaleMode_items=[ (x,x,x) for x in ['ScaleByScalar', 'ScaleByVector', 'ScaleByVectorComponents', 'DataScalingOff']]
     e_VectorMode_items=[ (x,x,x) for x in ['UseVector', 'UseNormal', 'VectorRotationOff', 'FollowCameraDirection']]
     
-    m_Clamping: bpy.props.BoolProperty(name='Clamping', default=True) #type: ignore
-    m_FillCellData: bpy.props.BoolProperty(name='FillCellData', default=True) #type: ignore
-    m_GeneratePointIds: bpy.props.BoolProperty(name='GeneratePointIds', default=True) #type: ignore
+    m_Clamping: bpy.props.BoolProperty(name='Clamping', default=False) #type: ignore
+    m_FillCellData: bpy.props.BoolProperty(name='FillCellData', default=False) #type: ignore
+    m_GeneratePointIds: bpy.props.BoolProperty(name='GeneratePointIds', default=False) #type: ignore
     m_Orient: bpy.props.BoolProperty(name='Orient', default=True) #type: ignore
     m_Scaling: bpy.props.BoolProperty(name='Scaling', default=True) #type: ignore
     m_PointIdsName: bpy.props.StringProperty(name='PointIdsName', default="InputPointIds") #type: ignore
@@ -680,8 +682,8 @@ class VTKImageAccumulate(Node, PBVTK_Node):
     bl_idname = 'VTKImageAccumulateType'
     bl_label  = 'vtkImageAccumulate'
     
-    m_IgnoreZero: bpy.props.BoolProperty(name='IgnoreZero', default=True) #type: ignore
-    m_ReverseStencil: bpy.props.BoolProperty(name='ReverseStencil', default=True) #type: ignore
+    m_IgnoreZero: bpy.props.BoolProperty(name='IgnoreZero', default=False) #type: ignore
+    m_ReverseStencil: bpy.props.BoolProperty(name='ReverseStencil', default=False) #type: ignore
     m_ComponentOrigin: bpy.props.FloatVectorProperty(name='ComponentOrigin', default=[0.0, 0.0, 0.0], size=3) #type: ignore
     m_ComponentSpacing: bpy.props.FloatVectorProperty(name='ComponentSpacing', default=[1.0, 1.0, 1.0], size=3) #type: ignore
     
@@ -703,8 +705,8 @@ class VTKImageBlend(Node, PBVTK_Node):
     e_BlendMode_items=[ (x,x,x) for x in ['Normal', 'Compound']]
     e_SplitMode_items=[ (x,x,x) for x in ['Slab', 'Beam', 'Block']]
     
-    m_BlendAlpha: bpy.props.BoolProperty(name='BlendAlpha', default=True) #type: ignore
-    m_CompoundAlpha: bpy.props.BoolProperty(name='CompoundAlpha', default=True) #type: ignore
+    m_BlendAlpha: bpy.props.BoolProperty(name='BlendAlpha', default=False) #type: ignore
+    m_CompoundAlpha: bpy.props.BoolProperty(name='CompoundAlpha', default=False) #type: ignore
     m_EnableSMP: bpy.props.BoolProperty(name='EnableSMP', default=False) #type: ignore
     m_GlobalDefaultEnableSMP: bpy.props.BoolProperty(name='GlobalDefaultEnableSMP', default=False) #type: ignore
     m_DesiredBytesPerPiece: bpy.props.IntProperty(name='DesiredBytesPerPiece', default=65536) #type: ignore
@@ -730,7 +732,7 @@ class VTKImageChangeInformation(Node, PBVTK_Node):
     bl_idname = 'VTKImageChangeInformationType'
     bl_label  = 'vtkImageChangeInformation'
     
-    m_CenterImage: bpy.props.BoolProperty(name='CenterImage', default=True) #type: ignore
+    m_CenterImage: bpy.props.BoolProperty(name='CenterImage', default=False) #type: ignore
     m_ExtentTranslation: bpy.props.IntVectorProperty(name='ExtentTranslation', default=[0, 0, 0], size=3) #type: ignore
     m_OutputExtentStart: bpy.props.IntVectorProperty(name='OutputExtentStart', default=[1000000000, 1000000000, 1000000000], size=3) #type: ignore
     m_OriginScale: bpy.props.FloatVectorProperty(name='OriginScale', default=[1.0, 1.0, 1.0], size=3) #type: ignore
@@ -879,7 +881,7 @@ class VTKImageHistogram(Node, PBVTK_Node):
     e_HistogramImageScale_items=[ (x,x,x) for x in ['Linear', 'Log', 'Sqrt']]
     e_SplitMode_items=[ (x,x,x) for x in ['Slab', 'Beam', 'Block']]
     
-    m_AutomaticBinning: bpy.props.BoolProperty(name='AutomaticBinning', default=True) #type: ignore
+    m_AutomaticBinning: bpy.props.BoolProperty(name='AutomaticBinning', default=False) #type: ignore
     m_EnableSMP: bpy.props.BoolProperty(name='EnableSMP', default=False) #type: ignore
     m_GenerateHistogramImage: bpy.props.BoolProperty(name='GenerateHistogramImage', default=True) #type: ignore
     m_GlobalDefaultEnableSMP: bpy.props.BoolProperty(name='GlobalDefaultEnableSMP', default=False) #type: ignore
@@ -915,7 +917,7 @@ class VTKImageHistogramStatistics(Node, PBVTK_Node):
     
     m_AutomaticBinning: bpy.props.BoolProperty(name='AutomaticBinning', default=True) #type: ignore
     m_EnableSMP: bpy.props.BoolProperty(name='EnableSMP', default=False) #type: ignore
-    m_GenerateHistogramImage: bpy.props.BoolProperty(name='GenerateHistogramImage', default=True) #type: ignore
+    m_GenerateHistogramImage: bpy.props.BoolProperty(name='GenerateHistogramImage', default=False) #type: ignore
     m_GlobalDefaultEnableSMP: bpy.props.BoolProperty(name='GlobalDefaultEnableSMP', default=False) #type: ignore
     m_ActiveComponent: bpy.props.IntProperty(name='ActiveComponent', default=-1) #type: ignore
     m_DesiredBytesPerPiece: bpy.props.IntProperty(name='DesiredBytesPerPiece', default=65536) #type: ignore
@@ -977,7 +979,7 @@ class VTKImageMask(Node, PBVTK_Node):
     
     m_EnableSMP: bpy.props.BoolProperty(name='EnableSMP', default=False) #type: ignore
     m_GlobalDefaultEnableSMP: bpy.props.BoolProperty(name='GlobalDefaultEnableSMP', default=False) #type: ignore
-    m_NotMask: bpy.props.BoolProperty(name='NotMask', default=True) #type: ignore
+    m_NotMask: bpy.props.BoolProperty(name='NotMask', default=False) #type: ignore
     m_DesiredBytesPerPiece: bpy.props.IntProperty(name='DesiredBytesPerPiece', default=65536) #type: ignore
     m_NumberOfThreads: bpy.props.IntProperty(name='NumberOfThreads', default=32) #type: ignore
     m_MaskAlpha: bpy.props.FloatProperty(name='MaskAlpha', default=1.0) #type: ignore
@@ -1097,8 +1099,8 @@ class VTKImageThresholdConnectivity(Node, PBVTK_Node):
     bl_idname = 'VTKImageThresholdConnectivityType'
     bl_label  = 'vtkImageThresholdConnectivity'
     
-    m_ReplaceIn: bpy.props.BoolProperty(name='ReplaceIn', default=True) #type: ignore
-    m_ReplaceOut: bpy.props.BoolProperty(name='ReplaceOut', default=True) #type: ignore
+    m_ReplaceIn: bpy.props.BoolProperty(name='ReplaceIn', default=False) #type: ignore
+    m_ReplaceOut: bpy.props.BoolProperty(name='ReplaceOut', default=False) #type: ignore
     m_ActiveComponent: bpy.props.IntProperty(name='ActiveComponent', default=-1) #type: ignore
     m_InValue: bpy.props.FloatProperty(name='InValue', default=0.0) #type: ignore
     m_NeighborhoodFraction: bpy.props.FloatProperty(name='NeighborhoodFraction', default=0.5) #type: ignore
@@ -1240,24 +1242,25 @@ class VTKPProbeFilter(Node, PBVTK_Node):
     bl_idname = 'VTKPProbeFilterType'
     bl_label  = 'vtkPProbeFilter'
     
-    m_CategoricalData: bpy.props.BoolProperty(name='CategoricalData', default=True) #type: ignore
+    m_CategoricalData: bpy.props.BoolProperty(name='CategoricalData', default=False) #type: ignore
     m_ComputeTolerance: bpy.props.BoolProperty(name='ComputeTolerance', default=True) #type: ignore
-    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=True) #type: ignore
+    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=False) #type: ignore
     m_PassFieldArrays: bpy.props.BoolProperty(name='PassFieldArrays', default=True) #type: ignore
     m_PassPartialArrays: bpy.props.BoolProperty(name='PassPartialArrays', default=False) #type: ignore
-    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=True) #type: ignore
+    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=False) #type: ignore
     m_SnapToCellWithClosestPoint: bpy.props.BoolProperty(name='SnapToCellWithClosestPoint', default=False) #type: ignore
-    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=True) #type: ignore
+    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=False) #type: ignore
     m_UseImplicitArrays: bpy.props.BoolProperty(name='UseImplicitArrays', default=False) #type: ignore
     m_ValidPointMaskArrayName: bpy.props.StringProperty(name='ValidPointMaskArrayName', default="vtkValidPointMask") #type: ignore
+    m_SnappingRadius: bpy.props.FloatProperty(name='SnappingRadius', default=1e+30) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1.0) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_CategoricalData','m_ComputeTolerance','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_SpatialMatch','m_UseImplicitArrays','m_ValidPointMaskArrayName','m_Tolerance',]
+        return ['m_CategoricalData','m_ComputeTolerance','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_SpatialMatch','m_UseImplicitArrays','m_ValidPointMaskArrayName','m_SnappingRadius','m_Tolerance',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocatorPrototype', 'FindCellStrategy'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'CellLocatorPrototype', 'FindCellStrategy'], []) 
     
 add_class( VTKPProbeFilter )        
 TYPENAMES.append('VTKPProbeFilterType' )
@@ -1278,14 +1281,15 @@ class VTKPResampleWithDataSet(Node, PBVTK_Node):
     m_SnapToCellWithClosestPoint: bpy.props.BoolProperty(name='SnapToCellWithClosestPoint', default=False) #type: ignore
     m_UseBalancedPartitionForPointsLookup: bpy.props.BoolProperty(name='UseBalancedPartitionForPointsLookup', default=False) #type: ignore
     m_UseImplicitArrays: bpy.props.BoolProperty(name='UseImplicitArrays', default=False) #type: ignore
+    m_SnappingRadius: bpy.props.FloatProperty(name='SnappingRadius', default=1e+30) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1.0) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_CategoricalData','m_ComputeTolerance','m_MarkBlankPointsAndCells','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_UseBalancedPartitionForPointsLookup','m_UseImplicitArrays','m_Tolerance',]
+        return ['m_CategoricalData','m_ComputeTolerance','m_MarkBlankPointsAndCells','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_UseBalancedPartitionForPointsLookup','m_UseImplicitArrays','m_SnappingRadius','m_Tolerance',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocatorPrototype'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'CellLocatorPrototype'], []) 
     
 add_class( VTKPResampleWithDataSet )        
 TYPENAMES.append('VTKPResampleWithDataSetType' )
@@ -1297,9 +1301,9 @@ class VTKParallelCoordinatesHistogramRepresentation(Node, PBVTK_Node):
     bl_label  = 'vtkParallelCoordinatesHistogramRepresentation'
     
     m_Selectable: bpy.props.BoolProperty(name='Selectable', default=True) #type: ignore
-    m_ShowOutliers: bpy.props.BoolProperty(name='ShowOutliers', default=True) #type: ignore
-    m_UseCurves: bpy.props.BoolProperty(name='UseCurves', default=True) #type: ignore
-    m_UseHistograms: bpy.props.BoolProperty(name='UseHistograms', default=True) #type: ignore
+    m_ShowOutliers: bpy.props.BoolProperty(name='ShowOutliers', default=False) #type: ignore
+    m_UseCurves: bpy.props.BoolProperty(name='UseCurves', default=False) #type: ignore
+    m_UseHistograms: bpy.props.BoolProperty(name='UseHistograms', default=False) #type: ignore
     m_SelectionArrayName: bpy.props.StringProperty(name='SelectionArrayName', default="") #type: ignore
     m_CurveResolution: bpy.props.IntProperty(name='CurveResolution', default=20) #type: ignore
     m_LabelRenderMode: bpy.props.IntProperty(name='LabelRenderMode', default=0) #type: ignore
@@ -1333,7 +1337,7 @@ class VTKParallelCoordinatesRepresentation(Node, PBVTK_Node):
     bl_label  = 'vtkParallelCoordinatesRepresentation'
     
     m_Selectable: bpy.props.BoolProperty(name='Selectable', default=True) #type: ignore
-    m_UseCurves: bpy.props.BoolProperty(name='UseCurves', default=True) #type: ignore
+    m_UseCurves: bpy.props.BoolProperty(name='UseCurves', default=False) #type: ignore
     m_SelectionArrayName: bpy.props.StringProperty(name='SelectionArrayName', default="") #type: ignore
     m_CurveResolution: bpy.props.IntProperty(name='CurveResolution', default=20) #type: ignore
     m_LabelRenderMode: bpy.props.IntProperty(name='LabelRenderMode', default=0) #type: ignore
@@ -1365,8 +1369,7 @@ class VTKParticlePathFilter(Node, PBVTK_Node):
     e_MeshOverTime_items=[ (x,x,x) for x in ['Different', 'Static', 'LinearTransformation', 'SameTopology']]
     
     m_ComputeVorticity: bpy.props.BoolProperty(name='ComputeVorticity', default=True) #type: ignore
-    m_DisableResetCache: bpy.props.BoolProperty(name='DisableResetCache', default=False) #type: ignore
-    m_EnableParticleWriting: bpy.props.BoolProperty(name='EnableParticleWriting', default=True) #type: ignore
+    m_EnableParticleWriting: bpy.props.BoolProperty(name='EnableParticleWriting', default=False) #type: ignore
     m_ForceSerialExecution: bpy.props.BoolProperty(name='ForceSerialExecution', default=False) #type: ignore
     m_IgnorePipelineTime: bpy.props.BoolProperty(name='IgnorePipelineTime', default=True) #type: ignore
     m_ParticleFileName: bpy.props.StringProperty(name='ParticleFileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1374,15 +1377,13 @@ class VTKParticlePathFilter(Node, PBVTK_Node):
     m_IntegratorType: bpy.props.IntProperty(name='IntegratorType', default=1) #type: ignore
     m_StaticSeeds: bpy.props.IntProperty(name='StaticSeeds', default=0) #type: ignore
     m_RotationScale: bpy.props.FloatProperty(name='RotationScale', default=1.0) #type: ignore
-    m_StartTime: bpy.props.FloatProperty(name='StartTime', default=nan) #type: ignore
     m_TerminalSpeed: bpy.props.FloatProperty(name='TerminalSpeed', default=1e-12) #type: ignore
-    m_TerminationTime: bpy.props.FloatProperty(name='TerminationTime', default=nan) #type: ignore
     e_MeshOverTime: bpy.props.EnumProperty(name='MeshOverTime', default="Different", items=e_MeshOverTime_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ComputeVorticity','m_DisableResetCache','m_EnableParticleWriting','m_ForceSerialExecution','m_IgnorePipelineTime','m_ParticleFileName','m_ForceReinjectionEveryNSteps','m_IntegratorType','m_StaticSeeds','m_RotationScale','m_StartTime','m_TerminalSpeed','m_TerminationTime','e_MeshOverTime',]
+        return ['m_ComputeVorticity','m_EnableParticleWriting','m_ForceSerialExecution','m_IgnorePipelineTime','m_ParticleFileName','m_ForceReinjectionEveryNSteps','m_IntegratorType','m_StaticSeeds','m_RotationScale','m_TerminalSpeed','e_MeshOverTime',]
     def m_connections( self ):
         return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['Integrator', 'ParticleWriter'], []) 
     
@@ -1397,24 +1398,21 @@ class VTKParticleTracer(Node, PBVTK_Node):
     e_MeshOverTime_items=[ (x,x,x) for x in ['Different', 'Static', 'LinearTransformation', 'SameTopology']]
     
     m_ComputeVorticity: bpy.props.BoolProperty(name='ComputeVorticity', default=True) #type: ignore
-    m_DisableResetCache: bpy.props.BoolProperty(name='DisableResetCache', default=False) #type: ignore
-    m_EnableParticleWriting: bpy.props.BoolProperty(name='EnableParticleWriting', default=True) #type: ignore
+    m_EnableParticleWriting: bpy.props.BoolProperty(name='EnableParticleWriting', default=False) #type: ignore
     m_ForceSerialExecution: bpy.props.BoolProperty(name='ForceSerialExecution', default=False) #type: ignore
-    m_IgnorePipelineTime: bpy.props.BoolProperty(name='IgnorePipelineTime', default=True) #type: ignore
+    m_IgnorePipelineTime: bpy.props.BoolProperty(name='IgnorePipelineTime', default=False) #type: ignore
     m_ParticleFileName: bpy.props.StringProperty(name='ParticleFileName', default="", subtype='FILE_PATH') #type: ignore
     m_ForceReinjectionEveryNSteps: bpy.props.IntProperty(name='ForceReinjectionEveryNSteps', default=0) #type: ignore
     m_IntegratorType: bpy.props.IntProperty(name='IntegratorType', default=1) #type: ignore
     m_StaticSeeds: bpy.props.IntProperty(name='StaticSeeds', default=0) #type: ignore
     m_RotationScale: bpy.props.FloatProperty(name='RotationScale', default=1.0) #type: ignore
-    m_StartTime: bpy.props.FloatProperty(name='StartTime', default=nan) #type: ignore
     m_TerminalSpeed: bpy.props.FloatProperty(name='TerminalSpeed', default=1e-12) #type: ignore
-    m_TerminationTime: bpy.props.FloatProperty(name='TerminationTime', default=nan) #type: ignore
     e_MeshOverTime: bpy.props.EnumProperty(name='MeshOverTime', default="Different", items=e_MeshOverTime_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ComputeVorticity','m_DisableResetCache','m_EnableParticleWriting','m_ForceSerialExecution','m_IgnorePipelineTime','m_ParticleFileName','m_ForceReinjectionEveryNSteps','m_IntegratorType','m_StaticSeeds','m_RotationScale','m_StartTime','m_TerminalSpeed','m_TerminationTime','e_MeshOverTime',]
+        return ['m_ComputeVorticity','m_EnableParticleWriting','m_ForceSerialExecution','m_IgnorePipelineTime','m_ParticleFileName','m_ForceReinjectionEveryNSteps','m_IntegratorType','m_StaticSeeds','m_RotationScale','m_TerminalSpeed','e_MeshOverTime',]
     def m_connections( self ):
         return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['Integrator', 'ParticleWriter'], []) 
     
@@ -1481,10 +1479,10 @@ class VTKPolyDataEdgeConnectivityFilter(Node, PBVTK_Node):
     e_ExtractionMode_items=[ (x,x,x) for x in ['PointSeededRegions', 'CellSeededRegions', 'SpecifiedRegions', 'LargestRegion', 'AllRegions', 'ClosestPointRegion', 'LargeRegions']]
     e_RegionGrowing_items=[ (x,x,x) for x in ['LargeRegions', 'SmallRegions']]
     
-    m_BarrierEdges: bpy.props.BoolProperty(name='BarrierEdges', default=True) #type: ignore
-    m_CellRegionAreas: bpy.props.BoolProperty(name='CellRegionAreas', default=True) #type: ignore
+    m_BarrierEdges: bpy.props.BoolProperty(name='BarrierEdges', default=False) #type: ignore
+    m_CellRegionAreas: bpy.props.BoolProperty(name='CellRegionAreas', default=False) #type: ignore
     m_ColorRegions: bpy.props.BoolProperty(name='ColorRegions', default=True) #type: ignore
-    m_ScalarConnectivity: bpy.props.BoolProperty(name='ScalarConnectivity', default=True) #type: ignore
+    m_ScalarConnectivity: bpy.props.BoolProperty(name='ScalarConnectivity', default=False) #type: ignore
     m_LargeRegionThreshold: bpy.props.FloatProperty(name='LargeRegionThreshold', default=0.1) #type: ignore
     e_ExtractionMode: bpy.props.EnumProperty(name='ExtractionMode', default="LargestRegion", items=e_ExtractionMode_items) #type: ignore
     e_RegionGrowing: bpy.props.EnumProperty(name='RegionGrowing', default="LargeRegions", items=e_RegionGrowing_items) #type: ignore
@@ -1508,22 +1506,23 @@ class VTKProbeFilter(Node, PBVTK_Node):
     bl_idname = 'VTKProbeFilterType'
     bl_label  = 'vtkProbeFilter'
     
-    m_CategoricalData: bpy.props.BoolProperty(name='CategoricalData', default=True) #type: ignore
+    m_CategoricalData: bpy.props.BoolProperty(name='CategoricalData', default=False) #type: ignore
     m_ComputeTolerance: bpy.props.BoolProperty(name='ComputeTolerance', default=True) #type: ignore
-    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=True) #type: ignore
+    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=False) #type: ignore
     m_PassFieldArrays: bpy.props.BoolProperty(name='PassFieldArrays', default=True) #type: ignore
-    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=True) #type: ignore
+    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=False) #type: ignore
     m_SnapToCellWithClosestPoint: bpy.props.BoolProperty(name='SnapToCellWithClosestPoint', default=False) #type: ignore
-    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=True) #type: ignore
+    m_SpatialMatch: bpy.props.BoolProperty(name='SpatialMatch', default=False) #type: ignore
     m_ValidPointMaskArrayName: bpy.props.StringProperty(name='ValidPointMaskArrayName', default="vtkValidPointMask") #type: ignore
+    m_SnappingRadius: bpy.props.FloatProperty(name='SnappingRadius', default=1e+30) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1.0) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=9, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=10, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_CategoricalData','m_ComputeTolerance','m_PassCellArrays','m_PassFieldArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_SpatialMatch','m_ValidPointMaskArrayName','m_Tolerance',]
+        return ['m_CategoricalData','m_ComputeTolerance','m_PassCellArrays','m_PassFieldArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_SpatialMatch','m_ValidPointMaskArrayName','m_SnappingRadius','m_Tolerance',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocatorPrototype', 'FindCellStrategy'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'CellLocatorPrototype', 'FindCellStrategy'], []) 
     
 add_class( VTKProbeFilter )        
 TYPENAMES.append('VTKProbeFilterType' )
@@ -1560,7 +1559,7 @@ class VTKProbePolyhedron(Node, PBVTK_Node):
     bl_idname = 'VTKProbePolyhedronType'
     bl_label  = 'vtkProbePolyhedron'
     
-    m_ProbeCellData: bpy.props.BoolProperty(name='ProbeCellData', default=True) #type: ignore
+    m_ProbeCellData: bpy.props.BoolProperty(name='ProbeCellData', default=False) #type: ignore
     m_ProbePointData: bpy.props.BoolProperty(name='ProbePointData', default=True) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -1579,7 +1578,7 @@ class VTKProbeSelectedLocations(Node, PBVTK_Node):
     bl_idname = 'VTKProbeSelectedLocationsType'
     bl_label  = 'vtkProbeSelectedLocations'
     
-    m_PreserveTopology: bpy.props.BoolProperty(name='PreserveTopology', default=True) #type: ignore
+    m_PreserveTopology: bpy.props.BoolProperty(name='PreserveTopology', default=False) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=1, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
@@ -1648,14 +1647,15 @@ class VTKResampleWithDataSet(Node, PBVTK_Node):
     m_SnapToCellWithClosestPoint: bpy.props.BoolProperty(name='SnapToCellWithClosestPoint', default=False) #type: ignore
     m_UseBalancedPartitionForPointsLookup: bpy.props.BoolProperty(name='UseBalancedPartitionForPointsLookup', default=False) #type: ignore
     m_UseImplicitArrays: bpy.props.BoolProperty(name='UseImplicitArrays', default=False) #type: ignore
+    m_SnappingRadius: bpy.props.FloatProperty(name='SnappingRadius', default=1e+30) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=1.0) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=12, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_CategoricalData','m_ComputeTolerance','m_MarkBlankPointsAndCells','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_UseBalancedPartitionForPointsLookup','m_UseImplicitArrays','m_Tolerance',]
+        return ['m_CategoricalData','m_ComputeTolerance','m_MarkBlankPointsAndCells','m_PassCellArrays','m_PassFieldArrays','m_PassPartialArrays','m_PassPointArrays','m_SnapToCellWithClosestPoint','m_UseBalancedPartitionForPointsLookup','m_UseImplicitArrays','m_SnappingRadius','m_Tolerance',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocatorPrototype'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'CellLocatorPrototype'], []) 
     
 add_class( VTKResampleWithDataSet )        
 TYPENAMES.append('VTKResampleWithDataSetType' )
@@ -1672,7 +1672,7 @@ class VTKSPHInterpolator(Node, PBVTK_Node):
     m_PassFieldArrays: bpy.props.BoolProperty(name='PassFieldArrays', default=True) #type: ignore
     m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=True) #type: ignore
     m_PromoteOutputArrays: bpy.props.BoolProperty(name='PromoteOutputArrays', default=True) #type: ignore
-    m_ShepardNormalization: bpy.props.BoolProperty(name='ShepardNormalization', default=True) #type: ignore
+    m_ShepardNormalization: bpy.props.BoolProperty(name='ShepardNormalization', default=False) #type: ignore
     m_CutoffArrayName: bpy.props.StringProperty(name='CutoffArrayName', default="") #type: ignore
     m_DensityArrayName: bpy.props.StringProperty(name='DensityArrayName', default="Rho") #type: ignore
     m_MassArrayName: bpy.props.StringProperty(name='MassArrayName', default="") #type: ignore
@@ -1697,8 +1697,8 @@ class VTKSelectEnclosedPoints(Node, PBVTK_Node):
     bl_idname = 'VTKSelectEnclosedPointsType'
     bl_label  = 'vtkSelectEnclosedPoints'
     
-    m_CheckSurface: bpy.props.BoolProperty(name='CheckSurface', default=True) #type: ignore
-    m_InsideOut: bpy.props.BoolProperty(name='InsideOut', default=True) #type: ignore
+    m_CheckSurface: bpy.props.BoolProperty(name='CheckSurface', default=False) #type: ignore
+    m_InsideOut: bpy.props.BoolProperty(name='InsideOut', default=False) #type: ignore
     m_Tolerance: bpy.props.FloatProperty(name='Tolerance', default=0.0001) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=3, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -1718,9 +1718,9 @@ class VTKSmoothPolyDataFilter(Node, PBVTK_Node):
     bl_label  = 'vtkSmoothPolyDataFilter'
     
     m_BoundarySmoothing: bpy.props.BoolProperty(name='BoundarySmoothing', default=True) #type: ignore
-    m_FeatureEdgeSmoothing: bpy.props.BoolProperty(name='FeatureEdgeSmoothing', default=True) #type: ignore
-    m_GenerateErrorScalars: bpy.props.BoolProperty(name='GenerateErrorScalars', default=True) #type: ignore
-    m_GenerateErrorVectors: bpy.props.BoolProperty(name='GenerateErrorVectors', default=True) #type: ignore
+    m_FeatureEdgeSmoothing: bpy.props.BoolProperty(name='FeatureEdgeSmoothing', default=False) #type: ignore
+    m_GenerateErrorScalars: bpy.props.BoolProperty(name='GenerateErrorScalars', default=False) #type: ignore
+    m_GenerateErrorVectors: bpy.props.BoolProperty(name='GenerateErrorVectors', default=False) #type: ignore
     m_NumberOfIterations: bpy.props.IntProperty(name='NumberOfIterations', default=20) #type: ignore
     m_Convergence: bpy.props.FloatProperty(name='Convergence', default=0.0) #type: ignore
     m_EdgeAngle: bpy.props.FloatProperty(name='EdgeAngle', default=15.0) #type: ignore
@@ -1745,8 +1745,7 @@ class VTKStreaklineFilter(Node, PBVTK_Node):
     e_MeshOverTime_items=[ (x,x,x) for x in ['Different', 'Static', 'LinearTransformation', 'SameTopology']]
     
     m_ComputeVorticity: bpy.props.BoolProperty(name='ComputeVorticity', default=True) #type: ignore
-    m_DisableResetCache: bpy.props.BoolProperty(name='DisableResetCache', default=False) #type: ignore
-    m_EnableParticleWriting: bpy.props.BoolProperty(name='EnableParticleWriting', default=True) #type: ignore
+    m_EnableParticleWriting: bpy.props.BoolProperty(name='EnableParticleWriting', default=False) #type: ignore
     m_ForceSerialExecution: bpy.props.BoolProperty(name='ForceSerialExecution', default=False) #type: ignore
     m_IgnorePipelineTime: bpy.props.BoolProperty(name='IgnorePipelineTime', default=True) #type: ignore
     m_ParticleFileName: bpy.props.StringProperty(name='ParticleFileName', default="", subtype='FILE_PATH') #type: ignore
@@ -1754,15 +1753,13 @@ class VTKStreaklineFilter(Node, PBVTK_Node):
     m_IntegratorType: bpy.props.IntProperty(name='IntegratorType', default=1) #type: ignore
     m_StaticSeeds: bpy.props.IntProperty(name='StaticSeeds', default=0) #type: ignore
     m_RotationScale: bpy.props.FloatProperty(name='RotationScale', default=1.0) #type: ignore
-    m_StartTime: bpy.props.FloatProperty(name='StartTime', default=nan) #type: ignore
     m_TerminalSpeed: bpy.props.FloatProperty(name='TerminalSpeed', default=1e-12) #type: ignore
-    m_TerminationTime: bpy.props.FloatProperty(name='TerminationTime', default=nan) #type: ignore
     e_MeshOverTime: bpy.props.EnumProperty(name='MeshOverTime', default="Different", items=e_MeshOverTime_items) #type: ignore
     
-    b_properties: bpy.props.BoolVectorProperty(name="", size=14, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+    b_properties: bpy.props.BoolVectorProperty(name="", size=11, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
 
     def m_properties( self ):
-        return ['m_ComputeVorticity','m_DisableResetCache','m_EnableParticleWriting','m_ForceSerialExecution','m_IgnorePipelineTime','m_ParticleFileName','m_ForceReinjectionEveryNSteps','m_IntegratorType','m_StaticSeeds','m_RotationScale','m_StartTime','m_TerminalSpeed','m_TerminationTime','e_MeshOverTime',]
+        return ['m_ComputeVorticity','m_EnableParticleWriting','m_ForceSerialExecution','m_IgnorePipelineTime','m_ParticleFileName','m_ForceReinjectionEveryNSteps','m_IntegratorType','m_StaticSeeds','m_RotationScale','m_TerminalSpeed','e_MeshOverTime',]
     def m_connections( self ):
         return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['Integrator', 'ParticleWriter'], []) 
     
@@ -1800,7 +1797,7 @@ class VTKStreamSurface(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_ComputeVorticity','m_ForceSerialExecution','m_SurfaceStreamlines','m_UseIterativeSeeding','m_UseLocalSeedSource','m_IntegrationStepUnit','m_MaximumNumberOfSteps','m_InitialIntegrationStep','m_MaximumError','m_MaximumIntegrationStep','m_MaximumPropagation','m_MinimumIntegrationStep','m_RotationScale','m_TerminalSpeed','e_IntegrationDirection','e_IntegratorType','m_StartPosition',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['Integrator'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'Integrator'], []) 
     
 add_class( VTKStreamSurface )        
 TYPENAMES.append('VTKStreamSurfaceType' )
@@ -1835,7 +1832,7 @@ class VTKStreamTracer(Node, PBVTK_Node):
     def m_properties( self ):
         return ['m_ComputeVorticity','m_ForceSerialExecution','m_SurfaceStreamlines','m_UseLocalSeedSource','m_IntegrationStepUnit','m_MaximumNumberOfSteps','m_InitialIntegrationStep','m_MaximumError','m_MaximumIntegrationStep','m_MaximumPropagation','m_MinimumIntegrationStep','m_RotationScale','m_TerminalSpeed','e_IntegrationDirection','e_IntegratorType','m_StartPosition',]
     def m_connections( self ):
-        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['Integrator'], []) 
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], ['CellLocator', 'Integrator'], []) 
     
 add_class( VTKStreamTracer )        
 TYPENAMES.append('VTKStreamTracerType' )
@@ -1846,7 +1843,7 @@ class VTKSubPixelPositionEdgels(Node, PBVTK_Node):
     bl_idname = 'VTKSubPixelPositionEdgelsType'
     bl_label  = 'vtkSubPixelPositionEdgels'
     
-    m_TargetFlag: bpy.props.BoolProperty(name='TargetFlag', default=True) #type: ignore
+    m_TargetFlag: bpy.props.BoolProperty(name='TargetFlag', default=False) #type: ignore
     m_TargetValue: bpy.props.FloatProperty(name='TargetValue', default=0.0) #type: ignore
     
     b_properties: bpy.props.BoolVectorProperty(name="", size=2, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
@@ -1858,6 +1855,23 @@ class VTKSubPixelPositionEdgels(Node, PBVTK_Node):
     
 add_class( VTKSubPixelPositionEdgels )        
 TYPENAMES.append('VTKSubPixelPositionEdgelsType' )
+
+#--------------------------------------------------------------
+class VTKSumTables(Node, PBVTK_Node):
+
+    bl_idname = 'VTKSumTablesType'
+    bl_label  = 'vtkSumTables'
+    
+    
+    b_properties: bpy.props.BoolVectorProperty(name="", size=1, get=PBVTK_Node.get_b, set=PBVTK_Node.set_b) #type: ignore
+
+    def m_properties( self ):
+        return []
+    def m_connections( self ):
+        return (['VTK Input 0', 'VTK Input 1'], ['VTK Output'], [], []) 
+    
+add_class( VTKSumTables )        
+TYPENAMES.append('VTKSumTablesType' )
 
 #--------------------------------------------------------------
 class VTKSynchronizeTimeFilter(Node, PBVTK_Node):
@@ -1884,12 +1898,12 @@ class VTKTensorGlyph(Node, PBVTK_Node):
     bl_label  = 'vtkTensorGlyph'
     e_ColorMode_items=[ (x,x,x) for x in ['Scalars', 'Eigenvalues']]
     
-    m_ClampScaling: bpy.props.BoolProperty(name='ClampScaling', default=True) #type: ignore
+    m_ClampScaling: bpy.props.BoolProperty(name='ClampScaling', default=False) #type: ignore
     m_ColorGlyphs: bpy.props.BoolProperty(name='ColorGlyphs', default=True) #type: ignore
     m_ExtractEigenvalues: bpy.props.BoolProperty(name='ExtractEigenvalues', default=True) #type: ignore
     m_Scaling: bpy.props.BoolProperty(name='Scaling', default=True) #type: ignore
-    m_Symmetric: bpy.props.BoolProperty(name='Symmetric', default=True) #type: ignore
-    m_ThreeGlyphs: bpy.props.BoolProperty(name='ThreeGlyphs', default=True) #type: ignore
+    m_Symmetric: bpy.props.BoolProperty(name='Symmetric', default=False) #type: ignore
+    m_ThreeGlyphs: bpy.props.BoolProperty(name='ThreeGlyphs', default=False) #type: ignore
     m_Length: bpy.props.FloatProperty(name='Length', default=1.0) #type: ignore
     m_MaxScaleFactor: bpy.props.FloatProperty(name='MaxScaleFactor', default=100.0) #type: ignore
     m_ScaleFactor: bpy.props.FloatProperty(name='ScaleFactor', default=1.0) #type: ignore
@@ -1954,9 +1968,9 @@ class VTKmProbe(Node, PBVTK_Node):
     bl_idname = 'VTKmProbeType'
     bl_label  = 'vtkmProbe'
     
-    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=True) #type: ignore
+    m_PassCellArrays: bpy.props.BoolProperty(name='PassCellArrays', default=False) #type: ignore
     m_PassFieldArrays: bpy.props.BoolProperty(name='PassFieldArrays', default=True) #type: ignore
-    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=True) #type: ignore
+    m_PassPointArrays: bpy.props.BoolProperty(name='PassPointArrays', default=False) #type: ignore
     m_ValidCellMaskArrayName: bpy.props.StringProperty(name='ValidCellMaskArrayName', default="vtkValidCellMask") #type: ignore
     m_ValidPointMaskArrayName: bpy.props.StringProperty(name='ValidPointMaskArrayName', default="vtkValidPointMask") #type: ignore
     

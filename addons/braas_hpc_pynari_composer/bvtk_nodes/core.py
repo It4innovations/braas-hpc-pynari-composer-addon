@@ -16,31 +16,150 @@ import bpy
 from bpy.types import NodeTree, Node, NodeSocket
 from nodeitems_utils import NodeCategory, NodeItem
 import nodeitems_utils
-import os
-import vtk
-import functools  # for decorators
+# Note: 'vtk' is not imported here on purpose. The nodes only generate Python code
+# (executed outside Blender), so the add-on works without VTK installed in Blender.
+from .. import utility  # generated-code helpers (identifiers, comments)
+from ..codegen import Code
 
-from math import nan
-
-# from . import b_properties  # Boolean properties
-
-# b_path = b_properties.__file__  # Boolean properties config file path
-# from .cache import BVTKCache
-
-ENUM_ICON = "DOT"  # Default icon for enumeration lists
-debug_mode = False  # Set true to see more information in nodes
 
 # -----------------------------------------------------------------------------
-# PBVTK_NodeTree
+# PBVTK_NodeTree: the VTK editor
+#
+# VTK nodes live in their own node tree type, so they are not listed among the
+# PYNARI nodes. A "VTK Tree" node in a PYNARI Composer tree references such a
+# tree; the tree's interface (Group Input / Group Output sockets) becomes the
+# inputs and outputs of that node (see ..vtk_tree).
 # -----------------------------------------------------------------------------
 
+VTK_TREE_IDNAME = "PYNARIVTKNodeTree"
 
-# class PBVTK_NodeTree(NodeTree):
-#     """PBVTK Node Tree"""
+# Socket types that can be used in the interface of a VTK tree
+INTERFACE_SOCKET_TYPES = ("PYNARINumpyArraySocket", "PBVTK_NodeSocketType")
 
-#     bl_idname = "PYNARIComposerNodeTree"
-#     bl_label = "PBVTK Node Tree"
-#     bl_icon = "COLOR_BLUE"
+# VTK classes whose input port takes several connections (AddInputConnection)
+REPEATABLE_INPUTS = {
+    "vtkAppendPolyData", "vtkAppendFilter", "vtkAppendDataSets", "vtkImageAppend",
+    "vtkImageAppendComponents", "vtkMultiBlockDataGroupFilter", "vtkGroupDataSetsFilter",
+    "vtkAppendCompositeDataLeaves", "vtkAppendSelection",
+}
+
+
+class PBVTK_NodeTree(NodeTree):
+    """VTK pipeline, used by the VTK Tree node of the PYNARI Composer"""
+
+    bl_idname = VTK_TREE_IDNAME
+    bl_label = "PYNARI VTK"
+    bl_icon = "MESH_DATA"
+    bl_use_group_interface = True
+
+    @classmethod
+    def valid_socket_type(cls, idname):
+        return idname in INTERFACE_SOCKET_TYPES
+
+    def update(self):
+        self._sync_users()
+
+    def interface_update(self, context):
+        self._sync_users()
+
+    def _sync_users(self):
+        """Update the sockets of the VTK Tree nodes that use this tree"""
+        from .. import vtk_tree
+        vtk_tree.sync_tree_users(self)
+
+
+# Prefix of generated variable names. The VTK Tree node sets it while it
+# generates the code of its tree, so that the same tree can be used by
+# several nodes and its names do not clash with PYNARI node names.
+_var_prefix = ""
+
+
+class var_prefix:
+    """Context manager that sets the prefix of generated variable names"""
+
+    def __init__(self, prefix):
+        self.prefix = prefix
+
+    def __enter__(self):
+        global _var_prefix
+        self.saved = _var_prefix
+        _var_prefix = self.prefix
+
+    def __exit__(self, *args):
+        global _var_prefix
+        _var_prefix = self.saved
+
+
+def group_input_var(identifier):
+    """Variable that holds the value of a VTK tree input socket"""
+    return f"{_var_prefix}group_input_{utility.str_to_var_name(identifier)}"
+
+
+def resolve_link_source(socket):
+    """Return (node, socket) that feeds an input socket, skipping reroutes"""
+    sources = utility.link_sources(socket)
+    return sources[0] if sources else (None, None)
+
+
+# Values of VTK sockets in the generated code:
+# - "VTK Output N" of an algorithm: its output port, var.GetOutputPort(N)
+#   (used with SetInputConnection),
+# - "self" of other VTK objects (implicit functions, transforms, ...): the
+#   object itself (used with Set<Name>(object) of the extra inputs),
+# - Group Input of a VTK tree: the value passed in by the VTK Tree node, one
+#   of the two above.
+
+def output_port_index(socket):
+    """Port number of a VTK output socket ("VTK Output 1" -> 1)"""
+    if socket.node.bl_idname == "NodeGroupInput":
+        return 0
+    name = socket.name
+    if name.startswith("VTK Output ") and name[11:].isdigit():
+        return int(name[11:])
+    return 0
+
+
+def is_port_socket(socket):
+    """True for the output port sockets of VTK algorithms"""
+    return socket.name.startswith("VTK Output")
+
+
+def is_algorithm(node):
+    """True for VTK algorithms (nodes with input or output ports); implicit
+    functions, transforms and other VTK objects have only the 'self' output"""
+    if not hasattr(node, "m_connections"):
+        return False
+    inputs, outputs, extra_inputs, extra_outputs = node.m_connections()
+    return bool(inputs or outputs)
+
+
+def source_var(node, socket):
+    """Expression of the value produced by an output socket.
+
+    VTK port sockets give the output port, the 'self' socket gives the VTK
+    object; other sockets carry the variable named after the socket. Group
+    Input sockets carry the value passed in by the VTK Tree node.
+    """
+    if node.bl_idname == "NodeGroupInput":
+        return group_input_var(socket.identifier)
+    if socket.bl_idname == "PBVTK_NodeSocketType":
+        var = node.get_var_name()
+        if not is_port_socket(socket):
+            return var
+        port = output_port_index(socket)
+        return f"{var}.GetOutputPort({port})" if port else f"{var}.GetOutputPort()"
+    return node.get_var_name(socket.name)
+
+
+def object_var(node, socket):
+    """Expression of a VTK object for Set<Name>() of an extra input: the 'self'
+    object, or the data object of an output port"""
+    if node.bl_idname == "NodeGroupInput":
+        return group_input_var(socket.identifier)
+    var = node.get_var_name()
+    if is_port_socket(socket):
+        return f"{var}.GetOutputDataObject({output_port_index(socket)})"
+    return var
 
 
 # -----------------------------------------------------------------------------
@@ -65,200 +184,83 @@ class PBVTK_NodeSocket(NodeSocket):
         layout.label(text=txt)
 
     def draw_color(self, context, node):
-        return self.is_valid_color(0.4, 1.0, 0.216, 1.0)    
+        return self.is_valid_color(0.4, 1.0, 0.216, 1.0)
 
-# -----------------------------------------------------------------------------
-# Custom Code decorators
-# -----------------------------------------------------------------------------
-
-
-# def show_custom_code(func):
-#     """Decorator to show custom code in nodes. Used in draw_buttons()."""
-
-#     @functools.wraps(func)
-#     def show_custom_code_wrapper(self, context, layout):
-#         # Call function first
-#         value = func(self, context, layout)
-#         # Then show Custom Code
-#         row = layout.row()
-#         if self.expanded:
-#             row.label(text="Custom Code:")
-#         elif len(self.custom_code) > 0:
-#             pseudo_code = self.custom_code[: self.custom_code.find("(")]
-#             row.label(text="Custom Code: " + pseudo_code + "...")
-#         else:
-#             row.label(text="Custom Code: None")
-#         # Expand button
-#         # TODO: Make proper expandable menu with triangle icon and text
-#         row.prop(
-#             self,
-#             "expanded",
-#             icon="HIDE_OFF" if self.expanded else "HIDE_ON",
-#             icon_only=True,
-#             emboss=False,
-#             expand=True,
-#         )
-
-#         if self.expanded:
-#             col = layout.column(align=True)
-#             row = col.row()
-#             # Only show edit and save buttons in node if cache is up-to-date,
-#             # otherwise get_tree() fails for the operator.
-#             if self.get_vtk_obj():
-#                 op = row.operator(
-#                     "node.bvtk_custom_code_edit", text="Edit", icon="TEXT"
-#                 )
-#                 op.node_id = self.node_id  # Set node id in operator
-#                 op = row.operator(
-#                     "node.bvtk_custom_code_save", text="Save", icon="FILE_TICK"
-#                 )
-#                 op.node_id = self.node_id  # Set node id in operator
-#             if len(self.custom_code) > 0:
-#                 box = layout.box()
-#                 col = box.column()
-#                 for text in self.custom_code.splitlines():
-#                     row = col.row()
-#                     row.label(text=text)
-#         return value
-
-#     return show_custom_code_wrapper
-
-
-# def run_custom_code(func):
-#     """Decorator to run custom code. Used in apply_properties()."""
-
-#     @functools.wraps(func)
-#     def run_custom_code_wrapper(self):
-#         # Run optional validation routine, which can update values in
-#         # node before running the actual function.
-#         if hasattr(self, "validate_and_update_values_special"):
-#             value = self.validate_and_update_values_special()
-#             if value:
-#                 self.ui_message = value
-#                 return "error"
-
-#         # Call the actual function
-#         value = func(self)
-
-#         # Then run Custom Code
-#         vtk_obj = self.get_vtk_obj()
-#         if vtk_obj and len(self.custom_code) > 0:
-#             for x in self.custom_code.splitlines():
-#                 if x.startswith("#"):
-#                     continue
-#                 cmd = "vtk_obj." + x
-#                 l.debug("%s run %r" % (self.name, cmd))
-#                 # TODO: Error handling
-#                 exec(cmd, globals(), locals())
-
-#         # Call custom apply function if such is specified (special
-#         # node). Otherwise call Update(), but only if setting of
-#         # properties was succesful.
-#         if hasattr(self, "apply_properties_special"):
-#             value = self.apply_properties_special()
-#         else:
-#             if hasattr(vtk_obj, "Update") and value == "up-to-date":
-#                 try:
-#                     vtk_obj.Update()
-#                 except:
-#                     self.ui_message = "Failed to run Update() for VTK object"
-#                     value = "error"
-#         return value
-
-#     return run_custom_code_wrapper
-
+    @classmethod
+    def draw_color_simple(cls):
+        # Color of the socket in the interface (Group tab) of a VTK tree
+        return (0.4, 1.0, 0.216, 1.0)
 
 # -----------------------------------------------------------------------------
 # base class for all PBVTK_Nodes
 #
-# General implementation for VTK nodes below. Special nodes may
-# need to provide own versions of following methods:
-# - m_properties() - names of node properties
-# - m_connections() - names of node connections
-# - init_special() - special function to run when node is created
-# - draw_buttons_special() - special node UI contents
-# - init_vtk() - creation and initialization of VTK object
-# - apply_inputs() - update input connections to VTK object
-# - validate_and_update_values_special() - optional node value
-#       validation and update routine
-# - apply_properties_special() - special function to run for setting
-#       properties and update VTK object for special nodes
-# - get_vtk_output_object_special() - special function to provide
-#       VTK output object for special nodes
+# The nodes generate Python code (generate_code()); VTK runs only in the
+# generated script. The generated node classes (gen_VTK*.py) provide:
+# - m_properties() - names of node properties (m_X: SetX(), e_X: SetXToY())
+# - m_connections() - names of input/output sockets and extra inputs/outputs
+# Special nodes may also provide draw_buttons_special() for their UI.
 # -----------------------------------------------------------------------------
 
 
 class PBVTK_Node:
     """Base class for VTK nodes and special nodes"""
 
-    node_id: bpy.props.IntProperty(
-        name="Node ID Number",
-        description="Node ID Number for mapping VTK objects in PBVTKCache",
-        default=0,
-    ) # type: ignore
-    connected_input_names: bpy.props.StringProperty(
-        name="Names of Connected Input Nodes",
-        description="Names of connected input nodes, used for triggering status change in update()",
-        default="",
-    ) # type: ignore
-    # ui_message: bpy.props.StringProperty(
-    #     name="Result Message",
-    #     description="Latest Result Message from Node Update, Information for User",
-    #     default="",
-    # ) # type: ignore
-    # vtk_status: bpy.props.EnumProperty(
-    #     name="VTK Status",
-    #     description="Status of PBVTK node",
-    #     items={
-    #         # No status information. This should never be a state for
-    #         # nodes that are initialized and work correctly.
-    #         ("none", "none", "none", 0),
-    #         # VTK object exists but no values / commands for it has been run yet.
-    #         # This is state reserved for a possible future where running only
-    #         # initialization without updating is required.
-    #         ("initialized", "initialized", "initialized", 1),
-    #         # Setting a value/running a command has failed, execution has been stopped
-    #         ("error", "error", "error", 2),
-    #         # A change has been made to an upstream node, may need to update
-    #         ("upstream-changed", "upstream-changed", "upstream-changed", 3),
-    #         # A change has been made to this node, may need to run update
-    #         ("out-of-date", "out-of-date", "out-of-date", 4),
-    #         # Input node(s) are running an update.
-    #         # Reserved for modal operators that visualize node tree updates.
-    #         ("waiting-for-upstream", "waiting-for-upstream", "waiting-for-upstream", 5),
-    #         # Setting values / running commands for this node
-    #         ("updating", "updating", "updating", 6),
-    #         # Successfully finished running update commands for this node
-    #         ("up-to-date", "up-to-date", "up-to-date", 7),
-    #     },
-    #     default="none",
-    # ) # type: ignore
-    # custom_code: bpy.props.StringProperty(
-    #     name="Custom Code",
-    #     description="Custom Python Code to Run for This Node's VTK Object",
-    #     default="",
-    #     maxlen=0,
-    # ) # type: ignore
-    # expanded: bpy.props.BoolProperty(
-    #     name="Show Code",
-    #     description="Boolean to Show/Hide Custom Code Panel",
-    #     default=False,
-    # ) # type: ignore
-
     @classmethod
     def poll(cls, ntree):
-        return ntree.bl_idname == "PYNARIComposerNodeTree"
-    
+        # VTK nodes are added only in the VTK editor (PYNARI VTK tree)
+        return ntree.bl_idname == VTK_TREE_IDNAME
+
     def get_var_name(self, postfix=""):
         """Get the variable name for this node's output.
-        This follows the pattern used in PYNARIComposerNode.
+        This follows the pattern used in PYNARIComposerNode; inside a VTK
+        Tree node the names get the prefix of that node (see var_prefix).
         """
-        from .. import utility
         if len(postfix) > 0:
-            return f"{utility.str_to_var_name(self.name)}_{utility.str_to_var_name(postfix)}"
-        
-        return utility.str_to_var_name(self.name)
+            return utility.safe_var_name(f"{_var_prefix}{utility.str_to_var_name(self.name)}_{utility.str_to_var_name(postfix)}")
+
+        return utility.safe_var_name(f"{_var_prefix}{utility.str_to_var_name(self.name)}")
+
+    def get_output_var(self, socket):
+        """Expression of the value of an output socket (see source_var())"""
+        return source_var(self, socket)
+
+    def get_input_source(self, input_socket_name="VTK Input"):
+        """Return (node, socket) connected to the named input socket"""
+        socket = self.inputs.get(input_socket_name)
+        if socket is None:
+            return None, None
+        return resolve_link_source(socket)
+
+    def get_input_data(self, input_socket_name="VTK Input"):
+        """Return (code lines that update the input, expression of its data
+        object), or (None, None) when the input is not connected"""
+        node, socket = self.get_input_source(input_socket_name)
+        if node is None:
+            return None, None
+        if node.bl_idname == "NodeGroupInput":
+            # Output port passed in by the VTK Tree node
+            port = group_input_var(socket.identifier)
+            return ([f"{port}.GetProducer().Update()"],
+                    f"{port}.GetProducer().GetOutputDataObject({port}.GetIndex())")
+        var = node.get_var_name()
+        port = output_port_index(socket)
+        data = f"{var}.GetOutputDataObject({port})" if port else f"{var}.GetOutput()"
+        return [f"{var}.Update()"], data
     
+    def converter_code(self, title, function, outputs):
+        """Code of a converter node: update the input, then
+        outputs = function(data object) (templates/nodes/<function>.py)"""
+        code = Code()
+        code.comment(f"Label: {self.label or self.name}")
+        update_input, output_data = self.get_input_data("VTK Input")
+        if output_data is None:
+            code.line("# No input connected")
+            return code
+        code.line(f"# {title}")
+        code.extend(update_input)
+        code.call(function, outputs, output_data)
+        return code
+
     def generate_code(self, auto_gen_enabled=False):
         """Generate Python code for this node.
         This method should be overridden in child classes.
@@ -267,7 +269,7 @@ class PBVTK_Node:
         Default implementation generates basic VTK object creation and property setting.
         """
         code = []
-        code.append(f"# Label: {self.label if hasattr(self, 'label') and self.label else self.name}")
+        code.append(f"# Label: {utility.py_comment(self.label if hasattr(self, 'label') and self.label else self.name)}")
         
         var_name = self.get_var_name()
         vtk_class_name = self.bl_label if hasattr(self, 'bl_label') else self.__class__.__name__
@@ -275,17 +277,27 @@ class PBVTK_Node:
         # Create VTK object
         code.append(f"# VTK Node: {vtk_class_name}")
         if not auto_gen_enabled:
-            # code.append(f"import vtk")
             code.append(f"{var_name} = vtk.{vtk_class_name}()")
         
-        # Set input connections
+        # Set input connections ("VTK Input N" is input port N, "VTK Output N" is output port N)
         if hasattr(self, 'm_connections'):
             inputs, outputs, extra_inputs, extra_outputs = self.m_connections()
             for i, input_socket_name in enumerate(inputs):
-                input_node, from_socket_name = self.get_input_node_and_socketname(input_socket_name)
-                if input_node:
-                    input_var_name = input_node.get_var_name()
-                    code.append(f"{var_name}.SetInputConnection({input_var_name}.GetOutputPort())")
+                socket_in = self.inputs.get(input_socket_name)
+                # Repeatable ports (REPEATABLE_INPUTS) take several links: AddInputConnection()
+                for k, (node, socket) in enumerate(utility.link_sources(socket_in) if socket_in else []):
+                    output_port = source_var(node, socket)
+                    if k > 0:
+                        code.append(f"{var_name}.AddInputConnection({i}, {output_port})")
+                    elif len(inputs) > 1:
+                        code.append(f"{var_name}.SetInputConnection({i}, {output_port})")
+                    else:
+                        code.append(f"{var_name}.SetInputConnection({output_port})")
+            # Extra inputs take VTK objects: SetClipFunction(plane), SetTransform(t), ...
+            for input_socket_name in extra_inputs:
+                node, socket = self.get_input_source(input_socket_name)
+                if node is not None:
+                    code.append(f"{var_name}.Set{input_socket_name}({object_var(node, socket)})")
         
         # Set properties from m_properties
         if hasattr(self, 'm_properties') and hasattr(self, 'b_properties'):
@@ -299,8 +311,12 @@ class PBVTK_Node:
                     
                     # SetXFileName(Y) only if attribute is a string
                     if "FileName" in prop_name and isinstance(inputval, str):
-                        value = os.path.realpath(bpy.path.abspath(inputval))
-                        code.append(f"{var_name}.Set{prop_name[2:]}(r'{value}')")
+                        # Only paths relative to the .blend file ("//") are made
+                        # absolute; others are kept as they are, e.g. paths on
+                        # the cluster where the generated script runs
+                        value = bpy.path.abspath(inputval)
+                        # repr() gives an escaped literal (quotes/backslashes in the path are safe)
+                        code.append(f"{var_name}.Set{prop_name[2:]}({repr(value)})")
                     # SetXToY()
                     elif prop_name.startswith("e_"):
                         code.append(f"{var_name}.Set{prop_name[2:]}To{inputval}()")
@@ -315,68 +331,13 @@ class PBVTK_Node:
                         # Get the property value
                         code.append(f"{var_name}.Set{prop_name[2:]}({repr(inputval)})")
         
-        # Add custom code if present
-        if hasattr(self, 'custom_code') and len(self.custom_code) > 0:
-            code.append(f"# Custom Code")
-            for line in self.custom_code.splitlines():
-                if not line.startswith("#"):
-                    code.append(f"{var_name}.{line}")
-        
-        # Call Update() if available and not in auto-gen mode
-        #if not auto_gen_enabled:
-        code.append(f"{var_name}.Update()")
-        
+
+        # Run the algorithm (other VTK objects, e.g. vtkPlane, have no Update())
+        if is_algorithm(self):
+            code.append(f"{var_name}.Update()")
+
         return code
     
-    def auto_generate_node_code(self, context):
-        """Callback to auto-generate code when properties change"""
-        # Get the node tree
-        if not hasattr(self, 'id_data'):
-            return
-        
-        tree = self.id_data
-        if not tree or not hasattr(tree, 'auto_generate_code'):
-            return
-        
-        # Only proceed if auto-generate is enabled and this node is active
-        if not tree.auto_generate_code:
-            return
-        
-        # Check if this node is the active node in any node editor
-        for area in context.screen.areas:
-            if area.type == 'NODE_EDITOR':
-                for space in area.spaces:
-                    if space.type == 'NODE_EDITOR' and space.tree_type == 'PYNARIComposerNodeTree':
-                        if space.edit_tree == tree and space.edit_tree.nodes.active == self:
-                            node = self
-
-                            # Generate code for the selected node
-                            code_lines = []
-                            # code_lines.append("import pynari")
-                            # code_lines.append("")
-                            code_lines.append(f"# Code for node: {node.name} ({node.bl_idname})")
-                            code_lines.append("")
-                            
-                            try:
-                                node_code = node.generate_code(auto_gen_enabled=True)
-                                code_lines.extend(node_code)
-                            except Exception as e:
-                                self.report({'ERROR'}, f"Error generating code: {str(e)}")
-                                return {'CANCELLED'}
-                            
-                            code = "\n".join(code_lines)
-                            
-                            # Create or get text block
-                            text_name = f"{tree.name}_code_node.py"
-                            if text_name in bpy.data.texts:
-                                text = bpy.data.texts[text_name]
-                                text.clear()
-                            else:
-                                text = bpy.data.texts.new(text_name)
-                            
-                            text.write(code)                            
-
-                            return    
 
     def m_properties(self):
         """Return list of node specific property names.
@@ -391,101 +352,31 @@ class PBVTK_Node:
         """
         return ([], [], [], [])
 
-    # def get_input_socket_names(self):
-    #     """Return input socket names from m_connections.
-    #     """
-    #     m_connections = self.m_connections()
-    #     return m_connections[0]
-
-    # def get_output_socket_names(self):
-    #     """Return output socket names from m_connections.
-    #     """
-    #     m_connections = self.m_connections()
-    #     return m_connections[1]
 
     def init(self, context):
         """Create and initialize a new PBVTK node.
         """
         # Node properties
         self.width = 200
-        # self.use_custom_color = True
-        # self.color = 0.5, 0.5, 0.5
 
         # Create sockets to node
         inputs, outputs, extra_inputs, extra_outputs = self.m_connections()
         inputs.extend(extra_inputs)
         outputs.extend(extra_outputs)
         for x in inputs:
-            self.inputs.new("PBVTK_NodeSocketType", x)
+            socket = self.inputs.new("PBVTK_NodeSocketType", x)
+            if self.bl_label in REPEATABLE_INPUTS and x.startswith("VTK Input"):
+                socket.link_limit = 4095
         for x in outputs:
             self.outputs.new("PBVTK_NodeSocketType", x)
 
-        # if hasattr(self, "init_special"):
-        #     self.init_special(context)
 
-    # def set_vtk_status(self, new_status="none"):
-    #     """Set node's VTK status to new status value and change node color.
-    #     Note: Does not trigger any updates.
-    #     """
-
-    #     def status_to_color(vtk_status="none"):
-    #         """Return color for argument VTK status"""
-    #         colors = {
-    #             "none": (0.1, 0.1, 0.1),
-    #             "initialized": (0.5, 0.5, 0.5),
-    #             "error": (0.6, 0.1, 0.1),
-    #             "upstream-changed": (0.6, 0.5, 0),
-    #             "out-of-date": (0.3, 0.5, 0.1),
-    #             "waiting-for-upstream": (0.1, 0.6, 0.6),
-    #             "updating": (0.1, 0.1, 0.6),
-    #             "up-to-date": (0.3, 0.3, 0.3),
-    #         }
-    #         return colors[vtk_status]
-
-    #     self.vtk_status = new_status
-    #     self.color = status_to_color(new_status)
-
-    # def init_vtk(self):
-    #     """Initialize and return a VTK object for the node.
-    #     This is a general implementation for VTK nodes.
-    #     Special nodes need to implement their own initialization.
-    #     If special node has no VTK objects, it's OK to return None.
-    #     """
-    #     vtk_class = getattr(vtk, self.bl_label, None)
-    #     if vtk_class is None:
-    #         raise Exception("Bad VTK class name " + self.bl_label)
-    #     vtk_obj = vtk_class()
-    #     if not vtk_obj:
-    #         raise Exception("Could not create " + self.bl_label)
-    #     self.set_vtk_status("initialized")
-    #     l.debug("Init VTK done for node: %s, id #%d" % (self.name, self.node_id))
-    #     return vtk_obj
-
-    # def free(self):
-    #     """Clean up node information upon node removal.
-    #     """
-    #     # PBVTKCache removed - no cleanup needed
-    #     pass
-
-    # @show_custom_code
     def draw_buttons(self, context, layout):
         """Show properties in the node. General implementation for both VTK
         and special nodes. Special nodes may provide draw_buttons_special()
         to show custom content in node.
         """
 
-        # # Show node ID number and status in debug mode
-        # global debug_mode
-        # if debug_mode:
-        #     row = layout.row()
-        #     row.label(text="node_id #%d: %r" % (self.node_id, str(self.vtk_status)))
-
-        # # Show message if any
-        # if len(self.ui_message) > 0:
-        #     box = layout.box()
-        #     for line in self.ui_message.split("\n"):
-        #         row = box.row()
-        #         row.label(text=line)
 
         # Main content
         if hasattr(self, "draw_buttons_special"):
@@ -497,257 +388,6 @@ class PBVTK_Node:
                 if not hasattr(self, "b_properties") or self.b_properties[i]:
                     layout.prop(self, m_properties[i])
 
-        #     # Write button for writer nodes
-        #     if self.bl_idname.endswith("WriterType"):
-        #         layout.operator("node.bvtk_node_write").node_path = node_path(self)
-
-        # # Update button is shown when there is something to update
-        # if self.vtk_status != "up-to-date":
-        #     row = layout.row()
-        #     row.operator("node.bvtk_node_update").node_path = node_path(self)
-
-        # pass
-
-    # @run_custom_code
-    # def apply_properties(self):
-    #     """Set properties from node to VTK object, and update the VTK object.
-    #     Return appropriate vtk_status according to success of update.
-    #     General implementation for both VTK and special nodes.
-    #     """
-
-    #     # Do nothing if inputs are not connected
-    #     namelist = [
-    #         link.to_socket.name for socket in self.inputs for link in socket.links
-    #     ]
-    #     missing_inputs = ""
-    #     for input in self.get_input_socket_names():
-    #         # Only require connections named "VTK Input" are connected
-    #         if not input.startswith("VTK Input"):
-    #             continue
-    #         if input not in namelist:
-    #             missing_inputs += input + " "
-    #     if len(missing_inputs) > 0:
-    #         self.ui_message = "Missing input connection(s): " + missing_inputs
-    #         return "error"
-
-    #     # Stop here if there is a custom apply routine, meaning this is a special node
-    #     if hasattr(self, "apply_properties_special"):
-    #         return "up-to-date"
-
-    #     # Require an object exists in cache
-    #     vtk_obj = self.get_vtk_obj()
-    #     if not vtk_obj:
-    #         self.ui_message = "Internal Error: No VTK object found in cache"
-    #         return "error"
-
-    #     m_properties = self.m_properties()
-    #     for x in [
-    #         m_properties[i] for i in range(len(m_properties)) if self.b_properties[i]
-    #     ]:
-    #         # Skip setting any empty values
-    #         inputval = getattr(self, x)
-    #         if len(str(inputval)) == 0:
-    #             continue
-    #         # SetXFileName(Y) only if attribute is a string
-    #         if "FileName" in x and isinstance(inputval, str):
-    #             value = os.path.realpath(bpy.path.abspath(inputval))
-    #             cmd = "vtk_obj.Set" + x[2:] + "(value)"
-    #         # SetXToY()
-    #         elif x.startswith("e_"):
-    #             cmd = "vtk_obj.Set" + x[2:] + "To" + inputval + "()"
-    #         # SetX(self.Y)
-    #         else:
-    #             cmd = "vtk_obj.Set" + x[2:] + "(self." + x + ")"
-
-    #         # Run the command and stop if error occurs
-    #         try:
-    #             exec(cmd, globals(), locals())
-    #         except:
-    #             # TODO: How to get error message and put it to ui_message?
-    #             self.ui_message = "Error when running: " + cmd
-    #             return "error"
-
-    #     # Everything was set successfully
-    #     return "up-to-date"
-
-    # def get_vtk_obj(self):
-    #     """Return the VTK object of this node from cache.
-    #     """
-    #     # PBVTKCache removed - return None
-    #     return None
-
-    # def vtk_obj_in_cache(self):
-    #     """Return True if an object (or None) is in cache.
-    #     True means that node has been initialized correctly.
-    #     """
-    #     # PBVTKCache removed - return False
-    #     return False
-
-    # def get_output_connection(self, socketname="VTK Output"):
-    #     """Return VTK output connection object for argument output socket name
-    #     of this node. Return None if no connection is provided.
-    #     """
-
-    #     # VTK Nodes are derived from vtkAlgorithm, which implements VTK connections
-    #     vtk_obj = self.get_vtk_obj()
-    #     if not isinstance(vtk_obj, vtk.vtkAlgorithm):
-    #         return None
-    #     if socketname == "VTK Output" or socketname == "output 0":
-    #         return vtk_obj.GetOutputPort()
-    #     elif socketname == "output 1":
-    #         return vtk_obj.GetOutputPort(1)
-    #     else:
-    #         raise Exception(
-    #             "Not implemented connection for #"
-    #             + str(self.node_id)
-    #             + ": "
-    #             + socketname
-    #         )
-
-    # def get_vtk_output_object(self, socketname="VTK Output"):
-    #     """Return VTK output data object for argument output socket name of
-    #     this node.
-    #     """
-
-    #     # Special nodes may provide custom function
-    #     if hasattr(self, "get_vtk_output_object_special"):
-    #         return self.get_vtk_output_object_special(socketname)
-
-    #     # Normal VTK algorithm provides output data object via producer
-    #     vtk_connection = self.get_output_connection(socketname)
-    #     if hasattr(vtk_connection, "IsA") and vtk_connection.IsA("vtkAlgorithmOutput"):
-    #         producer = vtk_connection.GetProducer()
-    #         return producer.GetOutputDataObject(vtk_connection.GetIndex())
-
-    #     # Final option is to return node's cached VTK object (may be None)
-    #     return self.get_vtk_obj()
-
-    # def get_vtk_output_obj_and_connection(self, socketname="VTK Output"):
-    #     """Return both the output VTK data object and VTK connection for the
-    #     argument output socket name of this node.
-    #     """
-    #     vtk_output_obj = self.get_vtk_output_object(socketname)
-    #     vtk_connection = self.get_output_connection(socketname)
-    #     return vtk_output_obj, vtk_connection
-
-    # def apply_inputs(self):
-    #     """Set/update node input connections to this node's VTK object.
-    #     This is called from update_vtk() during update.
-    #     General implementation for VTK nodes.
-    #     """
-    #     inputs, dummy1, extra_inputs, dummy2 = self.m_connections()
-    #     vtk_obj = self.get_vtk_obj()
-    #     if not vtk_obj:
-    #         return None
-
-    #     # Normal connections
-    #     for i, socketname in enumerate(inputs):
-    #         (
-    #             input_node,
-    #             vtk_output_obj,
-    #             vtk_connection,
-    #         ) = self.get_input_node_and_output_vtk_objects(socketname)
-    #         # Remove unconnected connection
-    #         if not input_node and hasattr(vtk_obj, "RemoveInputConnection"):
-    #             vtk_obj.RemoveInputConnection(i, i)
-    #             continue
-
-    #         # Normal vtkAlgorithms use SetInputConnection
-    #         if vtk_connection and vtk_connection.IsA("vtkAlgorithmOutput"):
-    #             vtk_obj.SetInputConnection(i, vtk_connection)
-
-    #         # Special nodes can provide a VTK data object as output
-    #         elif hasattr(vtk_output_obj, "IsA") and vtk_output_obj.IsA("vtkDataObject"):
-    #             vtk_obj.SetInputData(i, vtk_output_obj)
-
-    #     # Extra connections (call method SetX(vtk_output_obj) for vtk_obj)
-    #     # See e.g. vtkClipPolyData in the clip example tree.
-    #     for socketname in extra_inputs:
-    #         (
-    #             input_node,
-    #             vtk_output_obj,
-    #             dummy,
-    #         ) = self.get_input_node_and_output_vtk_objects(socketname)
-    #         if not input_node:
-    #             continue
-    #         if not vtk_output_obj:
-    #             raise Exception("Failed to get output from" + socketname)
-    #         cmd = "vtk_obj.Set" + socketname + "(vtk_output_obj)"
-    #         # TODO: Error handling
-    #         exec(cmd, globals(), locals())
-
-    # def get_input_node_and_output_vtk_objects(self, input_socket_name="VTK Input"):
-    #     """Return input node, VTK output object it produces, and the VTK
-    #     output connection of the input node which is connected to this
-    #     node's argument input socket name.
-    #     """
-    #     input_node, from_socket_name = self.get_input_node_and_socketname(
-    #         input_socket_name
-    #     )
-    #     if not input_node:
-    #         return None, None, None
-    #     vtk_obj, vtk_connection = input_node.get_vtk_output_obj_and_connection(
-    #         from_socket_name
-    #     )
-    #     return input_node, vtk_obj, vtk_connection
-
-    def get_input_node_and_socketname(self, input_socket_name="VTK Input"):
-        """Get one input node and it's output socket name using this nodes'
-        input socket name.
-        """
-        (
-            nodes,
-            from_socket_names,
-            to_socket_names,
-        ) = self.get_input_nodes_and_socketnames()
-        for node, from_socket_name, to_socket_name in zip(
-            nodes, from_socket_names, to_socket_names
-        ):
-            if to_socket_name == input_socket_name:
-                return node, from_socket_name
-        return None, None
-
-    def get_input_nodes(self):
-        """Return list of all input nodes.
-        """
-        nodes, dummy1, dummy2 = self.get_input_nodes_and_socketnames()
-        return nodes
-
-    def get_input_nodes_and_socketnames(self):
-        """Return list of all input nodes of this node, node socket names in
-        this node, and node socket names in input node.
-        """
-        nodes = []
-        from_socket_names = []
-        to_socket_names = []
-        # Get all input nodes
-        for socket in self.inputs:
-            for link in socket.links:
-                nodes.append(link.from_node)
-                from_socket_names.append(link.from_socket.name)
-                to_socket_names.append(link.to_socket.name)
-        return nodes, from_socket_names, to_socket_names
-
-    def get_output_nodes(self):
-        """Return list of all output nodes from this node.
-        """
-        output_nodes = []
-        for socket in self.outputs:
-            for link in socket.links:
-                output_nodes.append(link.to_node)
-        return output_nodes
-
-    # def copy(self, node):
-    #     """Copy setup from another node to self.
-    #     """
-    #     self.node_id = 0
-    #     vtk_obj = self.init_vtk()
-    #     # PBVTKCache removed - vtk_obj not cached
-    #     if hasattr(self, "copy_special"):
-    #         # some nodes need to set properties (such as color ramp elements)
-    #         # after being copied
-    #         self.copy_special(node)
-    #     l.debug("Copy done for node: %s, id #%d" % (self.name, self.node_id))
 
     def get_b(self):
         """Get list of booleans to show/hide boolean properties.
@@ -762,162 +402,6 @@ class PBVTK_Node:
         """
         # b_properties removed - no-op
         pass
-
-    # def outdate_vtk_status(self, context):
-    #     """Set node VTK status to out-of-date and notify downstream when a
-    #     property value is changed in UI.
-    #     """
-    #     # PBVTKCache removed - simplified update logic
-    #     l.debug(self.name + ": Setting VTK status out-of-date")
-    #     self.set_vtk_status("out-of-date")
-    #     self.notify_downstream(vtk_status="out-of-date")
-
-    # def update(self):
-    #     """Update routine triggered on node UI topology changes (adding or
-    #     removing nodes and links).
-    #     """
-    #     # PBVTKCache removed - simplified update logic
-    #     namelist = [
-    #         link.from_node.name for socket in self.inputs for link in socket.links
-    #     ]
-    #     names = str(namelist)
-    #     if self.connected_input_names != names:
-    #         self.set_vtk_status("out-of-date")
-    #         self.notify_downstream(vtk_status="out-of-date")
-
-    # def outdate_upstream(self):
-    #     """Set all upstream nodes to out-of-date status (to force update on
-    #     them when they are updated next time).
-    #     """
-    #     for node in self.get_input_nodes():
-    #         node.outdate_upstream()
-    #         node.set_vtk_status("out-of-date")
-
-    # def notify_downstream(self, vtk_status="out-of-date", origin_node=True):
-    #     """Make status changes in downstream nodes, to advertise update made
-    #     in this node.
-    #     """
-    #     # Recursively call for downstream nodes
-    #     for node in self.get_output_nodes():
-    #         node.notify_downstream(vtk_status="out-of-date", origin_node=False)
-    #     # For downstream nodes, out-of-date supercedes upstream-changed
-    #     if self.vtk_status != "out-of-date":
-    #         self.set_vtk_status("upstream-changed")
-    #     if origin_node:
-    #         self.set_vtk_status(vtk_status)
-
-    # def update_vtk(self):
-    #     """Recursively update upstream nodes and this node if not up-to-date.
-    #     """
-    #     # Recursively call for upstream nodes
-    #     for node in self.get_input_nodes():
-    #         if node.vtk_status != "up-to-date":
-    #             node.update_vtk()
-
-    #     # Do nothing if upstream was not successfully updated
-    #     for node in self.get_input_nodes():
-    #         if node.vtk_status != "up-to-date":
-    #             self.ui_message = "Can't update, upstream update failed."
-    #             return "out-of-date"
-
-    #     # Remove old messages
-    #     self.ui_message = ""
-
-    #     # Allocate VTK object if it doesn't exist already
-    #     if not self.vtk_obj_in_cache():
-    #         vtk_obj = self.init_vtk()
-    #         # PBVTKCache removed - vtk_obj not cached
-    #         l.debug("Init done for node: %s, id #%d" % (self.name, self.node_id))
-
-    #     # Update this node's properties to VTK object only if needed
-    #     if self.vtk_status != "up-to-date":
-    #         self.set_vtk_status("updating")
-    #         l.debug("Updating " + self.name)
-
-    #         # Update VTK connections if node connections have changed
-    #         namelist = [
-    #             link.from_node.name for socket in self.inputs for link in socket.links
-    #         ]
-    #         names = str(namelist)
-    #         if self.connected_input_names != names:
-    #             self.connected_input_names = names
-    #             self.apply_inputs()
-
-    #         # Special nodes: Update VTK connections always, because
-    #         # provided VTK data object might have changed.
-    #         elif not str(self.__class__).startswith("vtk"):
-    #             self.apply_inputs()
-
-    #         # This is the only point where apply_properties() should be called
-    #         new_status = self.apply_properties()
-
-    #         if new_status not in (
-    #             "none",
-    #             "initialized",
-    #             "error",
-    #             "upstream-changed",
-    #             "out-of-date",
-    #             "waiting-for-upstream",
-    #             "updating",
-    #             "up-to-date",
-    #         ):
-    #             self.ui_message = "Internal error:\napply_properties() does not return a valid status string"
-    #             new_status = "error"
-    #         self.notify_downstream(vtk_status=new_status)
-
-
-# -----------------------------------------------------------------------------
-# Node Update Operators
-# -----------------------------------------------------------------------------
-
-
-# class PBVTK_OT_NodeUpdate(bpy.types.Operator):
-#     """Node Update Operator"""
-
-#     bl_idname = "node.bvtk_node_update"
-#     bl_label = "Update Node"
-
-#     node_path: bpy.props.StringProperty() # type: ignore
-
-#     def execute(self, context):
-#         # node = eval(self.node_path)
-#         # node.update_vtk()
-#         return {"FINISHED"}
-
-
-# class PBVTK_OT_NodeForceUpdateUpstream(bpy.types.Operator):
-#     """Force All Upstream Nodes and This Node to be Updated"""
-
-#     bl_idname = "node.bvtk_node_force_update_upstream"
-#     bl_label = "Force Update Upstream"
-
-#     node_path: bpy.props.StringProperty() # type: ignore
-
-#     def execute(self, context):
-#         # node = eval(self.node_path)
-#         # node.outdate_upstream()
-#         # node.update_vtk()
-#         return {"FINISHED"}
-
-
-# -----------------------------------------------------------------------------
-# VTK Writer Nodes' Write Operator
-# -----------------------------------------------------------------------------
-# class PBVTK_OT_NodeWrite(bpy.types.Operator):
-#     """Operator to call VTK Write() for a writer node"""
-
-#     bl_idname = "node.bvtk_node_write"
-#     bl_label = "Write Data"
-
-#     node_path: bpy.props.StringProperty() # type: ignore
-
-#     def execute(self, context):
-#         # node = eval(self.node_path)
-#         # if node:
-#         #     node.update_vtk()
-#         #     node.get_vtk_obj().Write()
-
-#         return {"FINISHED"}
 
 
 # -----------------------------------------------------------------------------
@@ -935,17 +419,6 @@ def add_ui_class(obj):
     UI_CLASSES.append(obj)
 
 
-# b_properties and check_b_properties removed
-
-
-# Register classes
-# add_class(PBVTK_NodeTree)
-# add_class(PBVTK_NodeSocket)
-# Operator classes commented out - not defined in this file
-# add_ui_class(PBVTK_OT_NodeUpdate)
-# add_ui_class(PBVTK_OT_NodeForceUpdateUpstream)
-# add_ui_class(PBVTK_OT_NodeWrite)
-
 # -----------------------------------------------------------------------------
 # VTK Node Category
 # -----------------------------------------------------------------------------
@@ -954,118 +427,11 @@ def add_ui_class(obj):
 class PBVTK_NodeCategory(NodeCategory):
     @classmethod
     def poll(cls, context):
-        return context.space_data.tree_type == "PYNARIComposerNodeTree"
+        return context.space_data.tree_type == VTK_TREE_IDNAME
 
 
 CATEGORIES = []
 
-
-# -----------------------------------------------------------------------------
-# Debug utilities
-# -----------------------------------------------------------------------------
-
-
-# def ls(o):
-#     l.debug("\n".join(sorted(dir(o))))
-
-
-# def print_cls(obj):
-#     l.debug("------------------------------")
-#     l.debug("Class = " + obj.__class__.__name__)
-#     l.debug("------------------------------")
-#     for m in sorted(dir(obj)):
-#         if not m.startswith("__"):
-#             attr = getattr(obj, m)
-#             rep = str(attr)
-#             if len(rep) > 100:
-#                 rep = rep[:100] + "  [...]"
-#             l.debug(m.ljust(30) + "=" + rep)
-
-
-# def print_nodes():
-#     l.debug("maxid = " + str(NodesMaxId))
-#     for nt in bpy.data.node_groups:
-#         if nt.bl_idname == "PYNARIComposerNodeTree":
-#             l.debug("tree " + nt.name)
-#             for n in nt.nodes:
-#                 if get_vtkobj(n) is None:
-#                     x = ""
-#                 else:
-#                     x = "VTK object"
-#                 l.debug("node " + str(n.node_id) + ": " + n.name.ljust(30, " ") + x)
-
-
-# -----------------------------------------------------------------------------
-# Useful help functions
-# -----------------------------------------------------------------------------
-
-
-# def update_3d_view():
-#     """Force update of 3D View"""
-#     return  # No need for this in Blender 2.8? Remove function when certain.
-#     screen = bpy.context.screen
-#     if screen:
-#         for area in screen.areas:
-#             if area.type == "VIEW_3D":
-#                 for space in area.spaces:
-#                     if space.type == "VIEW_3D":
-#                         # This updates viewport in Blender 2.79, not sure why
-#                         # space.viewport_shade = space.viewport_shade
-#                         continue
-
-
-# def node_path(node):
-#     """Return node path of a node"""
-#     return (
-#         "bpy.data.node_groups["
-#         + repr(node.id_data.name)
-#         + "].nodes["
-#         + repr(node.name)
-#         + "]"
-#     )
-
-
-# def node_prop_path(node, propname):
-#     """Return node property path"""
-#     return node_path(node) + "." + propname
-
-
-# def assert_bvtk(condition, message):
-#     if not condition:
-#         raise (AssertionError(message))
-
-
-# def first_elements(list_of_lists):
-#     """Return first elements in argument list of lists (like an enum list)
-#     """
-#     if not isinstance(list_of_lists, list):
-#         return None
-#     elem_list = [x[0] for x in list_of_lists]
-#     return elem_list
-
-
-# def string_to_floats(input_string: str):
-#     """Return a list of floats from a comma separated text string.
-#     """
-#     vals = input_string.split(",")
-#     floats = []
-#     for val in vals:
-#         try:
-#             floats.append(float(val))
-#         except:
-#             return None
-#     return floats
-
-
-# def get_all_bvtk_nodes():
-#     """Return list of PBVTK Nodes from all node trees/groups"""
-#     bvtk_nodes = []
-#     for node_group in bpy.data.node_groups:
-#         if node_group.bl_idname != "PYNARIComposerNodeTree":
-#             continue
-#         for node in node_group.nodes:
-#             bvtk_nodes.append(node)
-#     return bvtk_nodes
 
 # -----------------------------------------------------------------------------
 # VTK Extended Filters
@@ -1150,9 +516,74 @@ class VTKContourFilterExtend(VTKContourFilter):
                     code.append(f"{var_name}.SetValue({i}, {item.value})")
         
         # Add Update() back at the end
-        #if not auto_gen_enabled:
         code.append(f"{var_name}.Update()")
-        
+
+        return code
+
+
+from .gen_VTKTransform import VTKTransform
+
+
+class VTKTransformExtend(VTKTransform):
+    """vtkTransform with a translation, a rotation and a scale (the generated
+    node has no properties: the transform was the identity)"""
+
+    translate: bpy.props.FloatVectorProperty(name='Translate', default=(0.0, 0.0, 0.0), size=3)  # type: ignore
+    rotate: bpy.props.FloatVectorProperty(  # type: ignore
+        name='Rotate', default=(0.0, 0.0, 0.0), size=3,
+        description="Rotation about the X, Y and Z axes in degrees (X first)")
+    scale: bpy.props.FloatVectorProperty(name='Scale', default=(1.0, 1.0, 1.0), size=3)  # type: ignore
+
+    def draw_buttons_special(self, context, layout):
+        for name in ('translate', 'rotate', 'scale'):
+            layout.prop(self, name)
+
+    def generate_code(self, auto_gen_enabled=False):
+        code = super().generate_code(auto_gen_enabled)
+        var_name = self.get_var_name()
+        # Points are scaled, rotated about X, Y, Z and translated (PreMultiply: the last call applies first)
+        if any(self.translate):
+            code.append(f"{var_name}.Translate({', '.join(utility.py_float(v) for v in self.translate)})")
+        for axis, angle in reversed(list(zip('XYZ', self.rotate))):
+            if angle:
+                code.append(f"{var_name}.Rotate{axis}({utility.py_float(angle)})")
+        if tuple(self.scale) != (1.0, 1.0, 1.0):
+            code.append(f"{var_name}.Scale({', '.join(utility.py_float(v) for v in self.scale)})")
+        return code
+
+
+from .gen_VTKFilters1 import VTKArrayCalculator
+
+
+class VTKArrayCalculatorExtend(VTKArrayCalculator):
+    """vtkArrayCalculator with the variables of the ParaView Calculator: the
+    point coordinates (coordsX, coordsY, coordsZ, coords) and the arrays of the
+    input by their names (without variables the function cannot use them)"""
+
+    def generate_code(self, auto_gen_enabled=False):
+        code = super().generate_code(auto_gen_enabled)
+        var_name = self.get_var_name()
+        if code and code[-1] == f"{var_name}.Update()":
+            code.pop()
+        cell_data = self.e_AttributeType == 'CellData'
+        code.append("# Variables: the coordinates and the arrays of the input")
+        if not cell_data:
+            for i, axis in enumerate('XYZ'):
+                code.append(f"{var_name}.AddCoordinateScalarVariable('coords{axis}', {i})")
+            code.append(f"{var_name}.AddCoordinateVectorVariable('coords')")
+        update_input, data = self.get_input_data("VTK Input")
+        if data is not None:
+            code.extend(update_input)
+            arrays = f"{var_name}_arrays"
+            code.append(f"{arrays} = {data}.{'GetCellData' if cell_data else 'GetPointData'}()")
+            code.append(f"for {var_name}_i in range({arrays}.GetNumberOfArrays()):")
+            code.append(f"    {var_name}_a = {arrays}.GetArray({var_name}_i)")
+            code.append(f"    if {var_name}_a is not None and ({var_name}_a.GetName() or '').isidentifier():")
+            code.append(f"        if {var_name}_a.GetNumberOfComponents() == 1:")
+            code.append(f"            {var_name}.AddScalarArrayName({var_name}_a.GetName())")
+            code.append(f"        elif {var_name}_a.GetNumberOfComponents() == 3:")
+            code.append(f"            {var_name}.AddVectorArrayName({var_name}_a.GetName())")
+        code.append(f"{var_name}.Update()")
         return code
 
 # -----------------------------------------------------------------------------
@@ -1178,58 +609,42 @@ class VTKPolyDataToNumpyNode(Node, PBVTK_Node):
         self.outputs.new("PYNARINumpyArraySocket", "NP Vertices")
         self.outputs.new("PYNARINumpyArraySocket", "NP Indices")
         self.outputs.new("PYNARINumpyArraySocket", "NP Normals")
+        # Active point scalars (e.g. NP Attribute 0 for an Image1D Sampler), active cell scalars per triangle
+        self.outputs.new("PYNARINumpyArraySocket", "NP Scalars")
+        self.outputs.new("PYNARINumpyArraySocket", "NP Cell Scalars")
 
     def generate_code(self, auto_gen_enabled=False):
-        """Generate code to convert VTK PolyData to numpy arrays"""
-        code = []
-        code.append(f"# Label: {self.label if hasattr(self, 'label') and self.label else self.name}")
-        
-        var_name = self.get_var_name()
-        
-        # Get input VTK object variable name
-        input_node, from_socket_name = self.get_input_node_and_socketname("VTK Input")
-        if not input_node:
-            code.append(f"# No input connected")
-            return code
-        
-        vtk_var = input_node.get_var_name()
-        
-        code.append(f"# Convert VTK PolyData to Numpy")
-        # code.append(f"import numpy as np")
-        # code.append(f"from vtk.util.numpy_support import vtk_to_numpy")
-        # code.append(f"")
-        
-        # Get the output from VTK pipeline
-        code.append(f"{vtk_var}.Update()")
-        code.append(f"{var_name}_polydata = {vtk_var}.GetOutput()")
-        code.append(f"")
-        
-        # Get socket variable names
-        vertices_socket_varname = self.get_var_name("NP Vertices")
-        indices_socket_varname = self.get_var_name("NP Indices")
-        normals_socket_varname = self.get_var_name("NP Normals")
-        
-        # Extract vertices
-        code.append(f"# Extract vertices")
-        code.append(f"{vertices_socket_varname} = vtk_to_numpy({var_name}_polydata.GetPoints().GetData()).astype(np.float32)")
-        code.append(f"")
-        
-        # Extract indices (faces)
-        code.append(f"# Extract indices")
-        code.append(f"{var_name}_polys = {var_name}_polydata.GetPolys()")
-        code.append(f"{var_name}_polys_data = vtk_to_numpy({var_name}_polys.GetData())")
-        code.append(f"# Reshape assuming triangles (n, 4) where first value is count")
-        code.append(f"{indices_socket_varname} = {var_name}_polys_data.reshape(-1, 4)[:, 1:].astype(np.uint32)")
-        code.append(f"")
-        
-        # Extract normals if available
-        code.append(f"# Extract normals if available")
-        code.append(f"if {var_name}_polydata.GetPointData().GetNormals():")
-        code.append(f"    {normals_socket_varname} = vtk_to_numpy({var_name}_polydata.GetPointData().GetNormals()).astype(np.float32)")
-        code.append(f"else:")
-        code.append(f"    {normals_socket_varname} = None")
-        
-        return code
+        return self.converter_code('Convert VTK PolyData to Numpy', 'vtk_polydata_to_numpy',
+                                   [self.get_var_name('NP Vertices'),
+                                    self.get_var_name('NP Indices'),
+                                    self.get_var_name('NP Normals'),
+                                    self.get_var_name('NP Scalars'),
+                                    self.get_var_name('NP Cell Scalars')])
+
+
+class VTKPolyLinesToNumpyNode(Node, PBVTK_Node):
+    """Convert the lines of VTK PolyData (e.g. stream lines) to Numpy arrays for the Curve Geometry"""
+    bl_idname = "VTKPolyLinesToNumpyType"
+    bl_label = "VTK PolyData Lines to Numpy"
+    bl_icon = "CURVE_DATA"
+
+    def m_properties(self):
+        return []
+
+    def m_connections(self):
+        return (["VTK Input"], [], [], [])
+
+    def init(self, context):
+        PBVTK_Node.init(self, context)
+        self.outputs.new("PYNARINumpyArraySocket", "NP Vertices")
+        self.outputs.new("PYNARINumpyArraySocket", "NP Indices")
+        self.outputs.new("PYNARINumpyArraySocket", "NP Scalars")
+
+    def generate_code(self, auto_gen_enabled=False):
+        return self.converter_code('Convert VTK PolyData Lines to Numpy', 'vtk_polylines_to_numpy',
+                                   [self.get_var_name('NP Vertices'),
+                                    self.get_var_name('NP Indices'),
+                                    self.get_var_name('NP Scalars')])
 
 
 class VTKStructuredGridToNumpyNode(Node, PBVTK_Node):
@@ -1251,49 +666,10 @@ class VTKStructuredGridToNumpyNode(Node, PBVTK_Node):
         self.outputs.new("PYNARINumpyArraySocket", "NP Scalars")
 
     def generate_code(self, auto_gen_enabled=False):
-        code = []
-        code.append(f"# Label: {self.label if hasattr(self, 'label') and self.label else self.name}")
-        
-        var_name = self.get_var_name()
-        input_node, from_socket_name = self.get_input_node_and_socketname("VTK Input")
-        if not input_node:
-            code.append(f"# No input connected")
-            return code
-        
-        vtk_var = input_node.get_var_name()
-        
-        code.append(f"# Convert VTK Structured Grid to Numpy")
-        # code.append(f"import numpy as np")
-        # code.append(f"from vtk.util.numpy_support import vtk_to_numpy")
-        # code.append(f"")
-        
-        code.append(f"{vtk_var}.Update()")
-        code.append(f"{var_name}_grid = {vtk_var}.GetOutput()")
-        code.append(f"")
-        
-        # Get socket variable names
-        points_socket_varname = self.get_var_name("NP Points")
-        dimensions_socket_varname = self.get_var_name("NP Dimensions")
-        scalars_socket_varname = self.get_var_name("NP Scalars")
-        
-        # Extract points
-        code.append(f"# Extract points")
-        code.append(f"{points_socket_varname} = vtk_to_numpy({var_name}_grid.GetPoints().GetData()).astype(np.float32)")
-        code.append(f"")
-        
-        # Extract dimensions
-        code.append(f"# Extract dimensions")
-        code.append(f"{dimensions_socket_varname} = np.array({var_name}_grid.GetDimensions(), dtype=np.int32)")
-        code.append(f"")
-        
-        # Extract scalars if available
-        code.append(f"# Extract scalars if available")
-        code.append(f"if {var_name}_grid.GetPointData().GetScalars():")
-        code.append(f"    {scalars_socket_varname} = vtk_to_numpy({var_name}_grid.GetPointData().GetScalars()).astype(np.float32)")
-        code.append(f"else:")
-        code.append(f"    {scalars_socket_varname} = None")
-        
-        return code
+        return self.converter_code('Convert VTK Structured Grid to Numpy', 'vtk_structured_grid_to_numpy',
+                                   [self.get_var_name('NP Points'),
+                                    self.get_var_name('NP Dimensions'),
+                                    self.get_var_name('NP Scalars')])
 
 
 class VTKUnstructuredGridToNumpyNode(Node, PBVTK_Node):
@@ -1314,57 +690,18 @@ class VTKUnstructuredGridToNumpyNode(Node, PBVTK_Node):
         self.outputs.new("PYNARINumpyArraySocket", "NP Cells")
         self.outputs.new("PYNARINumpyArraySocket", "NP Cell Types")
         self.outputs.new("PYNARINumpyArraySocket", "NP Scalars")
+        # The cells in the layout of the Unstructured Field (NP Cells is the legacy VTK layout)
+        self.outputs.new("PYNARINumpyArraySocket", "NP Cells Indexes")
+        self.outputs.new("PYNARINumpyArraySocket", "NP Cells Index First")
 
     def generate_code(self, auto_gen_enabled=False):
-        code = []
-        code.append(f"# Label: {self.label if hasattr(self, 'label') and self.label else self.name}")
-        
-        var_name = self.get_var_name()
-        input_node, from_socket_name = self.get_input_node_and_socketname("VTK Input")
-        if not input_node:
-            code.append(f"# No input connected")
-            return code
-        
-        vtk_var = input_node.get_var_name()
-        
-        code.append(f"# Convert VTK Unstructured Grid to Numpy")
-        # code.append(f"import numpy as np")
-        # code.append(f"from vtk.util.numpy_support import vtk_to_numpy")
-        # code.append(f"")
-        
-        code.append(f"{vtk_var}.Update()")
-        code.append(f"{var_name}_ugrid = {vtk_var}.GetOutput()")
-        code.append(f"")
-        
-        # Get socket variable names
-        points_socket_varname = self.get_var_name("NP Points")
-        cells_socket_varname = self.get_var_name("NP Cells")
-        cell_types_socket_varname = self.get_var_name("NP Cell Types")
-        scalars_socket_varname = self.get_var_name("NP Scalars")
-        
-        # Extract points
-        code.append(f"# Extract points")
-        code.append(f"{points_socket_varname} = vtk_to_numpy({var_name}_ugrid.GetPoints().GetData()).astype(np.float32)")
-        code.append(f"")
-        
-        # Extract cells
-        code.append(f"# Extract cells")
-        code.append(f"{cells_socket_varname} = vtk_to_numpy({var_name}_ugrid.GetCells().GetData())")
-        code.append(f"")
-        
-        # Extract cell types
-        code.append(f"# Extract cell types")
-        code.append(f"{cell_types_socket_varname} = vtk_to_numpy({var_name}_ugrid.GetCellTypesArray())")
-        code.append(f"")
-        
-        # Extract scalars if available
-        code.append(f"# Extract scalars if available")
-        code.append(f"if {var_name}_ugrid.GetPointData().GetScalars():")
-        code.append(f"    {scalars_socket_varname} = vtk_to_numpy({var_name}_ugrid.GetPointData().GetScalars()).astype(np.float32)")
-        code.append(f"else:")
-        code.append(f"    {scalars_socket_varname} = None")
-        
-        return code
+        return self.converter_code('Convert VTK Unstructured Grid to Numpy', 'vtk_unstructured_grid_to_numpy',
+                                   [self.get_var_name('NP Points'),
+                                    self.get_var_name('NP Cells'),
+                                    self.get_var_name('NP Cell Types'),
+                                    self.get_var_name('NP Scalars'),
+                                    self.get_var_name('NP Cells Indexes'),
+                                    self.get_var_name('NP Cells Index First')])
 
 
 class VTKImageDataToNumpyNode(Node, PBVTK_Node):
@@ -1387,50 +724,16 @@ class VTKImageDataToNumpyNode(Node, PBVTK_Node):
         self.outputs.new("PYNARINumpyArraySocket", "NP Origin")
 
     def generate_code(self, auto_gen_enabled=False):
-        code = []
-        code.append(f"# Label: {self.label if hasattr(self, 'label') and self.label else self.name}")
-        
-        var_name = self.get_var_name()
-        input_node, from_socket_name = self.get_input_node_and_socketname("VTK Input")
-        if not input_node:
-            code.append(f"# No input connected")
-            return code
-        
-        vtk_var = input_node.get_var_name()
-        
-        code.append(f"# Convert VTK Image Data to Numpy")
-        # code.append(f"import numpy as np")
-        # code.append(f"from vtk.util.numpy_support import vtk_to_numpy")
-        # code.append(f"")
-        
-        code.append(f"{vtk_var}.Update()")
-        code.append(f"{var_name}_imagedata = {vtk_var}.GetOutput()")
-        code.append(f"")
-        
-        # Get socket variable names
-        volume_socket_varname = self.get_var_name("NP Volume")
-        dimensions_socket_varname = self.get_var_name("NP Dimensions")
-        spacing_socket_varname = self.get_var_name("NP Spacing")
-        origin_socket_varname = self.get_var_name("NP Origin")
-        
-        # Extract volume data
-        code.append(f"# Extract volume data")
-        code.append(f"{var_name}_dims = {var_name}_imagedata.GetDimensions()")
-        code.append(f"{var_name}_scalars = {var_name}_imagedata.GetPointData().GetScalars()")
-        code.append(f"{volume_socket_varname} = vtk_to_numpy({var_name}_scalars).reshape({var_name}_dims, order='F').astype(np.float32)")
-        code.append(f"")
-        
-        # Extract metadata
-        code.append(f"# Extract metadata")
-        code.append(f"{dimensions_socket_varname} = np.array({var_name}_dims, dtype=np.int32)")
-        code.append(f"{spacing_socket_varname} = np.array({var_name}_imagedata.GetSpacing(), dtype=np.float32)")
-        code.append(f"{origin_socket_varname} = np.array({var_name}_imagedata.GetOrigin(), dtype=np.float32)")
-        
-        return code
+        return self.converter_code('Convert VTK Image Data to Numpy', 'vtk_image_data_to_numpy',
+                                   [self.get_var_name('NP Volume'),
+                                    self.get_var_name('NP Dimensions'),
+                                    self.get_var_name('NP Spacing'),
+                                    self.get_var_name('NP Origin')])
 
 
 # Add converter nodes to CLASSES
 add_class(VTKPolyDataToNumpyNode)
+add_class(VTKPolyLinesToNumpyNode)
 add_class(VTKStructuredGridToNumpyNode)
 add_class(VTKUnstructuredGridToNumpyNode)
 add_class(VTKImageDataToNumpyNode)
@@ -1454,6 +757,7 @@ def register():
     from . import gen_VTKTransform
     from . import gen_VTKWriters
 
+    bpy.utils.register_class(PBVTK_NodeTree)
     bpy.utils.register_class(PBVTK_NodeSocket)
 
     # Register UI classes if any
@@ -1462,18 +766,41 @@ def register():
 
     # Extend
     add_class(VTKContourFilterExtend)
+    add_class(VTKTransformExtend)
+    add_class(VTKArrayCalculatorExtend)
 
-    # Register socket and converter nodes
+    # Register socket and converter nodes. bpy.types.Node comes before
+    # PBVTK_Node in the bases of the node classes, so its poll() is set here.
     for cls in CLASSES.values():
+        if "poll" not in cls.__dict__:
+            cls.poll = PBVTK_Node.__dict__["poll"]
         bpy.utils.register_class(cls)
     
-    node_categories_items = []
-    for cls in CLASSES.values():
-        node_categories_items.append(nodeitems_utils.NodeItem(cls.bl_idname))
-
-    node_categories = [
-        PBVTK_NodeCategory('VTK', "VTK", items=node_categories_items),
+    # Add menu of the VTK editor: one sub-menu per VTK class group
+    groups = [
+        ("VTK_SOURCES", "Sources", gen_VTKSources.TYPENAMES),
+        ("VTK_READERS", "Readers", gen_VTKReaders.TYPENAMES),
+        ("VTK_WRITERS", "Writers", gen_VTKWriters.TYPENAMES),
+        ("VTK_FILTERS1", "Filters (1 input)", gen_VTKFilters1.TYPENAMES),
+        ("VTK_FILTERS2", "Filters (2 inputs)", gen_VTKFilters2.TYPENAMES),
+        ("VTK_FILTERS", "Filters (multiple ports)", gen_VTKFilters.TYPENAMES),
+        ("VTK_TRANSFORM", "Transforms", gen_VTKTransform.TYPENAMES),
+        ("VTK_IMPLICIT", "Implicit Functions", gen_VTKImplicitFunc.TYPENAMES),
+        ("VTK_PARAMETRIC", "Parametric Functions", gen_VTKParametricFunc.TYPENAMES),
+        ("VTK_INTEGRATOR", "Integrators", gen_VTKIntegrator.TYPENAMES),
     ]
+    listed = set()
+    node_categories = []
+    for identifier, label, typenames in groups:
+        names = [n for n in typenames if n in CLASSES]
+        listed.update(names)
+        node_categories.append(PBVTK_NodeCategory(identifier, label, items=[NodeItem(n) for n in names]))
+    converters = [n for n in CLASSES if n not in listed]
+    node_categories.append(PBVTK_NodeCategory("VTK_CONVERTERS", "To Numpy", items=[NodeItem(n) for n in converters]))
+    node_categories.append(PBVTK_NodeCategory("VTK_GROUP", "Group", items=[
+        NodeItem("NodeGroupInput"), NodeItem("NodeGroupOutput")]))
+    node_categories.append(PBVTK_NodeCategory("VTK_LAYOUT", "Layout", items=[
+        NodeItem("NodeFrame"), NodeItem("NodeReroute")]))
 
     try:
         nodeitems_utils.register_node_categories('PBVTK_NODES', node_categories)
@@ -1499,7 +826,8 @@ def unregister():
     except:
         pass
 
-    bpy.utils.unregister_class(PBVTK_NodeSocket)  
+    bpy.utils.unregister_class(PBVTK_NodeSocket)
+    bpy.utils.unregister_class(PBVTK_NodeTree)
 
     # Unregister socket and converter nodes
     for cls in CLASSES.values():
