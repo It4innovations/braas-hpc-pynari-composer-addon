@@ -4344,6 +4344,56 @@ class PYNARICOMPOSER_PT_remote_file_path_node(Panel):
 # UI Panel
 ##################################
 
+class PYNARICOMPOSER_OT_NewDefaultTree(bpy.types.Operator):
+    """Create a new tree with a ready scene for BRaaS-HPC-Interactive: a red sphere, a light, camera,
+    renderer and the BRAAS HPC Output (interactive render loop, ANARI library of the cluster).
+    Its script is generated and set as the interactive command"""
+    bl_idname = "pynari_composer.new_default_tree"
+    bl_label = "New Default Tree"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        space = context.space_data
+        return space is not None and space.type == 'NODE_EDITOR'
+
+    def execute(self, context):
+        from . import mcp_tools, node_layout
+        tree = bpy.data.node_groups.new("PYNARI BRaaS-HPC", 'PYNARIComposerNodeTree')
+        try:
+            mcp_tools.ensure_scene(tree, output='braas_hpc', light=True, layout=False)
+            world = mcp_tools.scene_nodes(tree)["world"]
+            sphere = mcp_tools.new_node(tree, 'PYNARISphereGeometryNode')
+            material = mcp_tools.new_node(tree, 'PYNARIMatteMaterialNode')
+            material.inputs["Color"].default_value = (0.8, 0.1, 0.1, 1.0)
+            surface = mcp_tools.new_node(tree, 'PYNARISurfaceNode')
+            mcp_tools.link_sockets(tree, sphere.outputs["Geometry"], surface.inputs["Geometry"])
+            mcp_tools.link_sockets(tree, material.outputs["Material"], surface.inputs["Material"])
+            mcp_tools.link_sockets(tree, surface.outputs["Surface"], world.inputs["Surfaces"])
+            node_layout.auto_layout(tree)
+        except Exception as e:
+            bpy.data.node_groups.remove(tree)
+            self.report({'ERROR'}, f"The default tree could not be created: {e}")
+            return {'CANCELLED'}
+
+        space = context.space_data
+        space.tree_type = 'PYNARIComposerNodeTree'
+        space.node_tree = tree
+
+        # The script, and the interactive command of BRaaS-HPC-Interactive (when it is enabled)
+        try:
+            text_name = tree.generate_python_code()
+        except ValueError as e:
+            self.report({'WARNING'}, f"Tree '{tree.name}' created, the code was not generated: {e}")
+            return {'FINISHED'}
+        message = f"Tree '{tree.name}' created, script in the text block '{text_name}'"
+        if hasattr(context.scene, "raas_interactive_command") and text_name in bpy.data.texts:
+            context.scene.raas_interactive_command = bpy.data.texts[text_name]
+            message += " (set as the interactive command)"
+        self.report({'INFO'}, message)
+        return {'FINISHED'}
+
+
 class PYNARICOMPOSER_PT_ComposerPanel(bpy.types.Panel):
     """PYNARI Composer panel in Node Editor"""
     bl_label = "PYNARI Composer"
@@ -4361,6 +4411,9 @@ class PYNARICOMPOSER_PT_ComposerPanel(bpy.types.Panel):
         layout = self.layout
         tree = context.space_data.edit_tree
         
+        # A ready tree for BRaaS-HPC-Interactive
+        layout.operator(PYNARICOMPOSER_OT_NewDefaultTree.bl_idname, icon='ADD')
+
         # Code generation buttons
         layout.operator(PYNARICOMPOSER_OT_GenerateCodeTree.bl_idname, icon='FILE_SCRIPT')
 
@@ -4490,6 +4543,7 @@ classes = (
     PYNARICOMPOSER_UL_remote_files,
     
     # Panels
+    PYNARICOMPOSER_OT_NewDefaultTree,
     PYNARICOMPOSER_PT_ComposerPanel,
     PYNARICOMPOSER_PT_remote_file_path_node,
 )

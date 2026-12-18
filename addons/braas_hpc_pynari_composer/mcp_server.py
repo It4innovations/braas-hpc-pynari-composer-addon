@@ -572,14 +572,12 @@ def _draw_status(layout):
 
 
 def draw_preferences(prefs, layout):
-    """MCP part of the add-on preferences (called from pynari_pref)"""
+    """MCP part of the add-on preferences, drawn into ``layout`` (a section of pynari_pref)"""
     mcp = getattr(prefs, "mcp", None)
     if mcp is None:
         return
-    box = layout.box()
-    box.label(text="MCP Server (LLM control of the node editor, localhost only):")
-    box.prop(mcp, "enabled")
-    col = box.column()
+    layout.prop(mcp, "enabled")
+    col = layout.column()
     col.enabled = mcp.enabled
     col.prop(mcp, "port")
     col.prop(mcp, "autostart")

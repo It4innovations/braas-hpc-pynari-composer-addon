@@ -271,6 +271,8 @@ stage_env() {
   mkdir -p "${SW}/cache/cuda"
   cat > "${SW}/env.sh.tmp" <<ENV
 # Environment of pynari with Barney on ${CLUSTER} (written by build_pynari.sh)
+# /etc/profile and module load do not end with 0 everywhere: without set -e here
+case \$- in *e*) _braas_hpc_errexit=1; set +e ;; *) _braas_hpc_errexit= ;; esac
 type module >/dev/null 2>&1 || . /etc/profile >/dev/null 2>&1
 module load ${MODULES} >/dev/null 2>&1
 export BRAAS_HPC_INTERACTIVE_SW=${SW}
@@ -278,6 +280,7 @@ export PATH=${P}/bin:\${PATH}
 export LD_LIBRARY_PATH=${P}/lib64:${P}/lib\${LD_LIBRARY_PATH:+:\${LD_LIBRARY_PATH}}
 export PYTHONPATH=${P}/python:${P}/lib64\${PYTHONPATH:+:\${PYTHONPATH}}
 export ANARI_LIBRARY=\${ANARI_LIBRARY:-barney}
+[ -z "\${_braas_hpc_errexit}" ] || set -e; unset _braas_hpc_errexit
 # not in the home directory (default ~/.nv)
 export CUDA_CACHE_PATH=\${CUDA_CACHE_PATH:-${SW}/cache/cuda}
 ENV

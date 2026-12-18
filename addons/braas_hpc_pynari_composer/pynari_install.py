@@ -167,7 +167,8 @@ def server_note(target, directory):
     if pb.server_dir(target.interactive_dir):
         return ""  # it is there, or the link is made there
     return (f"The pynari server does not find this directory: its scripts are in {target.interactive_dir}. "
-            f"Set 'Scripts remote path' of BRaaS-HPC-Interactive to {directory.rsplit('/', 1)[0]}/braas-hpc-interactive "
+            f"Set the Interactive Scripts Path of this cluster preset (BRaaS-HPC-Interactive) to "
+            f"{directory.rsplit('/', 1)[0]}/braas-hpc-interactive "
             f"and install its scripts again")
 
 

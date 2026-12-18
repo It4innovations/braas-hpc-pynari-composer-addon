@@ -238,7 +238,12 @@ def cluster_target(context, index=None):
     interactive_dir = ''
     if interactive is not None:
         try:
-            interactive_dir = interactive.raas_pref.preferences().raas_interactive_scripts_remote_path
+            interactive_pref = interactive.raas_pref
+            if hasattr(interactive_pref, 'scripts_path_for_preset'):
+                # the scripts directory of this cluster preset (else the common one)
+                interactive_dir = interactive_pref.scripts_path_for_preset(preset)
+            else:
+                interactive_dir = interactive_pref.preferences().raas_interactive_scripts_remote_path
         except Exception:
             interactive_dir = ''
     return ClusterTarget(braas_hpc, preset, server, user_dir, interactive_dir)

@@ -42,6 +42,8 @@ from . import python_requirements as pr
 # cluster_name of the BRaaS-HPC preset -> directory in scripts/
 CLUSTER_SCRIPTS = {
     "JUPITER": "jupiter",
+    "POLARIS": "polaris",
+    "LUMI": "lumi",
 }
 SCRIPT_NAME = "build_pynari.sh"
 
@@ -63,6 +65,7 @@ STAGES = {
     "sources": "download from GitHub",
     "anari": "ANARI-SDK",
     "barney": "Barney",
+    "visionaray": "Visionaray (ANARI devices visionaray, visionaray_hip)",
     "pynari": "pynari",
     "renderengine": "BRaaS-HPC RenderEngine",
     "env": "env.sh",

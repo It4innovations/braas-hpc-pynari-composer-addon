@@ -48,18 +48,37 @@ class PYNARIComposerPreferences(bpy.types.AddonPreferences):
     def draw(self, context):
         layout = self.layout
 
-        # Remote access settings
-        boxR = layout.box()
-        boxR.label(text='Remote Access (Required BRaaS-HPC addon):')
-        boxR.prop(self, "braas_hpc_pynari_composer_remote")
+        # pynari with Barney (and Visionaray) on a cluster
+        body = _section(layout, "pynari_composer_install", "pynari on the Cluster", 'IMPORT')
+        if body is not None:
+            pynari_install.draw_settings(body, context, width=100)
+            body.label(text="Clusters, logins and paths are set in the BRaaS-HPC add-on", icon='INFO')
 
-        # pynari with Barney on a cluster
-        boxI = layout.box()
-        boxI.label(text='pynari on the Cluster (Required BRaaS-HPC addon):')
-        pynari_install.draw_settings(boxI, context, width=100)
+        # Remote files through SSH
+        body = _section(layout, "pynari_composer_remote", "Remote Access", 'NETWORK_DRIVE', default_closed=True)
+        if body is not None:
+            col = body.column()
+            col.use_property_split = True
+            col.use_property_decorate = False
+            col.prop(self, "braas_hpc_pynari_composer_remote")
+            body.label(text="Data paths of the nodes on the cluster are read through SSH (BRaaS-HPC login)", icon='INFO')
 
         # MCP server (LLM control)
-        mcp_server.draw_preferences(self, layout)
+        body = _section(layout, "pynari_composer_mcp", "MCP Server (LLM control, localhost only)", 'CONSOLE',
+                        default_closed=True)
+        if body is not None:
+            mcp_server.draw_preferences(self, body)
+
+
+def _section(layout, idname, title, icon='NONE', default_closed=False):
+    """A collapsible section of the preferences; returns its layout, None when closed."""
+    if hasattr(layout, 'panel'):
+        header, body = layout.panel(idname, default_closed=default_closed)
+        header.label(text=title, icon=icon)
+        return body
+    box = layout.box()
+    box.label(text=title, icon=icon)
+    return box
 
 
 def ctx_preferences():
