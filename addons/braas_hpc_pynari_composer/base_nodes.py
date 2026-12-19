@@ -4357,6 +4357,16 @@ class PYNARICOMPOSER_OT_NewDefaultTree(bpy.types.Operator):
         space = context.space_data
         return space is not None and space.type == 'NODE_EDITOR'
 
+    CENTERS_TEXT = "pynari_sphere_center.py"
+
+    @classmethod
+    def _centers_text(cls):
+        """Text block of the Numpy Array Script node: the body of a function that returns the centers"""
+        text = bpy.data.texts.get(cls.CENTERS_TEXT) or bpy.data.texts.new(cls.CENTERS_TEXT)
+        text.from_string("# centers of the spheres (N, 3)\n"
+                         "return np.array([[0.0, 0.0, 0.0]], dtype=np.float32)\n")
+        return text
+
     def execute(self, context):
         from . import mcp_tools, node_layout
         tree = bpy.data.node_groups.new("PYNARI BRaaS-HPC", 'PYNARIComposerNodeTree')
@@ -4364,6 +4374,11 @@ class PYNARICOMPOSER_OT_NewDefaultTree(bpy.types.Operator):
             mcp_tools.ensure_scene(tree, output='braas_hpc', light=True, layout=False)
             world = mcp_tools.scene_nodes(tree)["world"]
             sphere = mcp_tools.new_node(tree, 'PYNARISphereGeometryNode')
+            # the sphere node makes no sphere without centers: one sphere at the origin
+            centers = mcp_tools.new_node(tree, 'PYNARINumpyArrayScriptNode')
+            centers.label = "Sphere Center"
+            centers.script = self._centers_text()
+            mcp_tools.link_sockets(tree, centers.outputs["NP"], sphere.inputs["NP Vertices"])
             material = mcp_tools.new_node(tree, 'PYNARIMatteMaterialNode')
             material.inputs["Color"].default_value = (0.8, 0.1, 0.1, 1.0)
             surface = mcp_tools.new_node(tree, 'PYNARISurfaceNode')

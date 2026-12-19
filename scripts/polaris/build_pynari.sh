@@ -184,8 +184,10 @@ type module >/dev/null 2>&1 || die "the module command is not available"
 module use ${MODULE_USE} || die "cannot add the modules of ALCF (${MODULE_USE})"
 # shellcheck disable=SC2086
 module load ${MODULES} ${BUILD_MODULES} || die "cannot load the modules: ${MODULES} ${BUILD_MODULES}"
-# python3 of the base environment of conda (the module may only add the conda command)
-if ! python3 -c "import numpy" >/dev/null 2>&1 && type conda >/dev/null 2>&1; then
+# python3 of the base environment of conda (the module only adds the conda command). Not
+# "import numpy": /usr/bin/python3 (3.6) of the system has numpy too.
+if ! python3 -c "import os, sys; sys.exit(not os.path.isdir(os.path.join(sys.prefix, 'conda-meta')))" >/dev/null 2>&1 \
+    && type conda >/dev/null 2>&1; then
   eval "$(conda shell.bash hook)" && conda activate base || die "conda activate base failed"
 fi
 for c in git cmake nvcc python3; do
@@ -201,6 +203,9 @@ for v in "" -14 -13 -12 -11; do
 done
 [ -n "${CC_BIN}" ] || die "no gcc 11 or newer (gcc: $(gcc -dumpversion 2>/dev/null); modules: ${MODULES})"
 python3 -c "import numpy" 2>/dev/null || die "python3 ($(command -v python3)) has no numpy (modules: ${MODULES})"
+# the scripts of the PYNARI Composer need Python 3.8 or newer (importlib.metadata)
+python3 -c "import sys; sys.exit(sys.version_info < (3, 8))" \
+  || die "python3 ($(command -v python3), $(python3 --version 2>&1)) is older than 3.8 (modules: ${MODULES})"
 echo "${CXX_BIN} $(${CXX_BIN} -dumpfullversion), $(nvcc --version | grep -o 'release [0-9.]*'), $(cmake --version | head -n 1), $(python3 --version) ($(command -v python3))"
 if nvidia-smi >/dev/null 2>&1; then
   echo "NVIDIA driver $(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -n 1)"
@@ -317,7 +322,9 @@ case \$- in *e*) _braas_hpc_errexit=1; set +e ;; *) _braas_hpc_errexit= ;; esac
 type module >/dev/null 2>&1 || . /etc/profile >/dev/null 2>&1
 module use ${MODULE_USE} >/dev/null 2>&1
 module load ${MODULES} >/dev/null 2>&1
-if ! python3 -c "import numpy" >/dev/null 2>&1 && type conda >/dev/null 2>&1; then
+# python3 of conda, not /usr/bin/python3 of the system (3.6, also with numpy)
+if ! python3 -c "import os, sys; sys.exit(not os.path.isdir(os.path.join(sys.prefix, 'conda-meta')))" >/dev/null 2>&1 \
+    && type conda >/dev/null 2>&1; then
   eval "\$(conda shell.bash hook 2>/dev/null)" && conda activate base >/dev/null 2>&1
 fi
 export BRAAS_HPC_INTERACTIVE_SW=${SW}
