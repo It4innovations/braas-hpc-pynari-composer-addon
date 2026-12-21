@@ -215,8 +215,16 @@ def partition_code(output_node, functions):
     code.template(MPI_TEMPLATE)
     code.line()
     code.line()
-    code.line("# The node functions make the part of this rank")
     code.line(f"mpi_geometry_split = {utility.py_str(output_node.mpi_geometry_split)}")
+    code.extend(wrapping_code(functions))
+    return code
+
+
+def wrapping_code(functions):
+    """Code that wraps the node functions: each rank makes its part (the
+    functions of the template must be defined)"""
+    code = Code()
+    code.line("# The node functions make the part of this rank")
     for function in functions:
         if function in PARTITIONED_FUNCTIONS:
             code.line(f"{function} = {PARTITIONED_FUNCTIONS[function]}")

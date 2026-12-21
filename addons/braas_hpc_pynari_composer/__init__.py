@@ -30,6 +30,7 @@ Modules:
     bvtk_nodes  - VTK editor (PYNARI VTK node tree) and VTK nodes generated from
                   the BVtkNodes project (core + gen_VTK*, see generators/bvtk_nodes)
     vtk_tree    - VTK Tree node: uses a VTK tree inside a PYNARI Composer tree
+    scene_update - replaces the scene of a running BRaaS-HPC server (Apply Scene)
     utility     - helpers for generating valid Python identifiers/literals
 """
 
@@ -54,6 +55,7 @@ def register():
     from . import node_layout
     from . import python_modules
     from . import pynari_install
+    from . import scene_update
 
     mcp_server.register_settings()  # type of the MCP settings in the preferences
     pynari_install.register_settings()
@@ -63,6 +65,7 @@ def register():
     vtk_tree.register()
     python_modules.register()  # after base_nodes (properties of its tree and script nodes)
     pynari_install.register()
+    scene_update.register()
     node_layout.register()
     mcp_server.register()
 
@@ -76,11 +79,12 @@ def unregister():
     from . import node_layout
     from . import python_modules
     from . import pynari_install
+    from . import scene_update
 
     # Unregister in reverse order of registration; a failing part does not
     # keep the others registered (that would make enabling fail again).
     # mcp_server.unregister() also stops the MCP server.
-    for module in (mcp_server, node_layout, pynari_install, python_modules, vtk_tree, BVTK_Node, base_nodes, pynari_pref):
+    for module in (mcp_server, node_layout, scene_update, pynari_install, python_modules, vtk_tree, BVTK_Node, base_nodes, pynari_pref):
         try:
             module.unregister()
         except Exception as e:

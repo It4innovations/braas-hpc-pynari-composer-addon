@@ -63,6 +63,9 @@ def safe_var_name(name):
 RESERVED_NAMES = {
     'np', 'vtk', 'pynari', 'device', 'math', 'sys', 'os', 'time', 'ctypes',
     'json', 'struct', 'image', 'mpi', 'pv', 'sitk', 'vtk_to_numpy', 'mathutils',
+    # templates/braas_hpc_scene.py and braas_hpc_render_loop.py
+    'gc', 'hashlib', 'importlib', 'inspect', 'linecache', 'traceback', 'scene_server',
+    'render_loop', 'mul_vec', 'mul_point',
 }
 # ... and the node functions (templates/nodes/<function>.py)
 _NODE_TEMPLATE_DIR = os.path.join(os.path.dirname(__file__), "templates", "nodes")
@@ -76,8 +79,8 @@ def write_text_block(name, text):
     import bpy
     block = bpy.data.texts.get(name) or bpy.data.texts.new(name)
     if block.as_string() != text:
-        block.clear()
-        block.write(text)
+        # one call: the render thread of the BRaaS-HPC client never reads a half written text
+        block.from_string(text)
     return block
 
 

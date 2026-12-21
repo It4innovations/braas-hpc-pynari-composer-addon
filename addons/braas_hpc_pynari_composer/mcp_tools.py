@@ -837,6 +837,16 @@ def scene_nodes(tree):
     return result
 
 
+def server_restart_info(tree):
+    """{} or, when a changed setting of the BRAAS HPC Output node needs a restart of the server, what
+    changed (server_restart_required, restart_reasons, ...)"""
+    from . import scene_update
+    for node in tree.nodes:
+        if node.bl_idname == scene_update.OUTPUT_IDNAME:
+            return scene_update.restart_info(node)
+    return {}
+
+
 def tree_issues(tree):
     """Problems that keep the code from being generated or the scene from rendering"""
     from . import utility
@@ -891,7 +901,7 @@ def t_get_tree(tree=None):
     t = resolve_tree(tree)
     nodes = [describe_node(n) for n in t.nodes if n.bl_idname != 'NodeFrame']
     return {"tree": t.name, "trees": [x.name for x in trees], "node_count": len(nodes), "nodes": nodes,
-            "issues": tree_issues(t)}
+            "issues": tree_issues(t), **server_restart_info(t)}
 
 
 @tool("get_node",
@@ -1135,7 +1145,8 @@ def t_set_property(node, name=None, value=None, values=None, tree=None):
     for key, v in pairs.items():
         k, new = set_node_value(n, key, v)
         result[k] = new
-    return {"node": n.name, "set": result}
+    output = n.bl_idname == 'PYNARIOutputBRAASHPCNode'
+    return {"node": n.name, "set": result, **(server_restart_info(t) if output else {})}
 
 
 @tool("write_script",
@@ -1633,8 +1644,37 @@ def t_apply(show_code=False, max_lines=60, tree=None):
     warnings = base_nodes.code_warnings(t)
     if warnings:
         result["warnings"] = warnings
+    result.update(server_restart_info(t))
     if show_code:
         result["code"] = "\n".join(code.split("\n")[:max_lines])
+    return result
+
+
+@tool("apply_scene",
+      "Send the whole scene of the tree to the running BRaaS-HPC server, which replaces its scene (nodes and links "
+      "may be added, removed and changed). Needs the BRAAS HPC Output node. Errors of the server are in its log. "
+      "server_restart_required in the result: a changed library, device, port, GPUJPEG or MPI setting is used only "
+      "after the user starts the server again.",
+      {"reload_data": S("boolean", "Read all data files again (default false: only changed nodes are made again)"),
+       "tree": S_TREE},
+      modifies=True)
+def t_apply_scene(reload_data=False, tree=None):
+    from . import scene_update
+    t = resolve_tree(tree)
+    if reload_data:
+        t.pynari_scene_update.reload += 1
+    try:
+        name, sent = scene_update.apply_scene(t)
+    except (ValueError, KeyError, AttributeError) as e:
+        issues = tree_issues(t)
+        raise ToolError(f"Code generation failed: {e}" + (f" Problems: {issues}" if issues else ""))
+    result = {"tree": t.name, "text_block": name, "sent": sent}
+    if not sent:
+        result["next"] = "Enable the BRaaS-HPC-RenderEngine add-on: it sends the scene to the server."
+    result.update(server_restart_info(t))
+    warnings = scene_update.scene_warnings(bpy.data.texts[name].as_string())
+    if warnings:
+        result["warnings"] = warnings
     return result
 
 

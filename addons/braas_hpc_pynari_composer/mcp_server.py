@@ -57,8 +57,10 @@ TIMER_INTERVAL = 0.05
 INSTRUCTIONS = (
     "Controls the PYNARI Composer node editor in Blender (pynari/ANARI scenes rendered locally or on an HPC "
     "cluster). Typical workflow: get_tree -> create_scene -> load_dataset(path) -> frame_view or set_camera -> "
-    "set_material / set_property -> auto_layout -> apply -> get_frame_image. Use node names from get_tree, "
-    "property names from get_node and node types from list_node_types. Errors explain what to change."
+    "set_material / set_property -> auto_layout -> apply -> get_frame_image. With a running BRaaS-HPC server use "
+    "apply_scene instead of apply; when a result has server_restart_required, tell the user why. "
+    "Use node names from get_tree, property names from get_node and node types from list_node_types. "
+    "Errors explain what to change."
 )
 
 _jobs = queue.Queue()

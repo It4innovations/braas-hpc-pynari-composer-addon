@@ -151,7 +151,7 @@ def generate_tree_code(tree, prefix, input_values):
             if (node.bl_idname in _NO_CODE_NODES or not hasattr(node, 'generate_code')
                     or getattr(node, 'mute', False)):
                 return
-            body.extend(node.generate_code())
+            body.extend(vtk_core.node_code(node))
             body.append("")
 
         output_nodes = [n for n in tree.nodes if n.bl_idname == 'NodeGroupOutput']

@@ -18,9 +18,9 @@
 # Template of the BRaaS-HPC output node (PYNARIOutputBRAASHPCNode).
 #
 # The code below the start line is copied into the generated script as it is;
-# the node then adds the call of render_loop() with its frame, camera and
-# world variables. The code uses the names of the generated script: np,
-# pynari and device.
+# the node then adds the call of render_loop(). The scene (frame, camera and
+# world) is in the SceneServer of templates/braas_hpc_scene.py. The code uses
+# the names of the generated script: np, pynari and device.
 # --- template start ---
 # BRAAS HPC Rendering Output
 ####################################################################################################
@@ -55,12 +55,13 @@ def mul_point(mat, vec):
 ####################################################################################################
 # BRAAS HPC Render Loop
 
-def render_loop(frame, camera, world, server_host='localhost', server_port=8000, width=1024, height=768,
+def render_loop(scene, server_host='localhost', server_port=8000, width=1024, height=768,
                 use_mpi=False, use_gpujpeg=False):
     """Main rendering loop for BRAAS HPC.
 
-    frame, camera, world: the pynari objects of the scene. The client (Blender)
-    sends the view size and camera; the rendered pixels are sent back.
+    scene: the SceneServer with the frame, camera and world. The client (Blender)
+    sends the view size and camera and new versions of the scene; the rendered
+    pixels are sent back.
     """
 
     # Initialize render state
@@ -83,14 +84,12 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
 
     # Initialize renderengine_dll: pixel format of the frame
     if use_gpujpeg:
-        frame.setParameter('channel.color', pynari.DATA_TYPE, pynari.UFIXED8_RGBA_SRGB)
-        frame.commitParameters()
+        color_format = pynari.UFIXED8_RGBA_SRGB
         if mpi_rank == 0:
             _renderengine_dll.enable_gpujpeg(1)
             _renderengine_dll.set_pixsize(8) #pynari.UFIXED8_RGBA_SRGB
     else:
-        frame.setParameter('channel.color', pynari.DATA_TYPE, pynari.FLOAT32_VEC4)
-        frame.commitParameters()
+        color_format = pynari.FLOAT32_VEC4
         if mpi_rank == 0:
             _renderengine_dll.enable_gpujpeg(0)
             _renderengine_dll.set_pixsize(32) #pynari.FLOAT32_VEC4
@@ -138,10 +137,9 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
     camera_dir_local = np.array([0.0, 0.0, -1.0], dtype=np.float32)
     camera_up_local = np.array([0.0, 1.0, 0.0], dtype=np.float32)
 
-    # Get world bounds for scene information
-    bbox = world.getBounds()
-    world_bounds_lower = np.array([bbox[0], bbox[1], bbox[2]], dtype=np.float32)
-    world_bounds_upper = np.array([bbox[3], bbox[4], bbox[5]], dtype=np.float32)
+    # World bounds for scene information (set by prepare_scene())
+    world_bounds_lower = np.zeros(3, dtype=np.float32)
+    world_bounds_upper = np.zeros(3, dtype=np.float32)
     scalars_range = np.array([0.0, 1.0], dtype=np.float32)
 
     current_width = int(width)
@@ -149,7 +147,64 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
 
     # Orthographic views of the client use an orthographic camera (made when needed)
     ortho_camera = None
-    active_camera = None  # the frame gets its camera at the first camera update
+    active_view = None  # (frame, camera) that show the view of the client
+    view_received = False
+
+    def set_view(frame, camera):
+        """Give the view of the client (view_matrix, lens, ...) to the frame"""
+        nonlocal ortho_camera, active_view
+        # Calculate aspect ratio
+        camera_aspect = float(current_width) / float(current_height)
+
+        # Update camera in PYNARI - transform to world space using inverse view matrix
+        view_matrix_np = np.array(view_matrix, dtype=np.float32)
+        camera_pos_world = mul_point(view_matrix_np, camera_pos_local)
+        camera_dir_world = mul_vec(view_matrix_np, camera_dir_local)
+        camera_up_world = mul_vec(view_matrix_np, camera_up_local)
+
+        if view_perspective.value == 1:
+            # Orthographic view: 'lens' is the size of the shorter image side
+            # (world units); Blender also shows what is behind the view point
+            # (near clip < 0), so the camera is moved back by that distance.
+            if ortho_camera is None:
+                ortho_camera = device.newCamera('orthographic')
+            view_camera = ortho_camera
+            view_height = float(lens.value) if camera_aspect >= 1.0 else float(lens.value) / camera_aspect
+            view_camera.setParameter('height', pynari.FLOAT32, view_height)
+            camera_pos_world = camera_pos_world + camera_dir_world * min(float(nearclip.value), 0.0)
+        else:
+            # Perspective view: 'lens' is the vertical field of view (radians)
+            view_camera = camera
+            view_camera.setParameter('fovy', pynari.FLOAT32, float(lens.value))
+
+        # Update the camera with transformed parameters
+        # (plain floats: pynari would truncate numpy.float32 values to integers)
+        view_camera.setParameter('aspect', pynari.FLOAT32, camera_aspect)
+        view_camera.setParameter('position', pynari.FLOAT32_VEC3, tuple(float(v) for v in camera_pos_world))
+        view_camera.setParameter('direction', pynari.FLOAT32_VEC3, tuple(float(v) for v in camera_dir_world))
+        view_camera.setParameter('up', pynari.FLOAT32_VEC3, tuple(float(v) for v in camera_up_world))
+        view_camera.commitParameters()
+
+        # Switch the camera of the frame between perspective and orthographic
+        if active_view is None or active_view[0] is not frame or active_view[1] is not view_camera:
+            frame.setParameter('camera', pynari.CAMERA, view_camera)
+            frame.commitParameters()
+            active_view = (frame, view_camera)
+
+    def prepare_scene(frame, camera, world):
+        """Get a scene ready: pixel format, size and view of the client, one rendered sample
+        (an error of a new scene shows here, while the current scene can still be used)"""
+        frame.setParameter('channel.color', pynari.DATA_TYPE, color_format)
+        frame.setParameter('size', pynari.uint2, [int(width), int(height)])
+        frame.commitParameters()
+        bbox = [float(v) for v in world.getBounds()]
+        if view_received:
+            set_view(frame, camera)
+            frame.render()
+        world_bounds_lower[:] = bbox[:3]
+        world_bounds_upper[:] = bbox[3:6]
+
+    prepare_scene(scene.frame, scene.camera, scene.world)
 
     render_running = True
     last_loop_time = 1.0/25.0  # Initial estimate: 40ms (25 FPS)
@@ -201,8 +256,8 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
             width = current_width
             height = current_height
             print(f"Resizing to {width}x{height}")
-            frame.setParameter('size', pynari.uint2, [int(width), int(height)])
-            frame.commitParameters()
+            scene.frame.setParameter('size', pynari.uint2, [int(width), int(height)])
+            scene.frame.commitParameters()
             acc_samples = 0
             acc_render_time = 0.0
 
@@ -212,79 +267,38 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
             break
 
         if result_recv_cam_data != 0: # Camera changed
-            # Calculate aspect ratio
-            camera_aspect = float(current_width) / float(current_height)
-
-            # Update camera in PYNARI - transform to world space using inverse view matrix
-            view_matrix_np = np.array(view_matrix, dtype=np.float32)
-            camera_pos_world = mul_point(view_matrix_np, camera_pos_local)
-            camera_dir_world = mul_vec(view_matrix_np, camera_dir_local)
-            camera_up_world = mul_vec(view_matrix_np, camera_up_local)
-
-            if view_perspective.value == 1:
-                # Orthographic view: 'lens' is the size of the shorter image side
-                # (world units); Blender also shows what is behind the view point
-                # (near clip < 0), so the camera is moved back by that distance.
-                if ortho_camera is None:
-                    ortho_camera = device.newCamera('orthographic')
-                view_camera = ortho_camera
-                view_height = float(lens.value) if camera_aspect >= 1.0 else float(lens.value) / camera_aspect
-                view_camera.setParameter('height', pynari.FLOAT32, view_height)
-                camera_pos_world = camera_pos_world + camera_dir_world * min(float(nearclip.value), 0.0)
-            else:
-                # Perspective view: 'lens' is the vertical field of view (radians)
-                view_camera = camera
-                view_camera.setParameter('fovy', pynari.FLOAT32, float(lens.value))
-
-            # Update the camera with transformed parameters
-            # (plain floats: pynari would truncate numpy.float32 values to integers)
-            view_camera.setParameter('aspect', pynari.FLOAT32, camera_aspect)
-            view_camera.setParameter('position', pynari.FLOAT32_VEC3, tuple(float(v) for v in camera_pos_world))
-            view_camera.setParameter('direction', pynari.FLOAT32_VEC3, tuple(float(v) for v in camera_dir_world))
-            view_camera.setParameter('up', pynari.FLOAT32_VEC3, tuple(float(v) for v in camera_up_world))
-            view_camera.commitParameters()
-
-            # Switch the camera of the frame between perspective and orthographic
-            if view_camera is not active_camera:
-                frame.setParameter('camera', pynari.CAMERA, view_camera)
-                frame.commitParameters()
-                active_camera = view_camera
+            view_received = True
+            set_view(scene.frame, scene.camera)
 
             acc_samples = 0
             acc_render_time = 0.0
 
-        # Receive custom BRAAS HPC data
+        # Receive custom BRAAS HPC data: the Command Script of the client, sent when it changes
+        client_code = ''
         if mpi_rank == 0:
             data_buffer = (ctypes.c_char * 4)()
             _renderengine_dll.recv_braas_hpc_renderengine_data(data_buffer, 4)
 
             # Get data size
-            cyclesphiDataRenderSize = ctypes.cast(data_buffer, POINTER(c_int32))[0]
+            client_code_size = ctypes.cast(data_buffer, POINTER(c_int32))[0]
 
-            if cyclesphiDataRenderSize > 0:
-                # Receive cyclesphiDataRender
-                data_buffer = (ctypes.c_char * cyclesphiDataRenderSize)()
-                _renderengine_dll.recv_braas_hpc_renderengine_data(data_buffer, cyclesphiDataRenderSize)
-                cyclesphiDataRender = bytes(data_buffer).decode('utf-8')
-                if len(cyclesphiDataRender) > 0:
-                    acc_samples = 0
-                    acc_render_time = 0.0
-                    try:
-                        exec(cyclesphiDataRender)
-                    except Exception as e:
-                        print(f"Error executing BRAAS HPC data: {e}")
+            if client_code_size > 0:
+                data_buffer = (ctypes.c_char * client_code_size)()
+                _renderengine_dll.recv_braas_hpc_renderengine_data(data_buffer, client_code_size)
+                client_code = bytes(data_buffer).decode('utf-8', 'replace')
 
         if use_mpi:
             # The other ranks run the code of the client too
-            client_code = mpi_comm.bcast(
-                cyclesphiDataRender if mpi_rank == 0 and cyclesphiDataRenderSize > 0 else '', root=0)
-            if mpi_rank != 0 and client_code:
-                acc_samples = 0
-                acc_render_time = 0.0
-                try:
-                    exec(client_code)
-                except Exception as e:
-                    print(f"Error executing BRAAS HPC data: {e}")
+            client_code = mpi_comm.bcast(client_code, root=0)
+
+        if client_code:
+            # A new scene or code that changes the current one (errors are printed, the scene is kept)
+            active_view = None  # (keeps no object of a replaced scene)
+            scene.handle(client_code, prepare_scene)
+            if active_view is not None and active_view[0] is not scene.frame:
+                active_view = None
+            acc_samples = 0
+            acc_render_time = 0.0
 
         # Render multiple samples based on previous loop time
         # (perf_counter: precise clock; max(): a sample may take less than its resolution)
@@ -297,7 +311,7 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
         while True:
             # Render one sample
             render_start = time.perf_counter()
-            frame.render()
+            scene.frame.render()
             render_time = time.perf_counter() - render_start
 
             acc_samples += 1
@@ -317,10 +331,10 @@ def render_loop(frame, camera, world, server_host='localhost', server_port=8000,
         acc_fps = float(acc_samples) / acc_render_time if acc_render_time > 0.0 else 0.0
 
         # Map frame buffer and send pixels to client
-        fb_color = frame.map('channel.color')
+        fb_color = scene.frame.map('channel.color')
         if mpi_rank == 0:
             _renderengine_dll.set_pixels(fb_color, False)
-        frame.unmap('channel.color')
+        scene.frame.unmap('channel.color')
 
         # Send scene metadata (bounds, ranges, FPS)
         if mpi_rank == 0:

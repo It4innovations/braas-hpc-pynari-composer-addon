@@ -8,6 +8,9 @@
 # -----------------------------------------------------------------------------
 # Modified by Milan Jaros, IT4Innovations, 2025-2026
 
+import ast
+import builtins
+import hashlib
 import logging
 
 l = logging.getLogger(__name__)
@@ -19,7 +22,7 @@ import nodeitems_utils
 # Note: 'vtk' is not imported here on purpose. The nodes only generate Python code
 # (executed outside Blender), so the add-on works without VTK installed in Blender.
 from .. import utility  # generated-code helpers (identifiers, comments)
-from ..codegen import Code
+from ..codegen import Code, node_function_version
 
 
 # -----------------------------------------------------------------------------
@@ -88,6 +91,62 @@ class var_prefix:
     def __exit__(self, *args):
         global _var_prefix
         _var_prefix = self.saved
+
+
+# Set while the code of a scene that a running server can replace is generated
+# (PYNARIComposerNodeTree.scene_code()): the server reuses the results of the nodes.
+_reuse_results = False
+
+
+class reuse_results:
+    """Context manager: node_code() lets the server reuse the results of VTK nodes"""
+
+    def __enter__(self):
+        global _reuse_results
+        self.saved = _reuse_results
+        _reuse_results = True
+
+    def __exit__(self, *args):
+        global _reuse_results
+        _reuse_results = self.saved
+
+
+# Names in the code of VTK nodes that are not made by other nodes
+_SCRIPT_NAMES = {'vtk', 'np', 'pynari', 'vtk_to_numpy'}
+
+
+def node_code(node):
+    """Code of a VTK node. With reuse_results the code is a function that the
+    server runs only when the code, a file in it or a node it uses changed
+    (SceneServer.cached_code() of templates/braas_hpc_scene.py)."""
+    lines = node.generate_code()
+    if not _reuse_results:
+        return lines
+    converted = [s for s in node.outputs if s.bl_idname != "PBVTK_NodeSocketType"]
+    if converted:
+        outputs = [node.get_var_name(s.name) for s in converted]
+    elif len(node.outputs):
+        outputs = [node.get_var_name()]
+    else:
+        return lines  # a writer: it runs every time
+    source = "\n".join(lines)
+    names = [n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Name)]
+    assigned = {n.id for n in names if isinstance(n.ctx, ast.Store)}
+    if not assigned.issuperset(outputs):
+        return lines  # e.g. a converter without input
+    functions = getattr(lines, "functions", [])
+    inputs = sorted({n.id for n in names} - assigned - _SCRIPT_NAMES - set(functions) - set(dir(builtins)))
+    versions = [node_function_version(function) for function in functions]
+    version = hashlib.sha256("\n".join([source] + versions).encode("utf-8")).hexdigest()[:12]
+    make = f"make_{node.get_var_name()}"
+    code = Code().require(*functions)
+    code.line(f"def {make}():")
+    code.indented(lines)
+    code.line(f"    return {', '.join(outputs)}")
+    code.line()
+    code.line(f"{', '.join(outputs)} = scene_server.cached_code("
+              f"{', '.join([repr(node.get_var_name()), repr(version), make] + inputs)})")
+    return code
 
 
 def group_input_var(identifier):

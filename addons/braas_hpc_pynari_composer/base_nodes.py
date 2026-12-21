@@ -294,7 +294,11 @@ _CODE_WARNINGS = {}
 def code_warnings(tree):
     """Warnings of the last generate_python_code() of the tree (Windows paths
     in the script that runs on the Linux cluster); [] when there are none"""
-    paths = _CODE_WARNINGS.get(tree.name, [])
+    return path_warnings(_CODE_WARNINGS.get(tree.name, []))
+
+
+def path_warnings(paths):
+    """Warning about Windows paths in a script that runs on the Linux cluster; [] without paths"""
     if not paths:
         return []
     shown = ", ".join(repr(p) for p in paths[:3]) + (", ..." if len(paths) > 3 else "")
@@ -348,12 +352,7 @@ class PYNARIComposerNodeTree(NodeTree):
             import pynari
             import numpy as np
             ''')
-        # VTK is imported only when VTK nodes or VTK Tree nodes are used (it is an optional package)
-        if any(node.bl_idname.startswith('VTK') or node.bl_idname == 'PYNARIVTKTreeNode' for node in self.nodes):
-            code_lines.add('''
-                import vtk
-                from vtk.util.numpy_support import vtk_to_numpy
-                ''')
+        code_lines.extend(self.vtk_imports())
         code_lines.line()
 
         # Find device node
@@ -379,23 +378,14 @@ class PYNARIComposerNodeTree(NodeTree):
         code_lines.line()
         code_lines.separator()
 
-        # Find frame node
-        frame_node = None
-        for input_socket in output_node.inputs:
-            sources = utility.link_sources(input_socket)
-            if len(sources) > 1:
-                raise ValueError("Frame input socket has multiple links.")
-            if sources:
-                frame_node = sources[0][0]
-        
-        if frame_node and frame_node.bl_idname == 'PYNARIFrameNode':
-            body = Code()
-            body.extend(self._generate_node_code(frame_node, set()))
+        # BRaaS-HPC output: the scene can be replaced while the script runs (scene_update.py)
+        interactive = output_node.bl_idname == 'PYNARIOutputBRAASHPCNode'
+        if interactive:
+            body = self.scene_code(output_node)
+        else:
+            body = self.nodes_code(output_node)
             body.extend(output_node.generate_code())
             body.line()
-
-        else:
-            raise ValueError("No Frame node found in the node tree (connected to Device node).")
 
         # Functions of the nodes (templates/nodes/), then the code of the nodes
         if body.functions:
@@ -408,7 +398,13 @@ class PYNARIComposerNodeTree(NodeTree):
         if mpi_codegen.enabled(output_node):
             code_lines.extend(mpi_codegen.partition_code(output_node, body.functions))
             code_lines.separator()
-        code_lines.extend(body)
+        if interactive:
+            from . import scene_update
+            code_lines.extend(scene_update.server_code(self, output_node, body))
+            code_lines.extend(output_node.generate_code())
+            code_lines.line()
+        else:
+            code_lines.extend(body)
 
         text_name = f"{self.name}_code_tree.py"
         code_text = "\n".join(code_lines)
@@ -423,6 +419,50 @@ class PYNARIComposerNodeTree(NodeTree):
         mpi_codegen.write_job_script(output_node, text_name)
         return text_name
     
+    def vtk_imports(self):
+        """Import of VTK, only when VTK nodes or VTK Tree nodes are used (it is an optional package)"""
+        code = Code()
+        if any(node.bl_idname.startswith('VTK') or node.bl_idname == 'PYNARIVTKTreeNode' for node in self.nodes):
+            code.add('''
+                import vtk
+                from vtk.util.numpy_support import vtk_to_numpy
+                ''')
+        return code
+
+    @staticmethod
+    def frame_node(output_node):
+        """Frame node linked to the output node"""
+        frame_node = None
+        for input_socket in output_node.inputs:
+            sources = utility.link_sources(input_socket)
+            if len(sources) > 1:
+                raise ValueError("Frame input socket has multiple links.")
+            if sources:
+                frame_node = sources[0][0]
+        if frame_node is None or frame_node.bl_idname != 'PYNARIFrameNode':
+            raise ValueError("No Frame node found in the node tree (connected to Device node).")
+        return frame_node
+
+    def nodes_code(self, output_node):
+        """Code of the nodes linked to the output node (without the output node)"""
+        code = Code()
+        code.extend(self._generate_node_code(self.frame_node(output_node), set()))
+        return code
+
+    def scene_code(self, output_node):
+        """Code of the nodes for the BRaaS-HPC render loop: ends with the main objects of the scene"""
+        frame_node = self.frame_node(output_node)
+        from .bvtk_nodes import core as vtk_core
+        with vtk_core.reuse_results():
+            code = self.nodes_code(output_node)
+        objects = {'frame': output_node.linked_var("Frame")}
+        for name in ("Camera", "World"):
+            objects[name.lower()] = frame_node.linked_var(name)
+            if objects[name.lower()] is None:
+                raise ValueError(f"Node '{frame_node.name}': input '{name}' is not linked.")
+        code.call_plain("scene_server.scene", **objects)
+        return code
+
     def _generate_node_code(self, node, visited):
         """Recursively generate code for a node and its dependencies"""
         if node in visited or not hasattr(node, 'generate_code'):
@@ -437,7 +477,11 @@ class PYNARIComposerNodeTree(NodeTree):
                 code_lines.extend(self._generate_node_code(from_node, visited))
 
         # Generate code for this node
-        code_lines.extend(node.generate_code())
+        if node.bl_idname.startswith('VTK'):
+            from .bvtk_nodes import core as vtk_core
+            code_lines.extend(vtk_core.node_code(node))
+        else:
+            code_lines.extend(node.generate_code())
         code_lines.line()
         code_lines.separator()
 
@@ -3672,6 +3716,13 @@ class PYNARIOutputBRAASHPCNode(mpi_codegen.MPIOutputSettings, PYNARIComposerNode
         layout.prop(self, "use_gpujpeg")
         self.draw_mpi(layout)
         #layout.prop(self, "port")
+        from . import scene_update
+        scene_update.draw_restart(layout, self, short=True)
+
+    def get_port(self):
+        """Port of the server: the one of the BRaaS-HPC-RenderEngine add-on when it is enabled"""
+        engine = getattr(bpy.context.scene, "braas_hpc_renderengine", None)
+        return self.port if engine is None else engine.server_settings.braas_hpc_renderengine_port
     
     def generate_code(self, auto_gen_enabled=False):
         """Generate BRAAS HPC render loop code"""
@@ -3680,8 +3731,7 @@ class PYNARIOutputBRAASHPCNode(mpi_codegen.MPIOutputSettings, PYNARIComposerNode
         
         # Get the frame node
         frame_node = None
-        frame_node_name = self.linked_var("Frame")
-        if frame_node_name is not None:
+        if self.linked_var("Frame") is not None:
             frame_node = utility.link_sources(self.inputs["Frame"])[0][0]
 
         
@@ -3690,36 +3740,28 @@ class PYNARIOutputBRAASHPCNode(mpi_codegen.MPIOutputSettings, PYNARIComposerNode
         
         # Get frame dimensions from the Frame node's Width/Height sockets
         # (Node.width/height are the node's UI size in the editor, not the image size)
+        # The client sets the size of its view; variables of linked nodes belong to the scene
         width = frame_node.get_input_value_or_linked("Width")
         height = frame_node.get_input_value_or_linked("Height")
+        if isinstance(width, str) or isinstance(height, str):
+            width, height = 1024, 768
 
         # Port
-        port = self.port
+        port = self.get_port()
 
         # GPUJPEG
         # enable_gpujpeg = 1 if self.use_gpujpeg else 0
 
-        if hasattr(bpy.context.scene, "braas_hpc_renderengine"):
-            server_settings = bpy.context.scene.braas_hpc_renderengine.server_settings
-            port = server_settings.braas_hpc_renderengine_port    
-        
-        # Find the perspective camera from the frame's camera input
-        camera_var_name = frame_node.linked_var("Camera") or "perspective_camera"
-        
-        # Find the world from the frame's world input
-        world_var_name = frame_node.linked_var("World") or "world"
-        
         # The render loop is a template (templates/braas_hpc_render_loop.py);
-        # the node adds the call with its frame, camera and world.
+        # the node adds the call with the scene (scene_server, scene_update.py).
         code.template("braas_hpc_render_loop.py")
         code.line()
         code.add('''
             # Start BRAAS HPC render loop
             while True:
-                render_loop($frame, $camera, $world, $host, $port, $width, $height,
+                render_loop(scene_server, $host, $port, $width, $height,
                             use_mpi=$use_mpi, use_gpujpeg=$use_gpujpeg)
-            ''', frame=frame_node_name, camera=camera_var_name, world=world_var_name,
-                 host=utility.py_str(self.hostname), port=int(port), width=width, height=height,
+            ''', host=utility.py_str(self.hostname), port=int(port), width=width, height=height,
                  use_mpi=bool(self.use_mpi), use_gpujpeg=bool(self.use_gpujpeg))
         return code
 

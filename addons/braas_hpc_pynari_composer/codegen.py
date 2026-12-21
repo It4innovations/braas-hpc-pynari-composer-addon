@@ -48,6 +48,7 @@ are written once into the generated script (see Code.call(), definitions()):
     # -> sphere_geometry = make_sphere_geometry(device, vertices=points_np, radius=1.0)
 """
 
+import hashlib
 import os
 import string
 import textwrap
@@ -93,6 +94,12 @@ def node_functions():
     except OSError:
         return []
     return sorted(f[:-3] for f in files if f.endswith(".py") and not f.startswith("_"))
+
+
+def node_function_version(function):
+    """Short hash of the code of a node function: it changes when the template changes"""
+    source = "\n".join(template(os.path.join("nodes", function + ".py")))
+    return hashlib.sha256(source.encode("utf-8")).hexdigest()[:12]
 
 
 def format_value(value):
@@ -163,6 +170,11 @@ class Code(list):
         self.require(function)
         kwargs = {k: v for k, v in kwargs.items() if v is not None}
         super().extend(format_call(function, targets, args, kwargs))
+        return self
+
+    def call_plain(self, function, *args, **kwargs):
+        """Add a call of a function of the generated script that is not a node function"""
+        super().extend(format_call(function, None, args, kwargs))
         return self
 
     def definitions(self):
