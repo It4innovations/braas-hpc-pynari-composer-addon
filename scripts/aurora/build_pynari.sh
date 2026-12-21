@@ -17,11 +17,13 @@
 #
 #####################################################################################################################
 
-# Super build of pynari with Barney and CyclesPhi on Aurora (ALCF; x86_64, Intel Xeon Max,
+# Super build of pynari with Barney, CyclesPhi and Photon on Aurora (ALCF; x86_64, Intel Xeon Max,
 # Intel Data Center GPU Max 1550):
 #   ANARI-SDK -> Barney (CPU/Embree renderer, ANARI device "barney_cpu"; with MPI)
 #             -> CyclesPhi (ANARI device "cycles": Embree on the CPUs, SYCL/oneAPI
 #                on the Intel GPUs)
+#             -> Photon (Kokkos; ANARI devices "photon": Embree on the CPUs, "photon_sycl":
+#                SYCL on the Intel GPUs)
 #             -> pynari (Python module)
 #             -> BRaaS-HPC RenderEngine (Python module braas_hpc_renderengine_dll)
 # and <dir>/env.sh, which sets up everything the scripts of the PYNARI Composer
@@ -33,7 +35,7 @@
 #              /lus/flare/projects/<project>/<user>/braas-hpc-interactive-sw
 #              (the pynari server finds it next to the braas-hpc-interactive
 #              scripts under the name braas-hpc-interactive-sw)
-#   stages     sources anari barney cyclesphi pynari renderengine env test (default: all)
+#   stages     sources anari barney cyclesphi pynari renderengine env photon test (default: all)
 #   --update   update the sources that are already in <dir>/src (git, fast forward)
 #   --clean    compile everything again
 #   --link <path>  also make the symbolic link <path> -> <dir> (for a <dir> that
@@ -49,14 +51,15 @@
 # with SYCL only on a node with Intel GPUs: run it again in a job.
 #
 # Environment of env.sh:
-#   ANARI_LIBRARY         barney_cpu (default) or cycles
+#   ANARI_LIBRARY         barney_cpu (default), cycles, photon or photon_sycl
 #   CYCLES_ANARI_USE_GPU  device of "cycles": ONEAPI (default; the CPU when the
 #                         node has no Intel GPU) or CPU
 #
 # Repositories and branches can be changed in the environment: ANARI_REPO,
 # ANARI_BRANCH, BARNEY_REPO, BARNEY_BRANCH, CYCLESPHI_REPO, CYCLESPHI_BRANCH,
-# PYNARI_REPO, PYNARI_BRANCH, RENDERENGINE_REPO, RENDERENGINE_BRANCH; the modules
-# with AURORA_MODULES and AURORA_BUILD_MODULES (e.g. another oneapi version).
+# PHOTON_REPO, PHOTON_BRANCH, KOKKOS_REPO, KOKKOS_BRANCH, PYNARI_REPO, PYNARI_BRANCH,
+# RENDERENGINE_REPO, RENDERENGINE_BRANCH; the modules with AURORA_MODULES and
+# AURORA_BUILD_MODULES (e.g. another oneapi version).
 #
 # <dir>/build.status holds the state: running|done|failed <stage> <host> <pid> <time>.
 
@@ -84,6 +87,10 @@ BARNEY_REPO=${BARNEY_REPO:-https://github.com/jar091/barney.git}
 BARNEY_BRANCH=${BARNEY_BRANCH:-mjar/devel}
 CYCLESPHI_REPO=${CYCLESPHI_REPO:-https://github.com/It4innovations/cyclesphi-anari.git}
 CYCLESPHI_BRANCH=${CYCLESPHI_BRANCH:-cyclesphi_dev}
+PHOTON_REPO=${PHOTON_REPO:-https://github.com/jar091/photon.git}
+PHOTON_BRANCH=${PHOTON_BRANCH:-mjar/devel}
+KOKKOS_REPO=${KOKKOS_REPO:-https://github.com/kokkos/kokkos.git}
+KOKKOS_BRANCH=${KOKKOS_BRANCH:-5.2.2}
 PYNARI_REPO=${PYNARI_REPO:-https://github.com/jar091/pynari.git}
 PYNARI_BRANCH=${PYNARI_BRANCH:-mjar/devel}
 RENDERENGINE_REPO=${RENDERENGINE_REPO:-https://github.com/It4innovations/braas-hpc-renderengine.git}
@@ -96,7 +103,8 @@ CYCLESPHI_LIBS_EXCLUDE="llvm,python,osl,shaderc,usd,ffmpeg"
 GIT_LFS_VERSION=3.7.1
 GIT_LFS_SHA256=1c0b6ee5200ca708c5cebebb18fdeb0e1c98f1af5c1a9cba205a4c0ab5a5ec08
 
-ALL_STAGES="sources anari barney cyclesphi pynari renderengine env test"
+# photon after env: pynari can be used with the other devices even when Photon cannot be built
+ALL_STAGES="sources anari barney cyclesphi pynari renderengine env photon test"
 
 #####################################################################################################################
 # Arguments
@@ -232,7 +240,7 @@ CMAKE_COMMON=(
   -DPython3_EXECUTABLE="${PY}" -DPython_EXECUTABLE="${PY}"
 )
 
-echo "######## pynari with Barney (CPU/Embree) and CyclesPhi (CPU, SYCL ${GPU_ARCH}) for ${CLUSTER} in ${SW}"
+echo "######## pynari with Barney (CPU/Embree), CyclesPhi and Photon (CPU, SYCL ${GPU_ARCH}) for ${CLUSTER} in ${SW}"
 echo "host: ${HOST}, jobs: ${J}, stages: ${STAGES}"
 echo "modules: ${MODULES} ${BUILD_MODULES}"
 
@@ -260,14 +268,15 @@ get_source() { # <name> <repository> <branch>
   echo "${name}: $(git -C "${dir}" log -1 --format='%h %cs %s')"
 }
 
-build() { # <name> [cmake options...]: configure, build and install
-  local name=$1; shift
+build() { # <name>[:<variant>] [cmake options...]: configure, build and install
+  # a variant is another build of the same sources, in <dir>/build/<name>-<variant>
+  local name=${1%%:*} dir=${SW}/build/${1/:/-}; shift
   [ -d "${SW}/src/${name}" ] || die "${SW}/src/${name} not found: run the stage 'sources' first"
   local fresh=()
   [ ${CLEAN} -eq 0 ] || fresh=(--clean-first)
-  cmake -S "${SW}/src/${name}" -B "${SW}/build/${name}" "${CMAKE_COMMON[@]}" "$@"
-  cmake --build "${SW}/build/${name}" -j "${J}" "${fresh[@]}"
-  cmake --install "${SW}/build/${name}" > "${SW}/build/${name}/install.log"
+  cmake -S "${SW}/src/${name}" -B "${dir}" "${CMAKE_COMMON[@]}" "$@"
+  cmake --build "${dir}" -j "${J}" "${fresh[@]}"
+  cmake --install "${dir}" > "${dir}/install.log"
 }
 
 find_git_lfs() { # a "git lfs" of the user, or the official binary in <dir>/build/tools
@@ -312,6 +321,8 @@ stage_sources() {
   get_source barney "${BARNEY_REPO}" "${BARNEY_BRANCH}"
   get_source cyclesphi-anari "${CYCLESPHI_REPO}" "${CYCLESPHI_BRANCH}"
   get_cyclesphi_libs
+  get_source kokkos "${KOKKOS_REPO}" "${KOKKOS_BRANCH}"
+  get_source photon "${PHOTON_REPO}" "${PHOTON_BRANCH}"
   get_source pynari "${PYNARI_REPO}" "${PYNARI_BRANCH}"
   get_source braas-hpc-renderengine "${RENDERENGINE_REPO}" "${RENDERENGINE_BRANCH}"
 }
@@ -374,6 +385,57 @@ stage_cyclesphi() {
   echo "libraries of Blender: $(ls "${deps}" | tr '\n' ' ')"
 }
 
+stage_photon() {
+  # Two builds: Kokkos has one GPU backend per build, and Photon with Embree always traces the rays
+  # on the CPU.
+  local libs=${SW}/src/cyclesphi-libs deps=${P}/lib64/cycles_deps
+  [ -f "${libs}/.complete" ] || die "${libs} is not complete: run the stage 'sources' first"
+  [ -d "${deps}" ] || die "${deps} not found: run the stage 'cyclesphi' first"
+  grep -qs PHOTON_LIBRARY_NAME "${SW}/src/photon/src/CMakeLists.txt" \
+    || die "${SW}/src/photon is missing or too old for photon_sycl: run the stage 'sources' with --update"
+  # Kokkos is linked statically, it is not needed at run time
+  local kokkos=${SW}/build/kokkos-install
+  local kokkos_options=(-DBUILD_SHARED_LIBS=OFF -DKokkos_ENABLE_SERIAL=ON
+    -DKokkos_ENABLE_POSITION_INDEPENDENT_CODE=ON -DKokkos_ENABLE_MDSPAN=OFF
+    -DKokkos_ENABLE_TESTS=OFF -DKokkos_ENABLE_EXAMPLES=OFF -DCMAKE_CXX_STANDARD=20)
+  local photon_options=(-DOPENCODE_ENABLE_CUDA=OFF -DPHOTON_FETCH_ANARI=OFF
+    -DPHOTON_ENABLE_OIDN=OFF -DPHOTON_ENABLE_PBRT=OFF
+    -DPHOTON_BUILD_TESTS=OFF -DPHOTON_BUILD_APPS=OFF -DPHOTON_BUILD_TOOLS=OFF)
+
+  # CPU: OpenMP, rays with the Embree of CyclesPhi
+  local embree
+  embree=$(find "${libs}/embree" -name embree-config.cmake -printf '%h\n' | head -n 1)
+  [ -n "${embree}" ] || die "Embree not found in ${libs}"
+  build kokkos:cpu "${kokkos_options[@]}" -DKokkos_ENABLE_OPENMP=ON -DCMAKE_INSTALL_PREFIX="${kokkos}/cpu"
+  build photon:cpu "${photon_options[@]}" -DKokkos_DIR="${kokkos}/cpu/lib64/cmake/Kokkos" \
+    -DPHOTON_LIBRARY_NAME=photon -DPHOTON_ENABLE_EMBREE=ON -Dembree_DIR="${embree}"
+  # CMake only leaves the Embree backend out when something is missing
+  grep -q '^PHOTON_EMBREE_READY:INTERNAL=TRUE' "${SW}/build/photon-cpu/CMakeCache.txt" \
+    || die "Photon was built without Embree (see the output of CMake)"
+
+  # GPU: compiled like the kernels of CyclesPhi, with the DPC++ of Blender and the ocloc of the
+  # system (Kokkos_ARCH_INTEL_PVC: ahead of time for 12.60.7). At run time it needs the same SYCL
+  # libraries, the ones of the oneAPI module do not match the adapters in cycles_deps.
+  local sycl_options=(-DCMAKE_CXX_COMPILER="${libs}/dpcpp/bin/clang++"
+    -DCMAKE_CXX_FLAGS="--gcc-install-dir=$(dirname "$("${CXX_BIN}" -print-libgcc-file-name)")")
+  (
+    export LD_LIBRARY_PATH=${libs}/dpcpp/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+    build kokkos:sycl "${kokkos_options[@]}" "${sycl_options[@]}" -DKokkos_ENABLE_SYCL=ON \
+      -DKokkos_ARCH_INTEL_PVC=ON -DKokkos_ENABLE_ONEDPL=OFF -DCMAKE_INSTALL_PREFIX="${kokkos}/sycl"
+    build photon:sycl "${photon_options[@]}" "${sycl_options[@]}" \
+      -DKokkos_DIR="${kokkos}/sycl/lib64/cmake/Kokkos" \
+      -DPHOTON_LIBRARY_NAME=photon_sycl -DPHOTON_ENABLE_EMBREE=OFF
+  )
+
+  # the login nodes have no Intel GPU to test photon_sycl: at least all its libraries must be there
+  local library missing
+  for library in photon photon_sycl; do
+    missing=$(LD_LIBRARY_PATH=${P}/lib64:${deps}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}} \
+      ldd "${P}/lib64/libanari_library_${library}.so" | awk '/not found/ { print $1 }')
+    [ -z "${missing}" ] || die "libanari_library_${library}.so: libraries not found: ${missing//$'\n'/ }"
+  done
+}
+
 stage_pynari() {
   build pynari -DPYNARI_ENABLE_CUDA=OFF
   # Python modules that the Python of Aurora does not have, next to pynari (in PYTHONPATH of env.sh)
@@ -408,7 +470,7 @@ stage_renderengine() {
 stage_env() {
   mkdir -p "${SW}/cache/neo" "${SW}/cache/sycl"
   cat > "${SW}/env.sh.tmp" <<ENV
-# Environment of pynari with Barney and CyclesPhi on ${CLUSTER} (written by build_pynari.sh)
+# Environment of pynari with Barney, CyclesPhi and Photon on ${CLUSTER} (written by build_pynari.sh)
 # /etc/profile and module load do not end with 0 everywhere: without set -e here
 case \$- in *e*) _braas_hpc_errexit=1; set +e ;; *) _braas_hpc_errexit= ;; esac
 type module >/dev/null 2>&1 || . /etc/profile >/dev/null 2>&1
@@ -418,7 +480,7 @@ export PATH=${P}/bin:\${PATH}
 # cycles_deps before the modules: the oneAPI modules have other versions of the same libraries
 export LD_LIBRARY_PATH=${P}/lib64:${P}/lib:${P}/lib64/cycles_deps\${LD_LIBRARY_PATH:+:\${LD_LIBRARY_PATH}}
 export PYTHONPATH=${P}/python:${P}/lib64\${PYTHONPATH:+:\${PYTHONPATH}}
-# barney_cpu or cycles
+# barney_cpu, cycles, photon (CPU) or photon_sycl (Intel GPU)
 export ANARI_LIBRARY=\${ANARI_LIBRARY:-barney_cpu}
 # device of cycles: ONEAPI (Intel GPU; the CPU when there is none) or CPU
 export CYCLES_ANARI_USE_GPU=\${CYCLES_ANARI_USE_GPU:-ONEAPI}
@@ -518,14 +580,18 @@ TEST
   # like the pynari server (ssh to the node of the job): a new shell with the default
   # environment of the system (/etc/profile) and env.sh only
   local tests="barney_cpu:CPU:strict cycles:CPU:loose:cpu" test library gpu check compute
+  # not when only the older stages were built
+  [ ! -f "${P}/lib64/libanari_library_photon.so" ] || tests+=" photon:CPU:strict"
   # GPUs of the compute nodes (the login nodes have a graphics card in /dev/dri, too)
-  if has_gpu_max; then tests+=" cycles:ONEAPI:loose:oneapi"
+  if has_gpu_max; then
+    tests+=" cycles:ONEAPI:loose:oneapi"
+    [ ! -f "${P}/lib64/libanari_library_photon_sycl.so" ] || tests+=" photon_sycl:ONEAPI:strict"
   else echo "no Intel GPU Max on this node: SYCL is not tested, run the stage 'test' again in a job"; fi
   for test in ${tests}; do
     IFS=: read -r library gpu check compute <<< "${test}"
     echo "######## test: ANARI device ${library} ${compute:+(${compute})}"
     env -i HOME="${HOME}" USER="${USER}" LOGNAME="${LOGNAME:-${USER}}" PATH=/usr/local/bin:/usr/bin:/bin \
-      PYTHONDONTWRITEBYTECODE=1 ANARI_LIBRARY="${library}" CYCLES_ANARI_USE_GPU="${gpu}" \
+      PYTHONDONTWRITEBYTECODE=1 ANARI_LIBRARY="${library}" CYCLES_ANARI_USE_GPU="${gpu}" PHOTON_VERBOSE=1 \
       bash -c "set -e; source '${SW}/env.sh'; python3 '${SW}/build/test_pynari.py' render ${check} ${compute}"
   done
 }

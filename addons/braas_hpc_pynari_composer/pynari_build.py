@@ -68,6 +68,7 @@ STAGES = {
     "barney": "Barney",
     "cyclesphi": "CyclesPhi (ANARI device cycles: CPU, SYCL)",
     "visionaray": "Visionaray (ANARI devices visionaray, visionaray_hip)",
+    "photon": "Photon (ANARI devices photon, photon_sycl)",
     "pynari": "pynari",
     "renderengine": "BRaaS-HPC RenderEngine",
     "env": "env.sh",

@@ -404,7 +404,7 @@ The add-on downloads and builds everything the generated scripts need on the clu
 | JUPITER (GH200) | `scripts/jupiter/build_pynari.sh` | Barney OptiX (`barney`), with MPI |
 | Polaris (A100) | `scripts/polaris/build_pynari.sh` | Barney OptiX (`barney`), with MPI (Cray MPICH) |
 | LUMI-G (MI250X) | `scripts/lumi/build_pynari.sh` | Barney CPU (`barney_cpu`), with MPI (Cray MPICH); Visionaray CPU (`visionaray`) and HIP (`visionaray_hip`) |
-| Aurora (Intel GPU Max) | `scripts/aurora/build_pynari.sh` | Barney CPU (`barney_cpu`), with MPI (MPICH); CyclesPhi (`cycles`) on the GPU (SYCL) or CPU, selected with `CYCLES_ANARI_USE_GPU=ONEAPI` (default) or `CPU` |
+| Aurora (Intel GPU Max) | `scripts/aurora/build_pynari.sh` | Barney CPU (`barney_cpu`), with MPI (MPICH); CyclesPhi (`cycles`) on the GPU (SYCL) or CPU, selected with `CYCLES_ANARI_USE_GPU=ONEAPI` (default) or `CPU`; Photon CPU (`photon`) and SYCL (`photon_sycl`) |
 
 ### From Blender
 
