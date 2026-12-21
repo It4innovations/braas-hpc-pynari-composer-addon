@@ -44,6 +44,7 @@ CLUSTER_SCRIPTS = {
     "JUPITER": "jupiter",
     "POLARIS": "polaris",
     "LUMI": "lumi",
+    "AURORA": "aurora",
 }
 SCRIPT_NAME = "build_pynari.sh"
 
@@ -65,6 +66,7 @@ STAGES = {
     "sources": "download from GitHub",
     "anari": "ANARI-SDK",
     "barney": "Barney",
+    "cyclesphi": "CyclesPhi (ANARI device cycles: CPU, SYCL)",
     "visionaray": "Visionaray (ANARI devices visionaray, visionaray_hip)",
     "pynari": "pynari",
     "renderengine": "BRaaS-HPC RenderEngine",

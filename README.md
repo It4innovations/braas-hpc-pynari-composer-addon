@@ -16,7 +16,7 @@ With this add-on you can:
 - **Build VTK pipelines** (filters, readers, sources) in their own node editor
 - **Render on HPC clusters** with BRaaS-HPC, also interactively in the Blender viewport
 - **Split large data over several MPI ranks** (data-parallel rendering with Barney)
-- **Install pynari with Barney on the cluster** from Blender (JUPITER, Polaris, LUMI-G; more clusters will follow)
+- **Install pynari with Barney on the cluster** from Blender (JUPITER, Polaris, LUMI-G, Aurora; more clusters will follow)
 - **Install the Python modules of the script on the cluster** from Blender
 - **Let an LLM client build and edit the node tree** through a local MCP server
 
@@ -25,7 +25,7 @@ With this add-on you can:
 - **Blender 5.2 or newer** (tested with Blender 5.2.5 LTS and 5.3.0)
 - No extra Python packages inside Blender.
 - On the machine that runs the generated script:
-  - Python with `pynari`, `numpy` and an ANARI device (for example Barney). On JUPITER, Polaris and LUMI-G the add-on can install them (see [Installing pynari on the Cluster](#installing-pynari-on-the-cluster)).
+  - Python with `pynari`, `numpy` and an ANARI device (for example Barney). On JUPITER, Polaris, LUMI-G and Aurora the add-on can install them (see [Installing pynari on the Cluster](#installing-pynari-on-the-cluster)).
   - Depending on the nodes used: `vtk`, `pyvista`, `Pillow`, `czifile`, `scikit-image`, `SimpleITK` or `openvdb`. The **Python Modules** panel lists them for your tree and can install them on the cluster (see [Python Modules on the Cluster](#python-modules-on-the-cluster)).
 - Optional add-ons for cluster work:
   - **BRaaS-HPC**: the SSH connection and the cluster presets. Needed for remote file paths, the **Remote** panel, **Install Python Modules** and the MCP tool `inspect_remote_file`.
@@ -404,6 +404,7 @@ The add-on downloads and builds everything the generated scripts need on the clu
 | JUPITER (GH200) | `scripts/jupiter/build_pynari.sh` | Barney OptiX (`barney`), with MPI |
 | Polaris (A100) | `scripts/polaris/build_pynari.sh` | Barney OptiX (`barney`), with MPI (Cray MPICH) |
 | LUMI-G (MI250X) | `scripts/lumi/build_pynari.sh` | Barney CPU (`barney_cpu`), with MPI (Cray MPICH); Visionaray CPU (`visionaray`) and HIP (`visionaray_hip`) |
+| Aurora (Intel GPU Max) | `scripts/aurora/build_pynari.sh` | Barney CPU (`barney_cpu`), with MPI (MPICH); CyclesPhi (`cycles`) on the GPU (SYCL) or CPU, selected with `CYCLES_ANARI_USE_GPU=ONEAPI` (default) or `CPU` |
 
 ### From Blender
 
